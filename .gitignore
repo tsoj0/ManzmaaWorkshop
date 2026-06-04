@@ -36,6 +36,7 @@ sysinfo.txt
 *.pidb.meta
 *.pdb.meta
 *.mdb.meta
+TempAssembly.dll
 
 # Build artifacts
 ExportedObj/
