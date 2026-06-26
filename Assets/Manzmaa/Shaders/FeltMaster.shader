@@ -11,6 +11,7 @@ Shader "Manzmaa/FeltMaster"
         [HDR] _FuzzColor ("Fuzz / Fiber Color", Color) = (1, 0.902, 0.784, 1)
         _FresnelPower ("Fuzz Power", Range(0.5, 8)) = 2.5
         _FuzzStrength ("Fuzz Strength", Range(0, 1)) = 0.15
+        [HDR] _EmissionColor ("Emission (idle glow)", Color) = (0, 0, 0, 0)
     }
 
     SubShader
@@ -29,6 +30,7 @@ Shader "Manzmaa/FeltMaster"
             float _PosterizeSteps;
             float _FresnelPower;
             float _FuzzStrength;
+            float4 _EmissionColor;
         CBUFFER_END
 
         TEXTURE2D(_BaseMap);
@@ -56,6 +58,7 @@ Shader "Manzmaa/FeltMaster"
                 float4 positionOS : POSITION;
                 float3 normalOS   : NORMAL;
                 float2 uv         : TEXCOORD0;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
             struct Varyings
@@ -65,11 +68,14 @@ Shader "Manzmaa/FeltMaster"
                 float3 normalWS    : TEXCOORD1;
                 float3 positionWS  : TEXCOORD2;
                 float  fogCoord    : TEXCOORD3;
+                UNITY_VERTEX_OUTPUT_STEREO
             };
 
             Varyings vert (Attributes IN)
             {
                 Varyings OUT;
+                UNITY_SETUP_INSTANCE_ID(IN);
+                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(OUT);
                 VertexPositionInputs posInputs = GetVertexPositionInputs(IN.positionOS.xyz);
                 VertexNormalInputs   nrmInputs = GetVertexNormalInputs(IN.normalOS);
                 OUT.positionHCS = posInputs.positionCS;
@@ -113,6 +119,9 @@ Shader "Manzmaa/FeltMaster"
                 half fresnel = pow(1.0 - saturate(dot(N, V)), _FresnelPower);
                 litColor += fresnel * _FuzzColor.rgb * _FuzzStrength;
 
+                // Idle-glow emission (driven by IdleGlowController via _EmissionColor; black = off).
+                litColor += _EmissionColor.rgb;
+
                 litColor = MixFog(litColor, IN.fogCoord);
                 return half4(litColor, 1.0);
             }
@@ -133,8 +142,8 @@ Shader "Manzmaa/FeltMaster"
             float3 _LightDirection;
             float3 _LightPosition;
 
-            struct ShadowAttributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; };
-            struct ShadowVaryings   { float4 positionCS : SV_POSITION; };
+            struct ShadowAttributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            struct ShadowVaryings   { float4 positionCS : SV_POSITION; UNITY_VERTEX_OUTPUT_STEREO };
 
             float4 GetShadowPositionHClip(ShadowAttributes input)
             {
@@ -157,6 +166,8 @@ Shader "Manzmaa/FeltMaster"
             ShadowVaryings shadowVert(ShadowAttributes input)
             {
                 ShadowVaryings output;
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
                 output.positionCS = GetShadowPositionHClip(input);
                 return output;
             }
@@ -175,12 +186,14 @@ Shader "Manzmaa/FeltMaster"
             #pragma vertex depthVert
             #pragma fragment depthFrag
 
-            struct DepthAttributes { float4 positionOS : POSITION; };
-            struct DepthVaryings   { float4 positionCS : SV_POSITION; };
+            struct DepthAttributes { float4 positionOS : POSITION; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            struct DepthVaryings   { float4 positionCS : SV_POSITION; UNITY_VERTEX_OUTPUT_STEREO };
 
             DepthVaryings depthVert(DepthAttributes input)
             {
                 DepthVaryings output;
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
                 output.positionCS = TransformObjectToHClip(input.positionOS.xyz);
                 return output;
             }

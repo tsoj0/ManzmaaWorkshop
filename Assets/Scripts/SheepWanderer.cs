@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 using Oculus.Interaction;
@@ -26,12 +27,35 @@ public class SheepWanderer : MonoBehaviour
     [SerializeField] private float grabAnimSpeed = 2f;
     [SerializeField] private float normalAnimSpeed = 1f;
 
+    [Header("Idle Animation")]
+    [SerializeField] private string walkStateName = "sheep";
+    [SerializeField] private string idleStateName = "Idle";
+    [SerializeField, Range(0f, 1f)] private float idleAnimationChance = 0.5f;
+    [SerializeField] private float animationCrossfade = 0.2f;
+    [Tooltip("How long to walk before rolling the dice again.")]
+    [SerializeField] private float walkPhaseDuration = 5f;
+    [Tooltip("Min/max seconds the sheep stays in the Idle pose when the dice picks Idle.")]
+    [SerializeField] private float idlePhaseMinDuration = 2f;
+    [SerializeField] private float idlePhaseMaxDuration = 4f;
+
+    [Header("Audio")]
+    [SerializeField] private AudioClip[] bleatClips;
+    [SerializeField, Range(0f, 1f)] private float bleatVolume = 1f;
+    [SerializeField] private float minGapBetweenBleats = 0.05f;
+    [SerializeField] private float maxGapBetweenBleats = 0.3f;
+    [SerializeField] private AudioSource _audioSource;
+
     private NavMeshAgent _agent;
     private Animator _animator;
     private Rigidbody _rb;
     private float _idleUntil;
     private int _activeGrabs;
     private float _navMeshY;
+    private Coroutine _bleatLoop;
+    private int _lastBleatIndex = -1;
+    private bool _isIdling;
+    private float _idleEndTime;
+    private float _nextAnimationCheck;
 
     void Awake()
     {
@@ -61,6 +85,14 @@ public class SheepWanderer : MonoBehaviour
         if (_animator != null) _animator.cullingMode = AnimatorCullingMode.CullCompletely;
         if (_grabbable == null) _grabbable = GetComponent<Grabbable>();
         if (_grabbable != null) _grabbable.WhenPointerEventRaised += OnPointerEvent;
+
+        if (_audioSource == null) _audioSource = GetComponent<AudioSource>();
+        if (_audioSource == null)
+        {
+            _audioSource = gameObject.AddComponent<AudioSource>();
+            _audioSource.playOnAwake = false;
+            _audioSource.spatialBlend = 1f;
+        }
     }
 
     void OnDestroy()
@@ -74,12 +106,36 @@ public class SheepWanderer : MonoBehaviour
         SnapToNavMesh();
         _navMeshY = transform.position.y;
         _idleUntil = Time.time + Random.Range(0f, maxIdleSeconds);
+        _nextAnimationCheck = Time.time + walkPhaseDuration;
     }
 
     void Update()
     {
         if (_activeGrabs > 0) return;
         if (_agent == null || !_agent.enabled || !_agent.isOnNavMesh) return;
+
+        // Currently in idle pose — hold position, wait for the phase to end.
+        if (_isIdling)
+        {
+            if (Time.time >= _idleEndTime)
+            {
+                _isIdling = false;
+                PlayWalkAnimation();
+                _nextAnimationCheck = Time.time + walkPhaseDuration;
+            }
+            return;
+        }
+
+        // Time-based dice roll: every walkPhaseDuration seconds, maybe switch to idle.
+        if (Time.time >= _nextAnimationCheck)
+        {
+            _nextAnimationCheck = Time.time + walkPhaseDuration;
+            if (Random.value < idleAnimationChance)
+            {
+                EnterIdlePhase();
+                return;
+            }
+        }
 
         if (!_agent.pathPending && _agent.remainingDistance <= arrivalThreshold)
         {
@@ -152,6 +208,11 @@ public class SheepWanderer : MonoBehaviour
 
         if (grabbed)
         {
+            StartBleatLoop();
+            _isIdling = false;
+            PlayWalkAnimation();
+            _nextAnimationCheck = Time.time + walkPhaseDuration;
+
             if (_agent != null && _agent.enabled)
             {
                 if (_agent.isOnNavMesh) _agent.ResetPath();
@@ -166,6 +227,8 @@ public class SheepWanderer : MonoBehaviour
         }
         else
         {
+            StopBleatLoop();
+
             if (_rb != null)
             {
                 _rb.isKinematic = false;
@@ -214,5 +277,66 @@ public class SheepWanderer : MonoBehaviour
         {
             _agent.Warp(hit.position);
         }
+    }
+
+    private void StartBleatLoop()
+    {
+        if (_bleatLoop != null) return;
+        if (_audioSource == null || bleatClips == null || bleatClips.Length == 0) return;
+        _bleatLoop = StartCoroutine(BleatLoopWhileGrabbed());
+    }
+
+    private void StopBleatLoop()
+    {
+        if (_bleatLoop != null)
+        {
+            StopCoroutine(_bleatLoop);
+            _bleatLoop = null;
+        }
+        if (_audioSource != null) _audioSource.Stop();
+    }
+
+    private IEnumerator BleatLoopWhileGrabbed()
+    {
+        while (_activeGrabs > 0)
+        {
+            AudioClip clip = PickRandomBleat();
+            if (clip == null) yield break;
+            _audioSource.PlayOneShot(clip, bleatVolume);
+            float gap = Random.Range(minGapBetweenBleats, maxGapBetweenBleats);
+            yield return new WaitForSeconds(clip.length + gap);
+        }
+        _bleatLoop = null;
+    }
+
+    private void EnterIdlePhase()
+    {
+        _isIdling = true;
+        _idleEndTime = Time.time + Random.Range(idlePhaseMinDuration, idlePhaseMaxDuration);
+
+        // Stop walking so the sheep stands still while the idle anim plays.
+        // ResetPath drops the destination; desiredVelocity goes to zero, so FixedUpdate
+        // stops feeding velocity into the Rigidbody.
+        if (_agent != null && _agent.isOnNavMesh) _agent.ResetPath();
+
+        if (_animator != null && !string.IsNullOrEmpty(idleStateName))
+            _animator.CrossFadeInFixedTime(idleStateName, animationCrossfade);
+    }
+
+    private void PlayWalkAnimation()
+    {
+        if (_animator == null) return;
+        if (string.IsNullOrEmpty(walkStateName)) return;
+        _animator.CrossFadeInFixedTime(walkStateName, animationCrossfade);
+    }
+
+    private AudioClip PickRandomBleat()
+    {
+        if (bleatClips == null || bleatClips.Length == 0) return null;
+        if (bleatClips.Length == 1) return bleatClips[0];
+        int idx;
+        do { idx = Random.Range(0, bleatClips.Length); } while (idx == _lastBleatIndex);
+        _lastBleatIndex = idx;
+        return bleatClips[idx];
     }
 }

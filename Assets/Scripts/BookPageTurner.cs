@@ -10,11 +10,6 @@ public class Book : MonoBehaviour
     [SerializeField] List<Transform> pages;
     [SerializeField] float pageOffsetX = 0.02f;
 
-    [Header("Book Positions")]
-    [SerializeField] Vector3 startPosition = new Vector3(-4.56f, -2.43f, -1.85f);
-    [SerializeField] Vector3 readingPosition = new Vector3(-5.9f, -3.36f, 0f);
-    [SerializeField] Vector3 endPosition = new Vector3(-4.56f, -2.43f, -1.85f);
-
     [Header("UI & Audio")]
     [SerializeField] GameObject backButton;
     [SerializeField] GameObject forwardButton;
@@ -24,6 +19,12 @@ public class Book : MonoBehaviour
     private List<Vector3> initialPagePositions = new List<Vector3>();
     private int index = -1;
     private bool rotate = false;
+
+    /// <summary>
+    /// True while the book is "opened" (a middle page is showing): the first page has been turned
+    /// and the last page has not. False at the cover (no page turned yet) and at the end (last page turned).
+    /// </summary>
+    public bool IsOpened => pages != null && index >= 0 && index < pages.Count - 1;
 
     private void Start()
     {
@@ -59,11 +60,10 @@ public class Book : MonoBehaviour
 
         for (int i = 0; i < pages.Count; i++)
         {
-            pages[i].transform.rotation = Quaternion.identity;
+            pages[i].transform.localRotation = Quaternion.identity;
             pages[i].localPosition = initialPagePositions[i];
         }
 
-        transform.localPosition = startPosition;
         index = -1;
         rotate = false;
         pages[0].SetAsLastSibling();
@@ -107,82 +107,58 @@ public class Book : MonoBehaviour
 
     IEnumerator RotateRoutine(float angle, bool forward)
     {
-        rotate = true;
+        BookInteraction bookInteraction = GetComponent<BookInteraction>();
+if (bookInteraction != null) bookInteraction.OnPageTurned();
+rotate = true;
         if (audioSource != null && page != null) audioSource.PlayOneShot(page);
 
         float value = 0f;
         Quaternion targetRotation = Quaternion.Euler(0, angle, 0);
-        Quaternion startRotation = pages[index].rotation;
+        Quaternion startRotation = pages[index].localRotation;
 
-        // Snapshot all positions before move
         List<Vector3> startPositions = new List<Vector3>();
         for (int i = 0; i < pages.Count; i++)
             startPositions.Add(pages[i].localPosition);
 
-        // Calculate target position for every page
         List<Vector3> targetPositions = new List<Vector3>();
         for (int i = 0; i < pages.Count; i++)
         {
             if (forward)
             {
                 if (i == index)
-                    // Turning page — stays in place, rotation handles it
                     targetPositions.Add(startPositions[i]);
                 else if (i > index)
-                    // Unturned queue — shift forward +0.02
                     targetPositions.Add(startPositions[i] + new Vector3(pageOffsetX, 0f, 0f));
                 else
-                    // Already turned stack — shift back -0.02
                     targetPositions.Add(startPositions[i] + new Vector3(-pageOffsetX, 0f, 0f));
             }
             else
             {
                 if (i == index)
-                    // Unturning page — stays in place
                     targetPositions.Add(startPositions[i]);
                 else if (i > index)
-                    // Queue — shift back -0.02
                     targetPositions.Add(startPositions[i] + new Vector3(-pageOffsetX, 0f, 0f));
                 else
-                    // Already turned stack — shift forward +0.02
                     targetPositions.Add(startPositions[i] + new Vector3(pageOffsetX, 0f, 0f));
             }
         }
-
-        // Book position
-        Vector3 bookStartPos = transform.localPosition;
-        Vector3 bookTargetPos = bookStartPos;
-        bool moveBook = false;
-
-        if (forward && index == 0) { bookTargetPos = readingPosition; moveBook = true; }
-        else if (forward && index == pages.Count - 1) { bookTargetPos = endPosition; moveBook = true; }
-        else if (!forward && index == 0) { bookTargetPos = startPosition; moveBook = true; }
-        else if (!forward && index == pages.Count - 1) { bookTargetPos = readingPosition; moveBook = true; }
 
         while (true)
         {
             value += Time.deltaTime * pageSpeed;
             float t = Mathf.Clamp01(value);
 
-            // Rotate current page
-            pages[index].rotation = Quaternion.Slerp(startRotation, targetRotation, t);
+            pages[index].localRotation = Quaternion.Slerp(startRotation, targetRotation, t);
 
-            // Move all pages
             for (int i = 0; i < pages.Count; i++)
                 pages[i].localPosition = Vector3.Lerp(startPositions[i], targetPositions[i], t);
 
-            // Move book
-            if (moveBook)
-                transform.localPosition = Vector3.Lerp(bookStartPos, bookTargetPos, t);
-
             if (t >= 1f)
             {
-                // Snap to final values
-                pages[index].rotation = targetRotation;
+                pages[index].localRotation = targetRotation;
                 for (int i = 0; i < pages.Count; i++)
                     pages[i].localPosition = targetPositions[i];
 
-                if (moveBook) transform.localPosition = bookTargetPos;
                 if (!forward) index--;
 
                 rotate = false;

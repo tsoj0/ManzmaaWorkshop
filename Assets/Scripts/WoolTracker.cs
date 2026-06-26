@@ -1,66 +1,32 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class WoolTracker : MonoBehaviour
 {
-    [Header("Scene Transition")]
-    [SerializeField] private string nextSceneName = "Scene2";
-    [SerializeField] private float sceneFadeDuration = 3f;
+    [Header("Phase advance")]
+    [Tooltip("Advance shearing -> beating once this many wool patches have been detached from the sheep.")]
+    [SerializeField] private int patchesToAdvance = 180;
 
-    private int _totalWool;
     private int _cutCount;
     private readonly HashSet<int> _cutIDs = new HashSet<int>();
     private bool _transitioning;
 
-    void Awake()
-    {
-        // Total wool = number of cuttable wool patches (each has a SphereCollider)
-        foreach (var sc in GetComponentsInChildren<SphereCollider>(true))
-            _totalWool++;
-    }
+    /// <summary>The shearing goal: patches that must be detached before beating begins. Read by
+    /// ManzmaaFeedback so the shear2 cue can fire at the half mark.</summary>
+    public int PatchesToAdvance => patchesToAdvance;
 
-    // Called by WoolCutter each time a wool patch is cut.
+    // Called by WoolCutter each time a wool patch is cut (detached).
     public void OnWoolCut(GameObject wool)
     {
         if (!_cutIDs.Add(wool.GetInstanceID())) return;
         _cutCount++;
 
-        if (!_transitioning && _totalWool > 0 && _cutCount >= _totalWool)
+        if (!_transitioning && _cutCount >= patchesToAdvance)
         {
             _transitioning = true;
-            StartCoroutine(FadeAndLoadNextScene());
+            // Single-scene merge: advance shearing -> beating once enough patches are detached.
+            // PhaseManager owns the fade; the guard means a late second tracker can't skip ahead.
+            PhaseManager.Instance?.AdvancePhase(PhaseManager.Phase.Shearing);
         }
-    }
-
-    // Fade the headset view to black over sceneFadeDuration, then load the next scene.
-    IEnumerator FadeAndLoadNextScene()
-    {
-        var ovrFade = GetOrAddScreenFade();
-        if (ovrFade != null)
-        {
-            ovrFade.fadeColor = Color.black;
-            ovrFade.fadeTime = sceneFadeDuration;
-            ovrFade.FadeOut();
-        }
-
-        yield return new WaitForSeconds(sceneFadeDuration);
-
-        if (!string.IsNullOrEmpty(nextSceneName))
-            SceneManager.LoadScene(nextSceneName);
-    }
-
-    OVRScreenFade GetOrAddScreenFade()
-    {
-        var existing = FindObjectOfType<OVRScreenFade>();
-        if (existing != null) return existing;
-
-        var rig = FindObjectOfType<OVRCameraRig>();
-        if (rig == null) return null;
-
-        var fade = rig.centerEyeAnchor.gameObject.AddComponent<OVRScreenFade>();
-        fade.fadeColor = Color.black;
-        return fade;
     }
 }

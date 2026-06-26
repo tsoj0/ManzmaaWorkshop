@@ -29,13 +29,14 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _FresnelPower: 3.5
-    - _FuzzStrength: 0.18
-    - _NoiseScale: 15
-    - _NoiseStrength: 0.25
-    - _PosterizeSteps: 4
+    - _FresnelPower: 0.5
+    - _FuzzStrength: 0
+    - _NoiseScale: 60
+    - _NoiseStrength: 0
+    - _PosterizeSteps: 2
     - _UseMap: 0
     m_Colors:
-    - _BaseColor: {r: 0.961, g: 0.941, b: 0.91, a: 1}
-    - _FuzzColor: {r: 1, g: 0.949, b: 0.886, a: 1}
+    - _BaseColor: {r: 0.7264151, g: 0.60648805, b: 0.60648805, a: 1}
+    - _EmissionColor: {r: 0, g: 0, b: 0, a: 0}
+    - _FuzzColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []

@@ -3,7 +3,27 @@ guid: 106cfcb370e5074439cf473172739011
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.004
+    second: {fileID: 2100000, guid: 787e6481982abe4429c28eb54bca3c9d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.005
+    second: {fileID: 2100000, guid: b5e1eef8aec458646974085906587658, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wool_DustBrown
+    second: {fileID: 2100000, guid: 864494627698970429c0eeadd7474db2, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: "\u0411\u0435\u0437_\u0438\u043C\u0435\u043D\u0438-1-\u0432\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u043E\u0444\u044B\u0432"
+    second: {fileID: 2800000, guid: 903edecf5501e9042984cfdc566806d6, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0

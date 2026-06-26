@@ -34,6 +34,7 @@ Material:
     - _PosterizeSteps: 4
     - _UseMap: 0
     m_Colors:
-    - _BaseColor: {r: 0.831, g: 0.39999998, b: 0.22699997, a: 1}
+    - _BaseColor: {r: 0.8490566, g: 0.7260464, b: 0.6768423, a: 1}
+    - _EmissionColor: {r: 0, g: 0, b: 0, a: 0}
     - _FuzzColor: {r: 1, g: 0.902, b: 0.784, a: 1}
   m_BuildTextureStacks: []

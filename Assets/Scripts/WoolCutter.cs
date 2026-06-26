@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class WoolCutter : MonoBehaviour
@@ -8,11 +9,34 @@ public class WoolCutter : MonoBehaviour
     public GameObject woolParticlePrefab;
     public LayerMask woolLayer;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip cutterToneClip;
+    [SerializeField, Range(0f, 1f)] private float cutterToneVolume = 1f;
+    [SerializeField] private AudioSource cutterAudioSource;
+
+    [Header("Haptics (right hand only)")]
+    [SerializeField, Range(0f, 1f)] private float hapticFrequency = 1f;
+    [SerializeField, Range(0f, 1f)] private float hapticAmplitude = 0.7f;
+    [SerializeField] private float hapticDuration = 0.15f;
+    private const OVRInput.Controller HapticController = OVRInput.Controller.RTouch;
+
+    private void Awake()
+    {
+        if (cutterAudioSource == null) cutterAudioSource = GetComponent<AudioSource>();
+        if (cutterAudioSource == null)
+        {
+            cutterAudioSource = gameObject.AddComponent<AudioSource>();
+            cutterAudioSource.playOnAwake = false;
+            cutterAudioSource.spatialBlend = 1f;
+        }
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if (((1 << other.gameObject.layer) & woolLayer) != 0)
         {
             IdleGlowController.NotifyTouched(other.gameObject);
+            PlayCutterFeedback();
             CutWool(other.gameObject);
         }
     }
@@ -43,9 +67,29 @@ public class WoolCutter : MonoBehaviour
         rb.mass = woolMass;
         rb.drag = woolDrag;
 
+        // Let the freshly-cut piece report when it settles (drives the Manzmaa wool-landing
+        // count). Settling is detected from the Rigidbody coming to rest, never from collisions.
+        if (wool.GetComponent<WoolPiece>() == null)
+            wool.AddComponent<WoolPiece>();
+
         if (woolParticlePrefab != null)
             Instantiate(woolParticlePrefab, wool.transform.position, Quaternion.identity);
 
         tracker?.OnWoolCut(wool);
+    }
+
+    private void PlayCutterFeedback()
+    {
+        if (cutterAudioSource != null && cutterToneClip != null)
+            cutterAudioSource.PlayOneShot(cutterToneClip, cutterToneVolume);
+
+        StartCoroutine(PulseHaptics());
+    }
+
+    private IEnumerator PulseHaptics()
+    {
+        OVRInput.SetControllerVibration(hapticFrequency, hapticAmplitude, HapticController);
+        yield return new WaitForSeconds(hapticDuration);
+        OVRInput.SetControllerVibration(0f, 0f, HapticController);
     }
 }
