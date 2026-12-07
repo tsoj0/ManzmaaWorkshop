@@ -3,7 +3,37 @@ guid: 7b1a86a40e98b5a4497b93099f7c9e6e
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Felt_Blue
+    second: {fileID: 2100000, guid: 8d003b5f41fa16b41a6ae49240826588, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Felt_Brown
+    second: {fileID: 2100000, guid: 14511f662abc7de47a65d7d421601ee7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Felt_Cream
+    second: {fileID: 2100000, guid: 0069d9ea18397e646ab5ffad7e54d011, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Felt_Red
+    second: {fileID: 2100000, guid: ad1004bd55c16c0488fbf11bd3cccda8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_TitleImage
+    second: {fileID: 2100000, guid: 302237742f5a198428f094cbdaf059d3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_VideoScreen
+    second: {fileID: 2100000, guid: 960ca7877d485784d9feba1f2a51b4a4, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -53,6 +53,14 @@ public class TutorialSequence : MonoBehaviour
     private void Start()
     {
         if (tutorialGroup == null) tutorialGroup = GetComponent<CanvasGroup>();
+
+        // Reloaded into a phase by the nav HUD (◀ / ↻): no intro, straight into play.
+        if (PhaseManager.ConsumeSkipTutorial())
+        {
+            FinishInstantly();
+            return;
+        }
+
         GoToStep(0);
     }
 
@@ -202,6 +210,25 @@ public class TutorialSequence : MonoBehaviour
             ManzmaaFeedback.Instance?.OnTutorialComplete();
         }
 
+        gameObject.SetActive(false);
+    }
+
+    /// <summary>End the tutorial at once, silently (no skip sound, no completion cue).</summary>
+    private void FinishInstantly()
+    {
+        _completing = true;
+        _finished = true;
+        if (narrator != null) narrator.Stop();
+        if (stepPanels != null)
+            foreach (var p in stepPanels) if (p != null) p.SetActive(false);
+        ApplyFadeAlpha(0f);
+        SetGroupNonInteractive(tutorialGroup);
+        if (extraFadeGroups != null)
+            foreach (var g in extraFadeGroups) SetGroupNonInteractive(g);
+        if (dimSphereRenderer != null) dimSphereRenderer.gameObject.SetActive(false);
+        if (revealOnComplete != null)
+            foreach (var go in revealOnComplete)
+                if (go != null) go.SetActive(true);
         gameObject.SetActive(false);
     }
 

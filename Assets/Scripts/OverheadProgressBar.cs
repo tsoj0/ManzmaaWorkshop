@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// A self-building world-space progress bar that floats above a target object, billboards toward
-/// the camera, and shows a horizontal fill plus a numeric label. Created entirely from code
+/// the camera, and shows a horizontal fill (no text). Created entirely from code
 /// (no prefab needed) via <see cref="Create"/>, so drivers can spawn one with a single call.
 ///
 /// Used two ways in this project:
@@ -25,13 +25,12 @@ public class OverheadProgressBar : MonoBehaviour
     [SerializeField] private Color fillHigh = new Color(0.32f, 0.82f, 0.36f);
 
     // Canvas "pixels" per world unit. The canvas is authored in these pixels then scaled down so the
-    // bar ends up worldWidth metres wide, keeping text crisp.
+    // bar ends up worldWidth metres wide.
     private const float PPU = 500f;
 
     private Camera _cam;
     private Canvas _canvas;
     private Image _fill;
-    private Text _label;
     private bool _built;
     private bool _suppressed; // explicitly hidden by a driver (clump beaten / wool cleared)
 
@@ -82,20 +81,6 @@ public class OverheadProgressBar : MonoBehaviour
         _fill.color = fillHigh;
         Stretch(_fill.rectTransform, pad);
 
-        // Numeric label centred over the bar.
-        var lblGo = new GameObject("Label", typeof(RectTransform));
-        lblGo.transform.SetParent(rt, false);
-        _label = lblGo.AddComponent<Text>();
-        _label.font = BuiltinFont();
-        _label.alignment = TextAnchor.MiddleCenter;
-        _label.color = Color.white;
-        _label.raycastTarget = false;
-        _label.fontStyle = FontStyle.Bold;
-        _label.horizontalOverflow = HorizontalWrapMode.Overflow;
-        _label.verticalOverflow = VerticalWrapMode.Overflow;
-        _label.fontSize = Mathf.Max(1, Mathf.RoundToInt(worldHeight * PPU * 0.68f));
-        Stretch(_label.rectTransform, 0f);
-
         _cam = Camera.main;
     }
 
@@ -128,7 +113,7 @@ public class OverheadProgressBar : MonoBehaviour
         if (_cam != null) transform.rotation = _cam.transform.rotation; // face the viewer, no mirroring
     }
 
-    /// <summary>Set the fill (0..1) and the centred label text.</summary>
+    /// <summary>Set the fill (0..1). <paramref name="label"/> is ignored (no text is shown).</summary>
     public void SetValue(float fill01, string label)
     {
         if (!_built) Build();
@@ -138,7 +123,7 @@ public class OverheadProgressBar : MonoBehaviour
             _fill.fillAmount = fill01;
             _fill.color = Color.Lerp(fillLow, fillHigh, fill01);
         }
-        if (_label != null) _label.text = label;
+        // No text in the experience: the label argument is kept for callers but not shown.
     }
 
     /// <summary>Override the fill colour endpoints (low = empty, high = full).</summary>
@@ -174,13 +159,6 @@ public class OverheadProgressBar : MonoBehaviour
         rt.pivot = new Vector2(0.5f, 0.5f);
         rt.offsetMin = new Vector2(pad, pad);
         rt.offsetMax = new Vector2(-pad, -pad);
-    }
-
-    private static Font BuiltinFont()
-    {
-        Font f = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        if (f == null) f = Resources.GetBuiltinResource<Font>("Arial.ttf");
-        return f;
     }
 
     private static Sprite WhiteSprite()

@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Drives the single-scene experience through its phases by toggling pre-placed, deactivated object
@@ -51,7 +52,25 @@ public class PhaseManager : MonoBehaviour
         }
     }
 
+    /// <summary>True once the last step is done (the felt is finished). ↻ then restarts from the very start.</summary>
+    public bool ExperienceFinished { get; private set; }
+
     private bool _transitioning;
+
+    // Set just before a reload so the reloaded scene opens straight into this phase (the nav HUD's
+    // ◀ and ↻). A reload gives every phase a clean state (sheep wool, clumps, quilt), which toggling
+    // groups back on could not.
+    private static Phase? _pendingStartPhase;
+    private static bool _skipTutorialOnLoad;
+
+    /// <summary>TutorialSequence asks this once at start: true if the scene was reloaded into a phase,
+    /// so the intro is skipped.</summary>
+    public static bool ConsumeSkipTutorial()
+    {
+        bool skip = _skipTutorialOnLoad;
+        _skipTutorialOnLoad = false;
+        return skip;
+    }
 
     private void Awake()
     {
@@ -71,6 +90,70 @@ public class PhaseManager : MonoBehaviour
         SetGroupActive(shearingGroup, true);
         SetGroupActive(beatingGroup, false);
         SetGroupActive(feltingGroup, false);
+
+        if (_pendingStartPhase.HasValue)
+        {
+            Phase target = _pendingStartPhase.Value;
+            _pendingStartPhase = null;
+            if (target != Phase.Shearing) StartCoroutine(JumpRoutine(target));
+        }
+    }
+
+    // ---- Nav HUD (◀ previous / ↻ restart / ▶ next) ----------------------------
+
+    /// <summary>◀ — go back one phase (reload into it). From Shearing, back to the very start (intro).</summary>
+    public void PreviousStep()
+    {
+        if (_transitioning) return;
+        if (Current == Phase.Shearing) ReloadInto(null);
+        else ReloadInto(Current - 1);
+    }
+
+    /// <summary>↻ — restart the current phase. Once everything is finished, restart the whole experience.</summary>
+    public void RestartStep()
+    {
+        if (_transitioning) return;
+        ReloadInto(ExperienceFinished ? (Phase?)null : Current);
+    }
+
+    /// <summary>Called when the last step is done, so ↻ restarts the whole experience.</summary>
+    public void MarkFinished() => ExperienceFinished = true;
+
+    /// <summary>Reload the scene. With a phase, it opens straight into that phase (intro skipped);
+    /// with null it starts from the very beginning.</summary>
+    private void ReloadInto(Phase? phase)
+    {
+        _transitioning = true;
+        StartCoroutine(ReloadRoutine(phase));
+    }
+
+    private IEnumerator ReloadRoutine(Phase? phase)
+    {
+        OVRScreenFade fade = GetOrAddScreenFade();
+        float wait = Mathf.Min(fadeDuration, 0.6f);
+        if (fade != null)
+        {
+            fade.fadeColor = Color.black;
+            fade.fadeTime = wait;
+            fade.FadeOut();
+            yield return new WaitForSecondsRealtime(wait);
+        }
+
+        _pendingStartPhase = phase;
+        _skipTutorialOnLoad = phase.HasValue;
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    // Reloaded into a later phase: run each phase change in turn, instantly, so every phase's
+    // set-up and clean-up (clear wool, start beating, begin felting) happens exactly as in play.
+    private IEnumerator JumpRoutine(Phase target)
+    {
+        _transitioning = true;
+        yield return null;   // let every other Start run first (FeltingSequence, tutorial skip, ...)
+        while (Current < target && GroupFor(Current + 1) != null && GroupFor(Current + 1).Length > 0)
+            ApplyPhaseChange(Current + 1, runIntro: Current + 1 == target);
+        _transitioning = false;
     }
 
     /// <summary>Advance one phase (Shearing -> Beating -> Felting). Ignored at the last phase that has
@@ -134,6 +217,21 @@ public class PhaseManager : MonoBehaviour
         }
 
         // Swap groups under cover of black.
+        ApplyPhaseChange(next);
+
+        if (fade != null)
+        {
+            fade.fadeTime = fadeDuration;
+            fade.FadeIn();
+            yield return new WaitForSeconds(fadeDuration);
+        }
+
+        _transitioning = false;
+    }
+
+    /// <summary>The phase change itself: swap the groups and run the phase's set-up.</summary>
+    private void ApplyPhaseChange(Phase next, bool runIntro = true)
+    {
         Phase leaving = Current;
         SetGroupActive(GroupFor(leaving), false);
         if (leaving == Phase.Shearing)
@@ -144,24 +242,15 @@ public class PhaseManager : MonoBehaviour
         SetGroupActive(GroupFor(next), true);
         Current = next;
 
-        if (next == Phase.Beating)
+        if (next == Phase.Beating && runIntro)
             ManzmaaFeedback.Instance?.StartBeating();  // fighting sticker + Beat1 intro cue
 
         if (next == Phase.Felting)
         {
-            // Still under black, so the player can be moved to the felting spot unseen.
+            // Under black (or at load), so the player can be moved to the felting spot unseen.
             var felting = FindAnyObjectByType<FeltingSequence>();
             if (felting != null) felting.Begin();
         }
-
-        if (fade != null)
-        {
-            fade.fadeTime = fadeDuration;
-            fade.FadeIn();
-            yield return new WaitForSeconds(fadeDuration);
-        }
-
-        _transitioning = false;
     }
 
     private GameObject[] GroupFor(Phase p)

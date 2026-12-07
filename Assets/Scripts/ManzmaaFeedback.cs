@@ -249,6 +249,7 @@ public class ManzmaaFeedback : MonoBehaviour
     /// the Restart button big and centred so the player can start over.</summary>
     private void ShowEndRestart()
     {
+        PhaseManager.Instance?.MarkFinished();   // the nav HUD's ↻ now restarts the whole experience
         if (nextStepButton != null) nextStepButton.SetActive(false);
         if (restartButton == null) return;
         EnsureCanvasActive(restartButton);
