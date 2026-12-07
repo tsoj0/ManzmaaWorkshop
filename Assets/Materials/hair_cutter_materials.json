@@ -1,0 +1,690 @@
+{
+  "Clipper_Blade": {
+    "name": "Clipper_Blade",
+    "viewport_color": [
+      0.8,
+      0.82,
+      0.86,
+      1.0
+    ],
+    "use_nodes": true,
+    "inputs": {
+      "Base Color": [
+        0.8,
+        0.82,
+        0.86,
+        1.0
+      ],
+      "Metallic": 0.92,
+      "Roughness": 0.18,
+      "IOR": 1.5,
+      "Alpha": 1.0,
+      "Normal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Weight": 0.0,
+      "Diffuse Roughness": 0.0,
+      "Subsurface Weight": 0.0,
+      "Subsurface Radius": [
+        1.0,
+        0.2,
+        0.1
+      ],
+      "Subsurface Scale": 0.05,
+      "Subsurface IOR": 1.4,
+      "Subsurface Anisotropy": 0.0,
+      "Specular IOR Level": 0.5,
+      "Specular Tint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Anisotropic": 0.0,
+      "Anisotropic Rotation": 0.0,
+      "Tangent": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Transmission Weight": 0.0,
+      "Coat Weight": 0.0,
+      "Coat Roughness": 0.03,
+      "Coat IOR": 1.5,
+      "Coat Tint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Coat Normal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Sheen Weight": 0.0,
+      "Sheen Roughness": 0.5,
+      "Sheen Tint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Emission Color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Emission Strength": 0.0,
+      "Thin Film Thickness": 0.0,
+      "Thin Film IOR": 1.33
+    },
+    "textures": {},
+    "shader": "Principled BSDF"
+  },
+  "Clipper_Body": {
+    "name": "Clipper_Body",
+    "viewport_color": [
+      0.32,
+      0.34,
+      0.4,
+      1.0
+    ],
+    "use_nodes": true,
+    "inputs": {
+      "Base Color": [
+        0.32,
+        0.34,
+        0.4,
+        1.0
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.55,
+      "IOR": 1.5,
+      "Alpha": 1.0,
+      "Normal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Weight": 0.0,
+      "Diffuse Roughness": 0.0,
+      "Subsurface Weight": 0.0,
+      "Subsurface Radius": [
+        1.0,
+        0.2,
+        0.1
+      ],
+      "Subsurface Scale": 0.05,
+      "Subsurface IOR": 1.4,
+      "Subsurface Anisotropy": 0.0,
+      "Specular IOR Level": 0.5,
+      "Specular Tint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Anisotropic": 0.0,
+      "Anisotropic Rotation": 0.0,
+      "Tangent": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Transmission Weight": 0.0,
+      "Coat Weight": 0.0,
+      "Coat Roughness": 0.03,
+      "Coat IOR": 1.5,
+      "Coat Tint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Coat Normal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Sheen Weight": 0.0,
+      "Sheen Roughness": 0.5,
+      "Sheen Tint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Emission Color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Emission Strength": 0.0,
+      "Thin Film Thickness": 0.0,
+      "Thin Film IOR": 1.33
+    },
+    "textures": {},
+    "shader": "Principled BSDF"
+  },
+  "Clipper_Button": {
+    "name": "Clipper_Button",
+    "viewport_color": [
+      0.86,
+      0.12,
+      0.1,
+      1.0
+    ],
+    "use_nodes": true,
+    "inputs": {
+      "Base Color": [
+        0.86,
+        0.12,
+        0.1,
+        1.0
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.32,
+      "IOR": 1.5,
+      "Alpha": 1.0,
+      "Normal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Weight": 0.0,
+      "Diffuse Roughness": 0.0,
+      "Subsurface Weight": 0.0,
+      "Subsurface Radius": [
+        1.0,
+        0.2,
+        0.1
+      ],
+      "Subsurface Scale": 0.05,
+      "Subsurface IOR": 1.4,
+      "Subsurface Anisotropy": 0.0,
+      "Specular IOR Level": 0.5,
+      "Specular Tint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Anisotropic": 0.0,
+      "Anisotropic Rotation": 0.0,
+      "Tangent": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Transmission Weight": 0.0,
+      "Coat Weight": 0.0,
+      "Coat Roughness": 0.03,
+      "Coat IOR": 1.5,
+      "Coat Tint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Coat Normal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Sheen Weight": 0.0,
+      "Sheen Roughness": 0.5,
+      "Sheen Tint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Emission Color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Emission Strength": 0.0,
+      "Thin Film Thickness": 0.0,
+      "Thin Film IOR": 1.33
+    },
+    "textures": {},
+    "shader": "Principled BSDF"
+  },
+  "Clipper_Cord": {
+    "name": "Clipper_Cord",
+    "viewport_color": [
+      0.05,
+      0.05,
+      0.06,
+      1.0
+    ],
+    "use_nodes": true,
+    "inputs": {
+      "Base Color": [
+        0.05,
+        0.05,
+        0.06,
+        1.0
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.7,
+      "IOR": 1.5,
+      "Alpha": 1.0,
+      "Normal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Weight": 0.0,
+      "Diffuse Roughness": 0.0,
+      "Subsurface Weight": 0.0,
+      "Subsurface Radius": [
+        1.0,
+        0.2,
+        0.1
+      ],
+      "Subsurface Scale": 0.05,
+      "Subsurface IOR": 1.4,
+      "Subsurface Anisotropy": 0.0,
+      "Specular IOR Level": 0.5,
+      "Specular Tint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Anisotropic": 0.0,
+      "Anisotropic Rotation": 0.0,
+      "Tangent": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Transmission Weight": 0.0,
+      "Coat Weight": 0.0,
+      "Coat Roughness": 0.03,
+      "Coat IOR": 1.5,
+      "Coat Tint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Coat Normal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Sheen Weight": 0.0,
+      "Sheen Roughness": 0.5,
+      "Sheen Tint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Emission Color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Emission Strength": 0.0,
+      "Thin Film Thickness": 0.0,
+      "Thin Film IOR": 1.33
+    },
+    "textures": {},
+    "shader": "Principled BSDF"
+  },
+  "Clipper_Grip": {
+    "name": "Clipper_Grip",
+    "viewport_color": [
+      0.08,
+      0.08,
+      0.1,
+      1.0
+    ],
+    "use_nodes": true,
+    "inputs": {
+      "Base Color": [
+        0.08,
+        0.08,
+        0.1,
+        1.0
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.92,
+      "IOR": 1.5,
+      "Alpha": 1.0,
+      "Normal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Weight": 0.0,
+      "Diffuse Roughness": 0.0,
+      "Subsurface Weight": 0.0,
+      "Subsurface Radius": [
+        1.0,
+        0.2,
+        0.1
+      ],
+      "Subsurface Scale": 0.05,
+      "Subsurface IOR": 1.4,
+      "Subsurface Anisotropy": 0.0,
+      "Specular IOR Level": 0.5,
+      "Specular Tint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Anisotropic": 0.0,
+      "Anisotropic Rotation": 0.0,
+      "Tangent": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Transmission Weight": 0.0,
+      "Coat Weight": 0.0,
+      "Coat Roughness": 0.03,
+      "Coat IOR": 1.5,
+      "Coat Tint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Coat Normal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Sheen Weight": 0.0,
+      "Sheen Roughness": 0.5,
+      "Sheen Tint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Emission Color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Emission Strength": 0.0,
+      "Thin Film Thickness": 0.0,
+      "Thin Film IOR": 1.33
+    },
+    "textures": {},
+    "shader": "Principled BSDF"
+  },
+  "Clipper_Head": {
+    "name": "Clipper_Head",
+    "viewport_color": [
+      0.18,
+      0.18,
+      0.21,
+      1.0
+    ],
+    "use_nodes": true,
+    "inputs": {
+      "Base Color": [
+        0.18,
+        0.18,
+        0.21,
+        1.0
+      ],
+      "Metallic": 0.45,
+      "Roughness": 0.4,
+      "IOR": 1.5,
+      "Alpha": 1.0,
+      "Normal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Weight": 0.0,
+      "Diffuse Roughness": 0.0,
+      "Subsurface Weight": 0.0,
+      "Subsurface Radius": [
+        1.0,
+        0.2,
+        0.1
+      ],
+      "Subsurface Scale": 0.05,
+      "Subsurface IOR": 1.4,
+      "Subsurface Anisotropy": 0.0,
+      "Specular IOR Level": 0.5,
+      "Specular Tint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Anisotropic": 0.0,
+      "Anisotropic Rotation": 0.0,
+      "Tangent": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Transmission Weight": 0.0,
+      "Coat Weight": 0.0,
+      "Coat Roughness": 0.03,
+      "Coat IOR": 1.5,
+      "Coat Tint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Coat Normal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Sheen Weight": 0.0,
+      "Sheen Roughness": 0.5,
+      "Sheen Tint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Emission Color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Emission Strength": 0.0,
+      "Thin Film Thickness": 0.0,
+      "Thin Film IOR": 1.33
+    },
+    "textures": {},
+    "shader": "Principled BSDF"
+  },
+  "Clipper_LED": {
+    "name": "Clipper_LED",
+    "viewport_color": [
+      0.2,
+      0.95,
+      0.3,
+      1.0
+    ],
+    "use_nodes": true,
+    "inputs": {
+      "Base Color": [
+        0.2,
+        0.95,
+        0.3,
+        1.0
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.22,
+      "IOR": 1.5,
+      "Alpha": 1.0,
+      "Normal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Weight": 0.0,
+      "Diffuse Roughness": 0.0,
+      "Subsurface Weight": 0.0,
+      "Subsurface Radius": [
+        1.0,
+        0.2,
+        0.1
+      ],
+      "Subsurface Scale": 0.05,
+      "Subsurface IOR": 1.4,
+      "Subsurface Anisotropy": 0.0,
+      "Specular IOR Level": 0.5,
+      "Specular Tint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Anisotropic": 0.0,
+      "Anisotropic Rotation": 0.0,
+      "Tangent": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Transmission Weight": 0.0,
+      "Coat Weight": 0.0,
+      "Coat Roughness": 0.03,
+      "Coat IOR": 1.5,
+      "Coat Tint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Coat Normal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Sheen Weight": 0.0,
+      "Sheen Roughness": 0.5,
+      "Sheen Tint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Emission Color": [
+        0.2,
+        1.0,
+        0.3,
+        1.0
+      ],
+      "Emission Strength": 3.0,
+      "Thin Film Thickness": 0.0,
+      "Thin Film IOR": 1.33
+    },
+    "textures": {},
+    "shader": "Principled BSDF"
+  },
+  "Clipper_Logo": {
+    "name": "Clipper_Logo",
+    "viewport_color": [
+      0.85,
+      0.85,
+      0.88,
+      1.0
+    ],
+    "use_nodes": true,
+    "inputs": {
+      "Base Color": [
+        0.85,
+        0.85,
+        0.88,
+        1.0
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.35,
+      "IOR": 1.5,
+      "Alpha": 1.0,
+      "Normal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Weight": 0.0,
+      "Diffuse Roughness": 0.0,
+      "Subsurface Weight": 0.0,
+      "Subsurface Radius": [
+        1.0,
+        0.2,
+        0.1
+      ],
+      "Subsurface Scale": 0.05,
+      "Subsurface IOR": 1.4,
+      "Subsurface Anisotropy": 0.0,
+      "Specular IOR Level": 0.5,
+      "Specular Tint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Anisotropic": 0.0,
+      "Anisotropic Rotation": 0.0,
+      "Tangent": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Transmission Weight": 0.0,
+      "Coat Weight": 0.0,
+      "Coat Roughness": 0.03,
+      "Coat IOR": 1.5,
+      "Coat Tint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Coat Normal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Sheen Weight": 0.0,
+      "Sheen Roughness": 0.5,
+      "Sheen Tint": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Emission Color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Emission Strength": 0.0,
+      "Thin Film Thickness": 0.0,
+      "Thin Film IOR": 1.33
+    },
+    "textures": {},
+    "shader": "Principled BSDF"
+  }
+}

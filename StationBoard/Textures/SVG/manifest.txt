@@ -1,0 +1,7 @@
+T_Ugalz_Corner 2048 2048 1
+T_Ulzii 2048 2048 1
+T_Tile 2048 2048 1
+T_AlkhanKhee_Border 2048 256 1
+T_Column_Scroll 512 2048 1
+T_Ornament_Atlas 2048 2048 1
+T_Medallion_Placeholder 1024 1024 0
