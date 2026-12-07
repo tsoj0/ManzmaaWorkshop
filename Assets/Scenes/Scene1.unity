@@ -4644,7 +4644,7 @@ GameObject:
   - component: {fileID: 131046904}
   - component: {fileID: 131046903}
   m_Layer: 0
-  m_Name: Stick
+  m_Name: Stick_R
   m_TagString: Stick
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9090,6 +9090,7 @@ GameObject:
   - component: {fileID: 249552137}
   - component: {fileID: 249552139}
   - component: {fileID: 249552138}
+  - component: {fileID: 249552140}
   m_Layer: 0
   m_Name: PullToHand
   m_TagString: Untagged
@@ -9189,6 +9190,27 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
+--- !u!114 &249552140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 249552136}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07525681efbca7a4e9643ab3a592ada7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Oculus.Interaction::Oculus.Interaction.DistanceGrabInteractable
+  _interactorFilters: []
+  _maxInteractors: -1
+  _maxSelectingInteractors: -1
+  _data: {fileID: 0}
+  _pointableElement: {fileID: 939400909}
+  _rigidbody: {fileID: 939400914}
+  _grabSource: {fileID: 0}
+  _resetGrabOnGrabsUpdated: 1
+  _movementProvider: {fileID: 249552139}
 --- !u!114 &249992435
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56756,6 +56778,120 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.13062066
   m_Center: {x: -0.06968137, y: 0.87536484, z: -0.68284595}
+--- !u!1 &861986256
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 861986257}
+  - component: {fileID: 861986260}
+  - component: {fileID: 861986259}
+  - component: {fileID: 861986258}
+  m_Layer: 0
+  m_Name: Stick_L
+  m_TagString: Stick
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &861986257
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 861986256}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0.995}
+  m_LocalScale: {x: 0.01, y: 1.12, z: 0.01}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1584710278}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &861986258
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 861986256}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: -0.00006097555, y: 0.00000023841858, z: -0.00000008940699}
+--- !u!23 &861986259
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 861986256}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: f30deccced10d9a45b9d5d62c0dd7549, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &861986260
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 861986256}
+  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!54 &862413386
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -60585,6 +60721,7 @@ GameObject:
   - component: {fileID: 953458225}
   - component: {fileID: 953458227}
   - component: {fileID: 953458226}
+  - component: {fileID: 953458228}
   m_Layer: 0
   m_Name: PullToHand
   m_TagString: Untagged
@@ -60684,6 +60821,27 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
+--- !u!114 &953458228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 953458224}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07525681efbca7a4e9643ab3a592ada7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Oculus.Interaction::Oculus.Interaction.DistanceGrabInteractable
+  _interactorFilters: []
+  _maxInteractors: -1
+  _maxSelectingInteractors: -1
+  _data: {fileID: 0}
+  _pointableElement: {fileID: 1986173974}
+  _rigidbody: {fileID: 1986173978}
+  _grabSource: {fileID: 0}
+  _resetGrabOnGrabsUpdated: 1
+  _movementProvider: {fileID: 953458227}
 --- !u!114 &953848790
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -92151,6 +92309,7 @@ GameObject:
   - component: {fileID: 1255146571}
   - component: {fileID: 1255146573}
   - component: {fileID: 1255146572}
+  - component: {fileID: 1255146574}
   m_Layer: 0
   m_Name: PullToHand
   m_TagString: Untagged
@@ -92250,6 +92409,27 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
+--- !u!114 &1255146574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1255146570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07525681efbca7a4e9643ab3a592ada7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Oculus.Interaction::Oculus.Interaction.DistanceGrabInteractable
+  _interactorFilters: []
+  _maxInteractors: -1
+  _maxSelectingInteractors: -1
+  _data: {fileID: 0}
+  _pointableElement: {fileID: 149286856}
+  _rigidbody: {fileID: 149286860}
+  _grabSource: {fileID: 0}
+  _resetGrabOnGrabsUpdated: 1
+  _movementProvider: {fileID: 1255146573}
 --- !u!1 &1258933355 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -5805911740627030933, guid: 4615545b43f93cb449869d3ab43008cb, type: 3}
@@ -101021,6 +101201,7 @@ GameObject:
   - component: {fileID: 1372955475}
   - component: {fileID: 1372955477}
   - component: {fileID: 1372955476}
+  - component: {fileID: 1372955478}
   m_Layer: 0
   m_Name: PullToHand
   m_TagString: Untagged
@@ -101120,6 +101301,27 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
+--- !u!114 &1372955478
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1372955474}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07525681efbca7a4e9643ab3a592ada7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Oculus.Interaction::Oculus.Interaction.DistanceGrabInteractable
+  _interactorFilters: []
+  _maxInteractors: -1
+  _maxSelectingInteractors: -1
+  _data: {fileID: 0}
+  _pointableElement: {fileID: 2050308451}
+  _rigidbody: {fileID: 2050308455}
+  _grabSource: {fileID: 0}
+  _resetGrabOnGrabsUpdated: 1
+  _movementProvider: {fileID: 1372955477}
 --- !u!1 &1373777041
 GameObject:
   m_ObjectHideFlags: 0
@@ -101255,6 +101457,7 @@ GameObject:
   - component: {fileID: 1377378547}
   - component: {fileID: 1377378549}
   - component: {fileID: 1377378548}
+  - component: {fileID: 1377378550}
   m_Layer: 0
   m_Name: PullToHand
   m_TagString: Untagged
@@ -101354,6 +101557,27 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
+--- !u!114 &1377378550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1377378546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07525681efbca7a4e9643ab3a592ada7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Oculus.Interaction::Oculus.Interaction.DistanceGrabInteractable
+  _interactorFilters: []
+  _maxInteractors: -1
+  _maxSelectingInteractors: -1
+  _data: {fileID: 0}
+  _pointableElement: {fileID: 8598831}
+  _rigidbody: {fileID: 8598835}
+  _grabSource: {fileID: 0}
+  _resetGrabOnGrabsUpdated: 1
+  _movementProvider: {fileID: 1377378549}
 --- !u!1 &1386120948 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -4386228649129682407, guid: 4615545b43f93cb449869d3ab43008cb, type: 3}
@@ -103875,6 +104099,7 @@ GameObject:
   - component: {fileID: 1456488502}
   - component: {fileID: 1456488504}
   - component: {fileID: 1456488503}
+  - component: {fileID: 1456488505}
   m_Layer: 0
   m_Name: PullToHand
   m_TagString: Untagged
@@ -103974,6 +104199,27 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
+--- !u!114 &1456488505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1456488501}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07525681efbca7a4e9643ab3a592ada7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Oculus.Interaction::Oculus.Interaction.DistanceGrabInteractable
+  _interactorFilters: []
+  _maxInteractors: -1
+  _maxSelectingInteractors: -1
+  _data: {fileID: 0}
+  _pointableElement: {fileID: 1951520945}
+  _rigidbody: {fileID: 1951520949}
+  _grabSource: {fileID: 0}
+  _resetGrabOnGrabsUpdated: 1
+  _movementProvider: {fileID: 1456488504}
 --- !u!1 &1460424066 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -1821604837641442365, guid: 4615545b43f93cb449869d3ab43008cb, type: 3}
@@ -109283,6 +109529,7 @@ Transform:
   m_Children:
   - {fileID: 1097870526}
   - {fileID: 575709343}
+  - {fileID: 861986257}
   m_Father: {fileID: 1009003019}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1589130112 stripped
@@ -110248,6 +110495,7 @@ GameObject:
   - component: {fileID: 1619258917}
   - component: {fileID: 1619258919}
   - component: {fileID: 1619258918}
+  - component: {fileID: 1619258920}
   m_Layer: 0
   m_Name: PullToHand
   m_TagString: Untagged
@@ -110347,6 +110595,27 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
+--- !u!114 &1619258920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1619258916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07525681efbca7a4e9643ab3a592ada7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Oculus.Interaction::Oculus.Interaction.DistanceGrabInteractable
+  _interactorFilters: []
+  _maxInteractors: -1
+  _maxSelectingInteractors: -1
+  _data: {fileID: 0}
+  _pointableElement: {fileID: 1286007562}
+  _rigidbody: {fileID: 1286007554}
+  _grabSource: {fileID: 0}
+  _resetGrabOnGrabsUpdated: 1
+  _movementProvider: {fileID: 1619258919}
 --- !u!1 &1621201633 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -460897888005915404, guid: 4615545b43f93cb449869d3ab43008cb, type: 3}
@@ -114773,6 +115042,7 @@ GameObject:
   - component: {fileID: 1666185832}
   - component: {fileID: 1666185834}
   - component: {fileID: 1666185833}
+  - component: {fileID: 1666185835}
   m_Layer: 0
   m_Name: PullToHand
   m_TagString: Untagged
@@ -114872,6 +115142,27 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
+--- !u!114 &1666185835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1666185831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07525681efbca7a4e9643ab3a592ada7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Oculus.Interaction::Oculus.Interaction.DistanceGrabInteractable
+  _interactorFilters: []
+  _maxInteractors: -1
+  _maxSelectingInteractors: -1
+  _data: {fileID: 0}
+  _pointableElement: {fileID: 344602044}
+  _rigidbody: {fileID: 344602048}
+  _grabSource: {fileID: 0}
+  _resetGrabOnGrabsUpdated: 1
+  _movementProvider: {fileID: 1666185834}
 --- !u!1 &1666277078
 GameObject:
   m_ObjectHideFlags: 0
@@ -121360,6 +121651,7 @@ GameObject:
   - component: {fileID: 1817295464}
   - component: {fileID: 1817295466}
   - component: {fileID: 1817295465}
+  - component: {fileID: 1817295467}
   m_Layer: 0
   m_Name: PullToHand
   m_TagString: Untagged
@@ -121459,6 +121751,27 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
+--- !u!114 &1817295467
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1817295463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07525681efbca7a4e9643ab3a592ada7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Oculus.Interaction::Oculus.Interaction.DistanceGrabInteractable
+  _interactorFilters: []
+  _maxInteractors: -1
+  _maxSelectingInteractors: -1
+  _data: {fileID: 0}
+  _pointableElement: {fileID: 1582632040}
+  _rigidbody: {fileID: 1582632044}
+  _grabSource: {fileID: 0}
+  _resetGrabOnGrabsUpdated: 1
+  _movementProvider: {fileID: 1817295466}
 --- !u!114 &1817898059
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -123170,6 +123483,7 @@ GameObject:
   - component: {fileID: 1866255415}
   - component: {fileID: 1866255417}
   - component: {fileID: 1866255416}
+  - component: {fileID: 1866255418}
   m_Layer: 0
   m_Name: PullToHand
   m_TagString: Untagged
@@ -123269,6 +123583,27 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
+--- !u!114 &1866255418
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866255414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07525681efbca7a4e9643ab3a592ada7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Oculus.Interaction::Oculus.Interaction.DistanceGrabInteractable
+  _interactorFilters: []
+  _maxInteractors: -1
+  _maxSelectingInteractors: -1
+  _data: {fileID: 0}
+  _pointableElement: {fileID: 799068127}
+  _rigidbody: {fileID: 799068126}
+  _grabSource: {fileID: 0}
+  _resetGrabOnGrabsUpdated: 1
+  _movementProvider: {fileID: 1866255417}
 --- !u!114 &1867389453
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -126880,6 +127215,7 @@ GameObject:
   - component: {fileID: 1928081205}
   - component: {fileID: 1928081207}
   - component: {fileID: 1928081206}
+  - component: {fileID: 1928081208}
   m_Layer: 0
   m_Name: PullToHand
   m_TagString: Untagged
@@ -126979,6 +127315,27 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
+--- !u!114 &1928081208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1928081204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07525681efbca7a4e9643ab3a592ada7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Oculus.Interaction::Oculus.Interaction.DistanceGrabInteractable
+  _interactorFilters: []
+  _maxInteractors: -1
+  _maxSelectingInteractors: -1
+  _data: {fileID: 0}
+  _pointableElement: {fileID: 255342312}
+  _rigidbody: {fileID: 255342317}
+  _grabSource: {fileID: 0}
+  _resetGrabOnGrabsUpdated: 1
+  _movementProvider: {fileID: 1928081207}
 --- !u!1 &1929767679
 GameObject:
   m_ObjectHideFlags: 0
@@ -126990,6 +127347,7 @@ GameObject:
   - component: {fileID: 1929767680}
   - component: {fileID: 1929767682}
   - component: {fileID: 1929767681}
+  - component: {fileID: 1929767683}
   m_Layer: 0
   m_Name: PullToHand
   m_TagString: Untagged
@@ -127089,6 +127447,27 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
+--- !u!114 &1929767683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1929767679}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07525681efbca7a4e9643ab3a592ada7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Oculus.Interaction::Oculus.Interaction.DistanceGrabInteractable
+  _interactorFilters: []
+  _maxInteractors: -1
+  _maxSelectingInteractors: -1
+  _data: {fileID: 0}
+  _pointableElement: {fileID: 1112219406}
+  _rigidbody: {fileID: 1112219405}
+  _grabSource: {fileID: 0}
+  _resetGrabOnGrabsUpdated: 1
+  _movementProvider: {fileID: 1929767682}
 --- !u!1 &1930377341 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8365717176169259343, guid: 4615545b43f93cb449869d3ab43008cb, type: 3}
@@ -130668,6 +131047,7 @@ MonoBehaviour:
   beatingGroup:
   - {fileID: 293320026}
   - {fileID: 131046901}
+  - {fileID: 861986256}
   feltingGroup:
   - {fileID: 55137941}
   shearingOnlyObjects:
@@ -140322,6 +140702,7 @@ GameObject:
   - component: {fileID: 2099773990}
   - component: {fileID: 2099773992}
   - component: {fileID: 2099773991}
+  - component: {fileID: 2099773993}
   m_Layer: 0
   m_Name: PullToHand
   m_TagString: Untagged
@@ -140421,6 +140802,27 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
+--- !u!114 &2099773993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2099773989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07525681efbca7a4e9643ab3a592ada7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Oculus.Interaction::Oculus.Interaction.DistanceGrabInteractable
+  _interactorFilters: []
+  _maxInteractors: -1
+  _maxSelectingInteractors: -1
+  _data: {fileID: 0}
+  _pointableElement: {fileID: 1450790698}
+  _rigidbody: {fileID: 1450790702}
+  _grabSource: {fileID: 0}
+  _resetGrabOnGrabsUpdated: 1
+  _movementProvider: {fileID: 2099773992}
 --- !u!1 &2101825528 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -9123876983689267452, guid: 4615545b43f93cb449869d3ab43008cb, type: 3}
