@@ -9,9 +9,12 @@ namespace Manzmaa.EditorTools
     /// Tools/Manzmaa/Scatter Felt Meadow: needle-felt style grass tufts and little wool flowers on every
     /// terrain tile, like the Manzmaa reference art.
     ///
+    /// The tufts are curly felted wool: each blade leans out and curls over into a little ringlet,
+    /// and everything uses the LivingGer/Felt shader (wool fibres + fuzzy rim) like the rest of the camp.
+    ///
     /// Quest cost is kept low:
-    ///  - 4 small low-poly meshes (lush tuft ~27 tris, dry tuft ~21, two flower clusters ~80-110 tris),
-    ///    built in code, all sharing ONE material that colours them from a 64x64 palette texture.
+    ///  - 4 small low-poly meshes (curly tufts 48-60 tris, two flower clusters ~80-110 tris),
+    ///    built in code, all sharing ONE felt material that colours them from a 64x64 palette texture.
     ///  - Drawn as GPU-instanced terrain details (one draw per prototype per 25 m patch), no shadows,
     ///    no lightmap, visible up to 45 m (the haze hides the edge).
     /// Kept clear: the gers (and their floors), the beating wool pile and the felting area.
@@ -23,22 +26,23 @@ namespace Manzmaa.EditorTools
         const string Dir = "Assets/Manzmaa/Art/Meadow";
         const int Res = 128;          // detail cells per 50 m tile (0.39 m)
         const int PerPatch = 64;      // 25 m patches -> few draw calls
-        const float DetailDistance = 45f;
-        const int Bands = 8;
+        const float DetailDistance = 30f;   // dense small curls: draw them closer (the haze and mint ground hide the edge)
+        const int Bands = 9;
 
         // Palette rows (dark -> light along U)
         static readonly Color[,] Palette =
         {
-            { new Color(0.30f, 0.56f, 0.42f), new Color(0.74f, 0.92f, 0.68f) }, // 0 lush grass
-            { new Color(0.48f, 0.64f, 0.38f), new Color(0.95f, 0.92f, 0.62f) }, // 1 dry grass
-            { new Color(0.36f, 0.58f, 0.36f), new Color(0.50f, 0.70f, 0.42f) }, // 2 stem
+            { new Color(0.38f, 0.62f, 0.36f), new Color(0.64f, 0.86f, 0.52f) }, // 0 lush grass: pastel warm yellow-green, reads against the cool mint ground
+            { new Color(0.60f, 0.64f, 0.38f), new Color(0.93f, 0.86f, 0.58f) }, // 1 dry grass: pastel olive with butter tips
+            { new Color(0.20f, 0.46f, 0.24f), new Color(0.34f, 0.60f, 0.30f) }, // 2 stem
             { new Color(0.95f, 0.62f, 0.72f), new Color(1.00f, 0.80f, 0.86f) }, // 3 pink
             { new Color(0.98f, 0.80f, 0.30f), new Color(1.00f, 0.93f, 0.55f) }, // 4 yellow
             { new Color(0.92f, 0.90f, 0.86f), new Color(1.00f, 1.00f, 0.98f) }, // 5 white
             { new Color(0.45f, 0.60f, 0.95f), new Color(0.66f, 0.78f, 1.00f) }, // 6 blue
             { new Color(0.95f, 0.62f, 0.22f), new Color(1.00f, 0.80f, 0.36f) }, // 7 flower centre
+            { new Color(0.20f, 0.36f, 0.30f), new Color(0.40f, 0.60f, 0.50f) }, // 8 felt "shadow" patch under a tuft (dark centre -> ground mint edge)
         };
-        const int Lush = 0, Dry = 1, Stem = 2, Pink = 3, Yellow = 4, White = 5, Blue = 6, Centre = 7;
+        const int Lush = 0, Dry = 1, Stem = 2, Pink = 3, Yellow = 4, White = 5, Blue = 6, Centre = 7, Shade = 8;
 
         [MenuItem("Tools/Manzmaa/Scatter Felt Meadow")]
         public static string Scatter()
@@ -48,13 +52,14 @@ namespace Manzmaa.EditorTools
             var rnd = new System.Random(7);
             var protos = new[]
             {
-                Proto(MakePrefab("Meadow_Tuft", Tuft(rnd, 12, Lush, 0.16f, 0.30f), mat), 0.8f, 1.4f),
-                Proto(MakePrefab("Meadow_TuftDry", Tuft(rnd, 10, Dry, 0.18f, 0.34f), mat), 0.8f, 1.3f),
+                Proto(MakePrefab("Meadow_Tuft", Tuft(rnd, 5, Lush, 0.2f, 0.32f), mat), 0.5f, 0.85f),
+                Proto(MakePrefab("Meadow_TuftDry", Tuft(rnd, 4, Dry, 0.2f, 0.32f), mat), 0.5f, 0.8f),
                 Proto(MakePrefab("Meadow_FlowersPinkWhite", FlowersA(rnd), mat), 0.85f, 1.25f),
                 Proto(MakePrefab("Meadow_FlowersYellowBlue", FlowersB(rnd), mat), 0.85f, 1.25f),
             };
 
             var clear = ClearZones();
+            var river = FeltRiver.EdgeDistance();   // null when the scene has no river
             int tiles = 0; long tufts = 0, flowers = 0;
             foreach (var t in Object.FindObjectsByType<Terrain>(FindObjectsInactive.Include))
             {
@@ -77,7 +82,9 @@ namespace Manzmaa.EditorTools
                     float u = (x + 0.5f) / Res, v = (y + 0.5f) / Res;
                     float wx = o.x + u * s.x, wz = o.z + v * s.z;
                     if (IsClear(clear, wx, wz)) continue;
-                    if (td.GetSteepness(u, v) > 35f) continue;
+                    float toWater = river != null ? river(wx, wz) : 999f;
+                    if (toWater < 0.15f) continue;                                  // nothing growing in the stream
+                    if (toWater >= 0.6f && td.GetSteepness(u, v) > 35f) continue;  // (river banks may be steep)
 
                     float yellow = alpha != null
                         ? alpha[Mathf.Min((int)(v * td.alphamapHeight), td.alphamapHeight - 1), Mathf.Min((int)(u * td.alphamapWidth), td.alphamapWidth - 1), 1]
@@ -85,10 +92,11 @@ namespace Manzmaa.EditorTools
 
                     // Tufts: loose clumps (~4-5 m blobs) over a thin scatter everywhere.
                     float clump = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.38f, 0.72f, Mathf.PerlinNoise(wx * 0.22f + 3.3f, wz * 0.22f + 8.1f)));
-                    float tuftDensity = 0.15f + 1.0f * clump;                        // per m² (avg ~0.6)
+                    float tuftDensity = 2.0f + 3.5f * clump;                         // per m² (avg ~3.7): small curls, packed close
+                    if (toWater < 3f) tuftDensity *= 1.7f;                           // lush along the banks
                     if (r.NextDouble() < tuftDensity * cellArea)
                     {
-                        if (r.NextDouble() < 0.12f + 0.8f * yellow) maps[1][y, x]++; else maps[0][y, x]++;
+                        if (r.NextDouble() < 0.16f + 0.75f * yellow) maps[1][y, x]++; else maps[0][y, x]++;   // more golden tufts mixed in for contrast
                         tufts++;
                     }
 
@@ -189,21 +197,40 @@ namespace Manzmaa.EditorTools
             ti.maxTextureSize = 64;
             ti.SaveAndReimport();
 
+            // Same needle-felt shader as the gers and props (LivingGer/Felt): wool fibres, soft wrapped
+            // light and a fuzzy rim. Fibres are projected from the mesh's object space, so they need a
+            // much finer tiling on 20-30 cm blades than on a 5 m ger.
             string matPath = $"{Dir}/Meadow_Felt.mat";
+            var felt = Shader.Find("LivingGer/FeltGrass");   // LivingGer/Felt + wind sway, no shadow casting
             var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
             if (mat == null)
             {
-                mat = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+                mat = new Material(felt);
                 AssetDatabase.CreateAsset(mat, matPath);
             }
+            if (felt != null && mat.shader != felt) mat.shader = felt;
             mat.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(texPath));
             mat.SetColor("_BaseColor", Color.white);
+            mat.SetTexture("_FeltDetail", AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/LivingGer/Textures/T_Felt_Detail.png"));
+            mat.SetFloat("_DetailTiles", 22f);       // fine wool fibres on a small blade
+            mat.SetFloat("_MottleTiles", 3f);
+            mat.SetFloat("_FibreContrast", 0.28f);
+            mat.SetFloat("_MottleContrast", 0.1f);
+            mat.SetFloat("_FibreNormal", 0.9f);
+            mat.SetFloat("_Wrap", 0.65f);            // soft light all round, like wool
             mat.SetFloat("_Smoothness", 0f);
-            mat.SetFloat("_Metallic", 0f);
-            mat.SetFloat("_Cull", 0f);                                   // blades and petals are two-sided
-            mat.SetFloat("_SpecularHighlights", 0f); mat.EnableKeyword("_SPECULARHIGHLIGHTS_OFF");
-            mat.SetFloat("_EnvironmentReflections", 0f); mat.EnableKeyword("_ENVIRONMENTREFLECTIONS_OFF");
-            mat.enableInstancing = true;                                 // required for instanced terrain details
+            mat.SetFloat("_FuzzStrength", 0.55f);    // fuzzy halo on the curls
+            mat.SetFloat("_FuzzPower", 2.5f);
+            mat.SetFloat("_FuzzWhiten", 0.12f);     // keep the fuzzy rim green, not white
+            mat.SetFloat("_Cull", 0f);               // blades and petals are two-sided
+            mat.SetFloat("_DetailFadeStart", 1.2f);  // calm far away (VR comfort)
+            mat.SetFloat("_DetailFadeEnd", 5f);
+            mat.SetFloat("_WindStrength", 0.12f);    // gentle steppe breeze; 0 = still
+            mat.SetFloat("_WindSpeed", 1.3f);
+            mat.SetFloat("_WindWaveScale", 0.18f);   // gust waves ~35 m long rolling across the field
+            mat.SetVector("_WindDirection", new Vector4(1f, 0f, 0.35f, 0f));
+            mat.SetFloat("_WindHeight", 0.32f);      // tallest tuft tip in mesh space
+            mat.enableInstancing = true;             // required for instanced terrain details
             EditorUtility.SetDirty(mat);
             return mat;
         }
@@ -212,7 +239,21 @@ namespace Manzmaa.EditorTools
         {
             string meshPath = $"{Dir}/{name}.asset";
             var existing = AssetDatabase.LoadAssetAtPath<Mesh>(meshPath);
-            if (existing != null) { EditorUtility.CopySerialized(mesh, existing); mesh = existing; }
+            // Rewrite the existing asset through the Mesh API (not CopySerialized, which left the old
+            // shape drawing from the cached GPU mesh), so prefab and terrain references stay valid.
+            if (existing != null)
+            {
+                existing.Clear();
+                existing.SetVertices(mesh.vertices);
+                existing.SetNormals(mesh.normals);
+                existing.SetUVs(0, mesh.uv);
+                existing.SetTriangles(mesh.triangles, 0);
+                existing.RecalculateBounds();
+                existing.UploadMeshData(false);
+                EditorUtility.SetDirty(existing);
+                Object.DestroyImmediate(mesh);
+                mesh = existing;
+            }
             else AssetDatabase.CreateAsset(mesh, meshPath);
 
             var go = new GameObject(name);
@@ -277,21 +318,93 @@ namespace Manzmaa.EditorTools
             mb.Tri(b0, b1, m1); mb.Tri(b0, m1, m0); mb.Tri(m0, m1, t);
         }
 
+        /// <summary>
+        /// A felted wool blade that rises, leans out and curls over at the tip (a little ringlet).
+        /// A twisted ribbon of <paramref name="segs"/> segments (2 tris each), wide and soft like a
+        /// rolled strand of wool, tapering to a rounded tip. Normals are tipped up so it reads light.
+        /// </summary>
+        static void CurlyBlade(MB mb, Vector3 root, float yaw, float h, float w, float curl, float twist, int band, int segs)
+        {
+            // A felted wool strand: a short straight stem leaning out a little, then the rest winds
+            // evenly into a ringlet (a "fiddlehead" curl) sitting on top. Two segments for the stem,
+            // the rest spent on the loop so it stays round.
+            var dir = new Vector3(Mathf.Cos(yaw), 0f, Mathf.Sin(yaw));
+            var side0 = Vector3.Cross(Vector3.up, dir).normalized;
+            const int StemSegs = 1;
+            float stemLen = h * 0.58f;
+            float loopRadius = h * 0.16f;
+            float loopLen = loopRadius * curl;
+            float lean = 0.22f;
+            int loopSegs = Mathf.Max(2, segs - StemSegs);
+            var p = root;
+            int prevL = -1, prevR = -1;
+            for (int i = 0; i <= StemSegs + loopSegs; i++)
+            {
+                float t, ang, len;
+                if (i <= StemSegs) { t = 0.5f * i / StemSegs; ang = lean; len = stemLen / StemSegs; }
+                else { float k = (float)(i - StemSegs) / loopSegs; t = 0.5f + 0.5f * k; ang = lean + curl * k; len = loopLen / loopSegs; }
+                var fwd = (Vector3.up * Mathf.Cos(ang) + dir * Mathf.Sin(ang)).normalized;
+                var side = Quaternion.AngleAxis(twist * t * Mathf.Rad2Deg, fwd) * side0;
+                bool tip = i == StemSegs + loopSegs;
+                float half = w * 0.5f * Mathf.Lerp(1f, 0.7f, t) * (tip ? 0.6f : 1f);   // rolled wool strand: even width, round tip
+                var face = Vector3.Cross(side, fwd).normalized;
+                if (face.y < 0f) face = -face;
+                var n = Vector3.Lerp(face, Vector3.up, 0.45f);
+                float u = Mathf.Lerp(0.05f, 0.97f, t);
+                int l = mb.Add(p - side * half, n, band, u);
+                int r = mb.Add(p + side * half, n, band, u);
+                if (prevL >= 0) { mb.Tri(prevL, prevR, r); mb.Tri(prevL, r, l); }
+                prevL = l; prevR = r;
+                // the step taken leaving this vertex uses the next vertex's direction (midpoint-ish)
+                if (i < StemSegs) p += fwd * len;
+                else
+                {
+                    float kNext = (float)(i + 1 - StemSegs) / loopSegs;
+                    float angMid = lean + curl * (kNext - 0.5f / loopSegs);
+                    var fwdMid = (Vector3.up * Mathf.Cos(angMid) + dir * Mathf.Sin(angMid)).normalized;
+                    p += fwdMid * (loopLen / loopSegs);
+                }
+            }
+        }
+
         static void TuftInto(MB mb, System.Random r, Vector3 at, int blades, int band, float hMin, float hMax)
         {
             for (int i = 0; i < blades; i++)
             {
-                float yaw = i * Mathf.PI * 2f / blades + R(r, -0.3f, 0.3f);
-                float rad = R(r, 0f, 0.045f);
+                float yaw = i * Mathf.PI * 2f / blades + R(r, -0.35f, 0.35f);
+                float rad = R(r, 0f, 0.04f);
                 var root = at + new Vector3(Mathf.Cos(yaw) * rad, 0f, Mathf.Sin(yaw) * rad);
-                bool centre = i % 3 == 0;   // a few upright middle blades
-                Blade(mb, root, yaw, centre ? R(r, 0.05f, 0.2f) : R(r, 0.3f, 0.65f), R(r, hMin, hMax) * (centre ? 1.1f : 1f), R(r, 0.034f, 0.05f), band);   // wide, soft felt blades
+                bool centre = i % 3 == 0;
+                // outer strands wind into full ringlets, the centre ones into hooks
+                float curl = centre ? R(r, 2.4f, 3.6f) : R(r, 4.6f, 6.6f);   // radians wound at the top: a hook in the middle, ringlets round it
+                float h = R(r, hMin, hMax) * (centre ? 1.1f : 1f);
+                CurlyBlade(mb, root, yaw, h, R(r, 0.045f, 0.06f), curl, R(r, -0.5f, 0.5f), band, 6);   // 1 stem + 5 loop segments = 12 tris per strand
             }
+        }
+
+        /// <summary>
+        /// A cheap contact shadow: a flat octagon (8 tris) just above the ground, dark in the middle and
+        /// ground-mint at the rim, so a tuft sits on the felt without real shadow casting (far too
+        /// costly for ~100k tufts on Quest).
+        /// </summary>
+        static void ShadowPatch(MB mb, float radius)
+        {
+            var up = Vector3.up;
+            int c = mb.Add(new Vector3(0f, 0.014f, 0f), up, Shade, 0.02f);
+            var ring = new int[8];
+            for (int k = 0; k < 8; k++)
+            {
+                float a = k * Mathf.PI / 4f;
+                float rr = radius * (k % 2 == 0 ? 1f : 0.85f);   // a slightly soft, uneven edge
+                ring[k] = mb.Add(new Vector3(Mathf.Cos(a) * rr, 0.01f, Mathf.Sin(a) * rr), up, Shade, 0.98f);
+            }
+            for (int k = 0; k < 8; k++) mb.Tri(c, ring[(k + 1) % 8], ring[k]);
         }
 
         static Mesh Tuft(System.Random r, int blades, int band, float hMin, float hMax)
         {
             var mb = new MB();
+            ShadowPatch(mb, 0.11f);
             TuftInto(mb, r, Vector3.zero, blades, band, hMin, hMax);
             return mb.Build(band == Lush ? "Meadow_Tuft" : "Meadow_TuftDry");
         }

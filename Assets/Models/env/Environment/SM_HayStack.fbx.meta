@@ -3,7 +3,17 @@ guid: 6cade3b05132bb24abee91329bd4323b
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FeltMaterial_Hay
+    second: {fileID: 2100000, guid: b33e0f7d46f9f2140a8626be16865a09, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Ger_Strap
+    second: {fileID: 2100000, guid: 0adee27a3d942e249899d5fe77709d02, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

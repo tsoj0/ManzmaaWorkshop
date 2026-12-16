@@ -3,7 +3,17 @@ guid: ea41754d205b56e488215b1b0c45b278
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FeltMaterial_RedPaint
+    second: {fileID: 2100000, guid: 5baf33e449130924b8d768be9c332647, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Ger_Metal
+    second: {fileID: 2100000, guid: 31d16c5a7874d044b82808336b63c79b, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

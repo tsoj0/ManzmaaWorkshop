@@ -3,7 +3,37 @@ guid: 48b48f9d68d42e34a9bf33d33f2dc57a
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FeltMaterial_BlueBarrel
+    second: {fileID: 2100000, guid: ae2173b64733bac469ad2beb07e3307f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FeltMaterial_RedPaint
+    second: {fileID: 2100000, guid: 5baf33e449130924b8d768be9c332647, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Felt
+    second: {fileID: 2100000, guid: 4b661109b083e7b4da509e7691ce1815, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Ger_Felt
+    second: {fileID: 2100000, guid: 5e7b897e0099fb84bb8c5a35008315ee, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Ger_Strap
+    second: {fileID: 2100000, guid: 0adee27a3d942e249899d5fe77709d02, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Props
+    second: {fileID: 2100000, guid: ed2b68981669c694d8543af791180a9d, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

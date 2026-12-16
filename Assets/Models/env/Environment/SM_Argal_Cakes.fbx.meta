@@ -3,7 +3,12 @@ guid: 75941c39086e06b4483932daeaf8a998
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FeltMaterial_Dung
+    second: {fileID: 2100000, guid: 23a4d7839ef594240a57a808d2fbdb89, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

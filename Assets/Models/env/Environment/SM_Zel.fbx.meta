@@ -3,7 +3,17 @@ guid: 37ea7ec84fe222649be0b1ea859259a5
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Ger_Strap
+    second: {fileID: 2100000, guid: 0adee27a3d942e249899d5fe77709d02, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Props
+    second: {fileID: 2100000, guid: 2f508e6cd3b462d47bfec2193a776ff7, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

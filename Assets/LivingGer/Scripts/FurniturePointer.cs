@@ -34,6 +34,7 @@ public class FurniturePointer : MonoBehaviour
     private readonly HashSet<Component> _hoveredNow = new HashSet<Component>();
     private MaterialPropertyBlock _block;
     private OVRHand _leftHand, _rightHand;
+    private readonly RaycastHit[] _hits = new RaycastHit[16];
     private bool _leftWasPinching, _rightWasPinching;
 
     private void Start()
@@ -103,15 +104,33 @@ public class FurniturePointer : MonoBehaviour
         return Cast(anchor.position, anchor.forward);
     }
 
-    /// <summary>The GerDoor or FurnitureInfo the ray points at, or null.</summary>
+    /// <summary>
+    /// The GerDoor or FurnitureInfo the ray points at, or null. A door wins over the info box of the
+    /// object it belongs to (the outhouse's tap box surrounds its door), unless something solid is
+    /// in front of the door.
+    /// </summary>
     private Component Cast(Vector3 origin, Vector3 direction)
     {
-        if (!Physics.Raycast(origin, direction, out RaycastHit hit, rayDistance,
-                             furnitureLayer, QueryTriggerInteraction.Collide))
-            return null;
-        var door = hit.collider.GetComponentInParent<GerDoor>();
-        if (door != null) return door;
-        return hit.collider.GetComponentInParent<FurnitureInfo>();
+        int n = Physics.RaycastNonAlloc(origin, direction, _hits, rayDistance, furnitureLayer,
+                                        QueryTriggerInteraction.Collide);
+        GerDoor door = null; float doorDist = float.MaxValue;
+        FurnitureInfo info = null; float infoDist = float.MaxValue;
+        float solidDist = float.MaxValue;
+        for (int i = 0; i < n; i++)
+        {
+            var h = _hits[i];
+            var d = h.collider.GetComponentInParent<GerDoor>();
+            if (d != null)
+            {
+                if (h.distance < doorDist) { doorDist = h.distance; door = d; }
+                continue;
+            }
+            if (!h.collider.isTrigger && h.distance < solidDist) solidDist = h.distance;
+            var fi = h.collider.GetComponentInParent<FurnitureInfo>();
+            if (fi != null && h.distance < infoDist) { infoDist = h.distance; info = fi; }
+        }
+        if (door != null && doorDist <= solidDist) return door;
+        return info;
     }
 
     private void Click(Component hit)

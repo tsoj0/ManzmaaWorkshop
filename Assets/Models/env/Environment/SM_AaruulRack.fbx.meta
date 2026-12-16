@@ -3,7 +3,22 @@ guid: 8be6982bcd3da394eb30502e12b415bf
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Felt
+    second: {fileID: 2100000, guid: 4b661109b083e7b4da509e7691ce1815, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Ger_Felt
+    second: {fileID: 2100000, guid: 5e7b897e0099fb84bb8c5a35008315ee, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Props
+    second: {fileID: 2100000, guid: ed2b68981669c694d8543af791180a9d, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -3,7 +3,12 @@ guid: e7118da1d19b8d640a2ee50e9f821060
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FeltMaterial_Bone
+    second: {fileID: 2100000, guid: 18d5ef8f1a3ef484db1d5ba937009492, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

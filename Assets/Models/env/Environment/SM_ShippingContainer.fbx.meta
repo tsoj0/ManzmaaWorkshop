@@ -3,7 +3,22 @@ guid: 243f5b955e3b9654e9b068ffafadc920
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FeltMaterial_ContainerRust
+    second: {fileID: 2100000, guid: 4337a7608c306de47828f19dd2db66cd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FeltMaterial_ManeDark
+    second: {fileID: 2100000, guid: e4a64d5a7cd36694fa3373178d52a7fc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Ger_Metal
+    second: {fileID: 2100000, guid: 31d16c5a7874d044b82808336b63c79b, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
