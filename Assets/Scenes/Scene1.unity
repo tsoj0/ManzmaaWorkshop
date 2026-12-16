@@ -18220,13 +18220,13 @@ MonoBehaviour:
   rightAnchor: {fileID: 899337011}
   leftAnchor: {fileID: 1097870526}
   head: {fileID: 1953422184}
-  rayDistance: 5
+  rayDistance: 40
   furnitureLayer:
     serializedVersion: 2
     m_Bits: 512
   glowColor: {r: 1, g: 0.8, b: 0.4, a: 1}
   glowIntensity: 0.6
-  popup: {fileID: 0}
+  popup: {fileID: 8418704018641817323, guid: 40d7e75d149a9f0499eb3bb54dbd300c, type: 3}
 --- !u!4 &384181774
 Transform:
   m_ObjectHideFlags: 0
@@ -140476,9 +140476,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1181817358}
     m_Modifications:
+    - target: {fileID: 788376117419702036, guid: b43c9c52629b6bf40838e5a4fdb826d0, type: 3}
+      propertyPath: body
+      value: Painted wooden chests hold clothes, valuables and keepsakes. They stand along the walls at the back of the ger.
+      objectReference: {fileID: 0}
+    - target: {fileID: 836855541392159837, guid: b43c9c52629b6bf40838e5a4fdb826d0, type: 3}
+      propertyPath: body
+      value: Felt rugs cover the floor for warmth. Felt is made from sheep's wool - just like the felt you make in this workshop!
+      objectReference: {fileID: 0}
+    - target: {fileID: 1088854523961465232, guid: b43c9c52629b6bf40838e5a4fdb826d0, type: 3}
+      propertyPath: body
+      value: Low stools seat the family and guests around the stove. Guests are offered milk tea, dried curds or airag.
+      objectReference: {fileID: 0}
     - target: {fileID: 2572333317216013650, guid: b43c9c52629b6bf40838e5a4fdb826d0, type: 3}
       propertyPath: m_Name
       value: Furniture
+      objectReference: {fileID: 0}
+    - target: {fileID: 2705286185756447724, guid: b43c9c52629b6bf40838e5a4fdb826d0, type: 3}
+      propertyPath: body
+      value: Dried dung and wood are kept in a box beside the stove, so the fire never has to wait.
       objectReference: {fileID: 0}
     - target: {fileID: 2952412099313162216, guid: b43c9c52629b6bf40838e5a4fdb826d0, type: 3}
       propertyPath: m_LocalPosition.x
@@ -140519,6 +140535,78 @@ PrefabInstance:
     - target: {fileID: 2952412099313162216, guid: b43c9c52629b6bf40838e5a4fdb826d0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3574343978511311260, guid: b43c9c52629b6bf40838e5a4fdb826d0, type: 3}
+      propertyPath: body
+      value: Water fetched from the well is kept in a barrel by the door, for tea and cooking.
+      objectReference: {fileID: 0}
+    - target: {fileID: 3826761110570479006, guid: b43c9c52629b6bf40838e5a4fdb826d0, type: 3}
+      propertyPath: body
+      value: 'The stove stands in the centre, under the roof ring (toono) where the chimney goes out. Fire is sacred: never throw rubbish into it or point your feet at it.'
+      objectReference: {fileID: 0}
+    - target: {fileID: 3979690116463574160, guid: b43c9c52629b6bf40838e5a4fdb826d0, type: 3}
+      propertyPath: body
+      value: Painted wooden chests hold clothes, valuables and keepsakes. They stand along the walls at the back of the ger.
+      objectReference: {fileID: 0}
+    - target: {fileID: 4361609136948132821, guid: b43c9c52629b6bf40838e5a4fdb826d0, type: 3}
+      propertyPath: body
+      value: A small washstand with a water tank and basin for washing hands and face.
+      objectReference: {fileID: 0}
+    - target: {fileID: 4446862626976253620, guid: b43c9c52629b6bf40838e5a4fdb826d0, type: 3}
+      propertyPath: body
+      value: A big leather bag where mare's milk ferments into airag. The milk is stirred with a wooden paddle many times a day - airag is the drink of summer.
+      objectReference: {fileID: 0}
+    - target: {fileID: 4909702172139192010, guid: b43c9c52629b6bf40838e5a4fdb826d0, type: 3}
+      propertyPath: body
+      value: The altar sits at the back of the ger, opposite the door, in the place of honour. Don't sit with your back or your feet towards it.
+      objectReference: {fileID: 0}
+    - target: {fileID: 5399203437396458564, guid: b43c9c52629b6bf40838e5a4fdb826d0, type: 3}
+      propertyPath: body
+      value: Low stools seat the family and guests around the stove. Guests are offered milk tea, dried curds or airag.
+      objectReference: {fileID: 0}
+    - target: {fileID: 5716844423753605409, guid: b43c9c52629b6bf40838e5a4fdb826d0, type: 3}
+      propertyPath: body
+      value: A painted cupboard holds bowls, food and kitchen things.
+      objectReference: {fileID: 0}
+    - target: {fileID: 6154164789153646433, guid: b43c9c52629b6bf40838e5a4fdb826d0, type: 3}
+      propertyPath: body
+      value: The deel is the traditional long robe, closed with a wide sash. On the road it is coat, blanket and pillow all in one.
+      objectReference: {fileID: 0}
+    - target: {fileID: 6417201263360261614, guid: b43c9c52629b6bf40838e5a4fdb826d0, type: 3}
+      propertyPath: body
+      value: Beds line the walls of the ger. Traditionally the west side is for the men and the east side for the women and children.
+      objectReference: {fileID: 0}
+    - target: {fileID: 6478436802276583564, guid: b43c9c52629b6bf40838e5a4fdb826d0, type: 3}
+      propertyPath: body
+      value: A low painted table in front of the stove, where food and tea are served.
+      objectReference: {fileID: 0}
+    - target: {fileID: 7278914886968403871, guid: b43c9c52629b6bf40838e5a4fdb826d0, type: 3}
+      propertyPath: body
+      value: Family photos and treasures are shown in the khoimor, the place of honour at the back of the ger, facing the door.
+      objectReference: {fileID: 0}
+    - target: {fileID: 7744361633353421307, guid: b43c9c52629b6bf40838e5a4fdb826d0, type: 3}
+      propertyPath: body
+      value: Low stools seat the family and guests around the stove. Guests are offered milk tea, dried curds or airag.
+      objectReference: {fileID: 0}
+    - target: {fileID: 7950033970025508237, guid: b43c9c52629b6bf40838e5a4fdb826d0, type: 3}
+      propertyPath: body
+      value: Felt rugs cover the floor for warmth. Felt is made from sheep's wool - just like the felt you make in this workshop!
+      objectReference: {fileID: 0}
+    - target: {fileID: 8289761944984680308, guid: b43c9c52629b6bf40838e5a4fdb826d0, type: 3}
+      propertyPath: body
+      value: Salty milk tea (suutei tsai) is offered to every guest. Accept the bowl with your right hand.
+      objectReference: {fileID: 0}
+    - target: {fileID: 8333153821705064451, guid: b43c9c52629b6bf40838e5a4fdb826d0, type: 3}
+      propertyPath: body
+      value: Saddles and horse gear are kept on the west side of the ger - the men's side - when they are not in use.
+      objectReference: {fileID: 0}
+    - target: {fileID: 8697780921685787363, guid: b43c9c52629b6bf40838e5a4fdb826d0, type: 3}
+      propertyPath: body
+      value: 'The horsehead fiddle: two strings and a bow of horsehair, and a carved horse head on the neck. UNESCO lists its music as world heritage; some tunes are played to calm animals.'
+      objectReference: {fileID: 0}
+    - target: {fileID: 9038177818003432792, guid: b43c9c52629b6bf40838e5a4fdb826d0, type: 3}
+      propertyPath: body
+      value: Beds line the walls of the ger. Traditionally the west side is for the men and the east side for the women and children.
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -142885,7 +142973,9 @@ GameObject:
   - component: {fileID: 8791944743643698170}
   - component: {fileID: 2077492066723296685}
   - component: {fileID: 4140871983251317688}
-  m_Layer: 0
+  - component: {fileID: 8791944743643698172}
+  - component: {fileID: 8791944743643698171}
+  m_Layer: 9
   m_Name: SM_Rock_B
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -142960,7 +143050,7 @@ Transform:
   m_GameObject: {fileID: 6441290020475295635}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.6865005, y: 0.03, z: 11.879141}
+  m_LocalPosition: {x: 13.817436, y: 0.03, z: 19.460941}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -143024,7 +143114,7 @@ Transform:
   m_GameObject: {fileID: 6475206532066923558}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.860902, y: 0.03, z: -8.465586}
+  m_LocalPosition: {x: 13.052984, y: 0.03, z: -11.687497}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -143041,7 +143131,9 @@ GameObject:
   - component: {fileID: 2105955661703829618}
   - component: {fileID: 4940917614498538426}
   - component: {fileID: 5850432136071160741}
-  m_Layer: 0
+  - component: {fileID: 5850432136071160743}
+  - component: {fileID: 5850432136071160742}
+  m_Layer: 9
   m_Name: SM_FuelCanister_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -143106,7 +143198,7 @@ Transform:
   m_GameObject: {fileID: 6833919834806591218}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.283486, y: 0.03, z: 6.2795863}
+  m_LocalPosition: {x: -5.068852, y: 0.03, z: 5.0142965}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -143123,7 +143215,9 @@ GameObject:
   - component: {fileID: 9128688840625908252}
   - component: {fileID: 509682050567966870}
   - component: {fileID: 7255935509560135779}
-  m_Layer: 0
+  - component: {fileID: 9128688840625908254}
+  - component: {fileID: 9128688840625908253}
+  m_Layer: 9
   m_Name: SM_Corral
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -143222,7 +143316,9 @@ GameObject:
   - component: {fileID: 6355534848105447951}
   - component: {fileID: 5863715743595496594}
   - component: {fileID: 4833475988120048917}
-  m_Layer: 0
+  - component: {fileID: 6355534848105447953}
+  - component: {fileID: 6355534848105447952}
+  m_Layer: 9
   m_Name: SM_Zel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -143240,7 +143336,9 @@ GameObject:
   - component: {fileID: 4505952707583836372}
   - component: {fileID: 6406360439483013784}
   - component: {fileID: 1701536693923782913}
-  m_Layer: 0
+  - component: {fileID: 6406360439483013786}
+  - component: {fileID: 6406360439483013785}
+  m_Layer: 9
   m_Name: SM_FuelCanister_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -143370,7 +143468,7 @@ Transform:
   m_GameObject: {fileID: 5507195065737659492}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.6427876, z: -0, w: 0.7660445}
-  m_LocalPosition: {x: 5.594791, y: 0.03, z: 1.8901322}
+  m_LocalPosition: {x: 8.647489, y: 0.039292466, z: 3.8003373}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -143395,7 +143493,9 @@ GameObject:
   - component: {fileID: 3546823911433168244}
   - component: {fileID: 1216214920398795708}
   - component: {fileID: 742776553941012554}
-  m_Layer: 0
+  - component: {fileID: 3546823911433168246}
+  - component: {fileID: 3546823911433168245}
+  m_Layer: 9
   m_Name: SM_MilkCan_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -143791,7 +143891,7 @@ Transform:
   m_GameObject: {fileID: 3179886855537631303}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 6.5260167, y: 0.03, z: -2.915881}
+  m_LocalPosition: {x: 10.198746, y: 0.03, z: -4.5394487}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -143806,7 +143906,7 @@ Transform:
   m_GameObject: {fileID: 1843898985058825596}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 7.9312296, y: 0.03, z: 8.89259}
+  m_LocalPosition: {x: 13.099794, y: 0.03, z: 13.997677}
   m_LocalScale: {x: 0.99999976, y: 1, z: 0.99999976}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -143821,7 +143921,7 @@ Transform:
   m_GameObject: {fileID: 3183375598618565844}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.13052624, z: -0, w: 0.9914449}
-  m_LocalPosition: {x: 1.1828415, y: 0.03, z: 8.2799}
+  m_LocalPosition: {x: 4.744504, y: 0.03, z: 17.915031}
   m_LocalScale: {x: 0.99999994, y: 1, z: 0.99999994}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -143838,7 +143938,9 @@ GameObject:
   - component: {fileID: 1812513879076635482}
   - component: {fileID: 849098804505151861}
   - component: {fileID: 8994660271555539324}
-  m_Layer: 0
+  - component: {fileID: 8994660271555539326}
+  - component: {fileID: 8994660271555539325}
+  m_Layer: 9
   m_Name: SM_SaddleRack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -143854,7 +143956,7 @@ Transform:
   m_GameObject: {fileID: 3535911541609245336}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 9.187766, y: 0.03, z: 1.0208626}
+  m_LocalPosition: {x: 14.700425, y: 0.03, z: 1.6333809}
   m_LocalScale: {x: 0.99999976, y: 1, z: 0.99999976}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -143920,7 +144022,9 @@ GameObject:
   - component: {fileID: 6107460881963887492}
   - component: {fileID: 1673084148727113402}
   - component: {fileID: 2632877394079315286}
-  m_Layer: 0
+  - component: {fileID: 6107460881963887494}
+  - component: {fileID: 6107460881963887493}
+  m_Layer: 9
   m_Name: SM_BortsLine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -143936,7 +144040,7 @@ Transform:
   m_GameObject: {fileID: 3513820206115539630}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 8.148747, y: 0.03, z: 3.3629746}
+  m_LocalPosition: {x: 13.037996, y: 0.03, z: 5.3807592}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -143951,7 +144055,7 @@ Transform:
   m_GameObject: {fileID: 7098157277185707900}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.50000006, z: -0, w: 0.8660254}
-  m_LocalPosition: {x: 3.4108958, y: 0.03, z: 8.969393}
+  m_LocalPosition: {x: 4.851118, y: 0.03, z: 13.890458}
   m_LocalScale: {x: 0.99999994, y: 1, z: 0.99999994}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -143968,7 +144072,9 @@ GameObject:
   - component: {fileID: 8179985922119270762}
   - component: {fileID: 2972923047818164693}
   - component: {fileID: 962638274971064290}
-  m_Layer: 0
+  - component: {fileID: 8179985922119270764}
+  - component: {fileID: 8179985922119270763}
+  m_Layer: 9
   m_Name: SM_Rock_A_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -144000,7 +144106,7 @@ Transform:
   m_GameObject: {fileID: 350637349322883516}
   serializedVersion: 2
   m_LocalRotation: {x: 3.7772537e-18, y: -0.7372774, z: -3.7772537e-18, w: 0.67559016}
-  m_LocalPosition: {x: 10.380497, y: 0.03, z: -5.3109503}
+  m_LocalPosition: {x: 16.721176, y: 0.03, z: -8.818588}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -144017,7 +144123,9 @@ GameObject:
   - component: {fileID: 3139978304763422197}
   - component: {fileID: 6735566357638143771}
   - component: {fileID: 8489411474659074957}
-  m_Layer: 0
+  - component: {fileID: 8489411474659074959}
+  - component: {fileID: 8489411474659074958}
+  m_Layer: 9
   m_Name: SM_Arag_Basket
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -144109,7 +144217,9 @@ GameObject:
   - component: {fileID: 8745153936330439859}
   - component: {fileID: 4293223924295040929}
   - component: {fileID: 3718141912655976833}
-  m_Layer: 0
+  - component: {fileID: 8745153936330439861}
+  - component: {fileID: 8745153936330439860}
+  m_Layer: 9
   m_Name: SM_Argal_Pile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -144230,7 +144340,9 @@ GameObject:
   - component: {fileID: 6839731075639430070}
   - component: {fileID: 5562243791063758877}
   - component: {fileID: 6329835876232336127}
-  m_Layer: 0
+  - component: {fileID: 6839731075639430072}
+  - component: {fileID: 6839731075639430071}
+  m_Layer: 9
   m_Name: SM_Trough
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -144299,7 +144411,9 @@ GameObject:
   - component: {fileID: 8170823708684601289}
   - component: {fileID: 5262565315773401820}
   - component: {fileID: 614496493487079003}
-  m_Layer: 0
+  - component: {fileID: 8170823708684601291}
+  - component: {fileID: 8170823708684601290}
+  m_Layer: 9
   m_Name: SM_Rock_C_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -144317,7 +144431,9 @@ GameObject:
   - component: {fileID: 7684446878184612953}
   - component: {fileID: 2309719088147633085}
   - component: {fileID: 393659887343555325}
-  m_Layer: 0
+  - component: {fileID: 7684446878184612955}
+  - component: {fileID: 7684446878184612954}
+  m_Layer: 9
   m_Name: SM_Rake
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -144343,7 +144459,9 @@ GameObject:
   - component: {fileID: 3124649169396093639}
   - component: {fileID: 4596315326238962723}
   - component: {fileID: 5791945811725067591}
-  m_Layer: 0
+  - component: {fileID: 5791945811725067593}
+  - component: {fileID: 5791945811725067592}
+  m_Layer: 9
   m_Name: SM_FuelCanister
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -144369,7 +144487,9 @@ GameObject:
   - component: {fileID: 7786263051313425540}
   - component: {fileID: 8361586517394672529}
   - component: {fileID: 3669460072800619027}
-  m_Layer: 0
+  - component: {fileID: 8361586517394672531}
+  - component: {fileID: 8361586517394672530}
+  m_Layer: 9
   m_Name: SM_HorseSkull_Rocks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -144385,7 +144505,7 @@ Transform:
   m_GameObject: {fileID: 2808976033645691012}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.08715582, z: -0, w: 0.9961947}
-  m_LocalPosition: {x: 10.11013, y: 0.03, z: -4.750543}
+  m_LocalPosition: {x: 16.45081, y: 0.03, z: -8.258183}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -144400,7 +144520,7 @@ Transform:
   m_GameObject: {fileID: 2106486450029618355}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.17364822, z: -0, w: 0.9848078}
-  m_LocalPosition: {x: 5.3275576, y: 0.03, z: 3.1077418}
+  m_LocalPosition: {x: 8.380256, y: 0.03, z: 5.0179467}
   m_LocalScale: {x: 0.9999999, y: 1, z: 0.9999999}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -144423,7 +144543,7 @@ Transform:
   m_GameObject: {fileID: 5713195464631628181}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.894425, y: 0.03, z: 9.788853}
+  m_LocalPosition: {x: 8.93428, y: 0.03, z: 15.590702}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -144440,7 +144560,9 @@ GameObject:
   - component: {fileID: 1709260186555238097}
   - component: {fileID: 7827185292703223991}
   - component: {fileID: 7252683658837568855}
-  m_Layer: 0
+  - component: {fileID: 7827185292703223993}
+  - component: {fileID: 7827185292703223992}
+  m_Layer: 9
   m_Name: SM_WaterTank
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -144458,7 +144580,9 @@ GameObject:
   - component: {fileID: 1829303282630819120}
   - component: {fileID: 3463763747890989840}
   - component: {fileID: 7894750539031246620}
-  m_Layer: 0
+  - component: {fileID: 7894750539031246622}
+  - component: {fileID: 7894750539031246621}
+  m_Layer: 9
   m_Name: SM_Motorcycle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -144674,13 +144798,52 @@ GameObject:
   - component: {fileID: 1933670430477404867}
   - component: {fileID: 3392346552187461629}
   - component: {fileID: 995490916074729767}
-  m_Layer: 0
+  - component: {fileID: 3513820206115539632}
+  - component: {fileID: 3513820206115539631}
+  m_Layer: 9
   m_Name: SM_Argal_Cakes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &3513820206115539631
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3513820206115539630}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Argal (dried dung)
+  body: Where trees are scarce, dried livestock dung is the main fuel. Laid out to dry in the sun, it burns in the ger stove to heat the home, boil tea and cook.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &3513820206115539632
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3513820206115539630}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.8937469, y: 0.35, z: 0.77894855}
+  m_Center: {x: 0, y: 0.035316464, z: 0}
 --- !u!1 &3535911541609245336
 GameObject:
   m_ObjectHideFlags: 0
@@ -144692,13 +144855,52 @@ GameObject:
   - component: {fileID: 1852354059620923212}
   - component: {fileID: 2190600261975160820}
   - component: {fileID: 1905561647664457688}
-  m_Layer: 0
+  - component: {fileID: 3535911541609245338}
+  - component: {fileID: 3535911541609245337}
+  m_Layer: 9
   m_Name: SM_Khorzon_Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &3535911541609245337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3535911541609245336}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Khorzon wall
+  body: Manure packed hard in the animal pens is cut into blocks. Stacked into a low wall it shelters the animals from wind, and it can later be burned as fuel.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &3535911541609245338
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3535911541609245336}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3.1507192, y: 0.94, z: 0.4407869}
+  m_Center: {x: 0, y: 0.47, z: 0}
 --- !u!4 &3546823911433168244
 Transform:
   m_ObjectHideFlags: 0
@@ -144708,12 +144910,49 @@ Transform:
   m_GameObject: {fileID: 952865621937915692}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.34202012, z: -0, w: 0.9396927}
-  m_LocalPosition: {x: 6.340285, y: 0.03, z: 1.5850711}
+  m_LocalPosition: {x: 10.22694, y: 0.03, z: 1.9657478}
   m_LocalScale: {x: 0.9999999, y: 1, z: 0.9999999}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 495443263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3546823911433168245
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 952865621937915692}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Milk cans
+  body: Milk from the herd is gathered in metal cans. It becomes milk tea, yogurt, cream, aaruul and, from mare's milk, airag.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &3546823911433168246
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 952865621937915692}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.384, y: 0.69000006, z: 0.364}
+  m_Center: {x: 0, y: 0.34500003, z: 0}
 --- !u!33 &3559942377213946545
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -144731,7 +144970,7 @@ Transform:
   m_GameObject: {fileID: 5509202304579423274}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.25881913, z: -0, w: 0.9659258}
-  m_LocalPosition: {x: 14.123066, y: 0.03, z: 10.168608}
+  m_LocalPosition: {x: 22.596903, y: 0.03, z: 16.26977}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -144746,7 +144985,7 @@ Transform:
   m_GameObject: {fileID: 6883387319093308272}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -7.7030344, y: 0.03, z: -7.825304}
+  m_LocalPosition: {x: -12.41775, y: 0.03, z: -11.981559}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -144879,7 +145118,9 @@ GameObject:
   - component: {fileID: 7920654975839584138}
   - component: {fileID: 2347102656585565117}
   - component: {fileID: 2323089609104018114}
-  m_Layer: 0
+  - component: {fileID: 7920654975839584140}
+  - component: {fileID: 7920654975839584139}
+  m_Layer: 9
   m_Name: SM_Whip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -144897,7 +145138,9 @@ GameObject:
   - component: {fileID: 6782293202792677413}
   - component: {fileID: 3613903174523333615}
   - component: {fileID: 2493828743474079024}
-  m_Layer: 0
+  - component: {fileID: 6782293202792677415}
+  - component: {fileID: 6782293202792677414}
+  m_Layer: 9
   m_Name: SM_AntennaPole
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -144964,7 +145207,9 @@ GameObject:
   - component: {fileID: 7261000506247720377}
   - component: {fileID: 4678071518926247257}
   - component: {fileID: 4198489669895577143}
-  m_Layer: 0
+  - component: {fileID: 7261000506247720379}
+  - component: {fileID: 7261000506247720378}
+  m_Layer: 9
   m_Name: SM_Rock_A_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -144982,7 +145227,9 @@ GameObject:
   - component: {fileID: 4886282837091107717}
   - component: {fileID: 189072647110870633}
   - component: {fileID: 8870883225814168881}
-  m_Layer: 0
+  - component: {fileID: 8870883225814168883}
+  - component: {fileID: 8870883225814168882}
+  m_Layer: 9
   m_Name: SM_Rock_C
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -145000,7 +145247,9 @@ GameObject:
   - component: {fileID: 4974093715503605422}
   - component: {fileID: 7467089476607981873}
   - component: {fileID: 3840357832380302496}
-  m_Layer: 0
+  - component: {fileID: 7467089476607981875}
+  - component: {fileID: 7467089476607981874}
+  m_Layer: 9
   m_Name: SM_Rock_D
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -145016,7 +145265,7 @@ Transform:
   m_GameObject: {fileID: 4592068470564636617}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 5.8685412, y: 0.03, z: 1.0533276}
+  m_LocalPosition: {x: 9.755198, y: 0.03, z: 1.4340048}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -145051,7 +145300,9 @@ GameObject:
   - component: {fileID: 7234145139584025925}
   - component: {fileID: 537348439689811097}
   - component: {fileID: 5909979233361901557}
-  m_Layer: 0
+  - component: {fileID: 7234145139584025927}
+  - component: {fileID: 7234145139584025926}
+  m_Layer: 9
   m_Name: SM_Clothesline
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -145118,7 +145369,9 @@ GameObject:
   - component: {fileID: 9059771962391811386}
   - component: {fileID: 1466596455661805748}
   - component: {fileID: 3348030911125424229}
-  m_Layer: 0
+  - component: {fileID: 9059771962391811388}
+  - component: {fileID: 9059771962391811387}
+  m_Layer: 9
   m_Name: SM_Rock_B_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -145183,7 +145436,7 @@ Transform:
   m_GameObject: {fileID: 4830410836369750337}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.5211802, y: 0.45000002, z: 9.884016}
+  m_LocalPosition: {x: 4.961403, y: 0.45000002, z: 14.805081}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -145208,7 +145461,9 @@ GameObject:
   - component: {fileID: 7619454336047635753}
   - component: {fileID: 5257467690743305188}
   - component: {fileID: 6520390528765023322}
-  m_Layer: 0
+  - component: {fileID: 7619454336047635755}
+  - component: {fileID: 7619454336047635754}
+  m_Layer: 9
   m_Name: SM_WaterCart
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -145234,7 +145489,9 @@ GameObject:
   - component: {fileID: 4701696009641203399}
   - component: {fileID: 6210701087142249337}
   - component: {fileID: 7042870499736012214}
-  m_Layer: 0
+  - component: {fileID: 7042870499736012216}
+  - component: {fileID: 7042870499736012215}
+  m_Layer: 9
   m_Name: SM_Zel_FoalLine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -145250,7 +145507,7 @@ Transform:
   m_GameObject: {fileID: 676712720595800398}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.13052627, z: -0, w: 0.9914449}
-  m_LocalPosition: {x: 9.766231, y: 0.03, z: -5.188309}
+  m_LocalPosition: {x: 16.106909, y: 0.03, z: -8.69595}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -145267,7 +145524,9 @@ GameObject:
   - component: {fileID: 7495741204879344231}
   - component: {fileID: 633195817950624764}
   - component: {fileID: 9219001495223343248}
-  m_Layer: 0
+  - component: {fileID: 9219001495223343250}
+  - component: {fileID: 9219001495223343249}
+  m_Layer: 9
   m_Name: SM_Rock_C_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -145285,7 +145544,9 @@ GameObject:
   - component: {fileID: 3988748333499178889}
   - component: {fileID: 4910512465816357470}
   - component: {fileID: 4809283321663960362}
-  m_Layer: 0
+  - component: {fileID: 4910512465816357472}
+  - component: {fileID: 4910512465816357471}
+  m_Layer: 9
   m_Name: SM_MilkCan
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -145317,7 +145578,7 @@ Transform:
   m_GameObject: {fileID: 4297581379049321077}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -6.992279, y: 0.03, z: -12.236486}
+  m_LocalPosition: {x: -10.098505, y: 0.03, z: -19.794773}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -145438,7 +145699,7 @@ Transform:
   m_GameObject: {fileID: 5367848563629061025}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -6.162528, y: 0.03, z: 1.8850086}
+  m_LocalPosition: {x: -9.8600445, y: 0.03, z: 3.0160136}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -145455,7 +145716,9 @@ GameObject:
   - component: {fileID: 4264518617728056729}
   - component: {fileID: 694664875467870437}
   - component: {fileID: 8616020951216083674}
-  m_Layer: 0
+  - component: {fileID: 8616020951216083676}
+  - component: {fileID: 8616020951216083675}
+  m_Layer: 9
   m_Name: SM_Bridle_Halter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -145570,7 +145833,7 @@ Transform:
   m_GameObject: {fileID: 3859179382934663031}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -10.2, y: 0.03, z: -13.600001}
+  m_LocalPosition: {x: -17.316246, y: 0.03, z: -22.082537}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -145584,6 +145847,43 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4592068470564636617}
   m_Mesh: {fileID: -2955469697430837755, guid: cfbe4f7c4f7e6b4479a08f1b77309b93, type: 3}
+--- !u!114 &4910512465816357471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4592068470564636617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Milk cans
+  body: Milk from the herd is gathered in metal cans. It becomes milk tea, yogurt, cream, aaruul and, from mare's milk, airag.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &4910512465816357472
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4592068470564636617}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.384, y: 0.69000006, z: 0.364}
+  m_Center: {x: 0, y: 0.34500003, z: 0}
 --- !u!33 &4940917614498538426
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -145629,7 +145929,7 @@ Transform:
   m_GameObject: {fileID: 3924196580541088230}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.57357645, z: -0, w: 0.819152}
-  m_LocalPosition: {x: 17.328724, y: 0.44549683, z: -19.49482}
+  m_LocalPosition: {x: 27.725956, y: 3.1796057, z: -31.191711}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -145654,7 +145954,9 @@ GameObject:
   - component: {fileID: 9199374850720095867}
   - component: {fileID: 8792765082393718668}
   - component: {fileID: 3212073301509080782}
-  m_Layer: 0
+  - component: {fileID: 9199374850720095869}
+  - component: {fileID: 9199374850720095868}
+  m_Layer: 9
   m_Name: SM_Outhouse
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -145761,7 +146063,9 @@ GameObject:
   - component: {fileID: 4815514094557552443}
   - component: {fileID: 3393698004243171115}
   - component: {fileID: 8663523385108400785}
-  m_Layer: 0
+  - component: {fileID: 8663523385108400787}
+  - component: {fileID: 8663523385108400786}
+  m_Layer: 9
   m_Name: SM_SolarPanel_Battery
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -145787,13 +146091,52 @@ GameObject:
   - component: {fileID: 847508158106569799}
   - component: {fileID: 5212592869561480518}
   - component: {fileID: 1088357058615583172}
-  m_Layer: 0
+  - component: {fileID: 5507195065737659494}
+  - component: {fileID: 5507195065737659493}
+  m_Layer: 9
   m_Name: SM_MilkCan_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &5507195065737659493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5507195065737659492}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Milk can
+  body: Milk from the herd is gathered in metal cans. It becomes milk tea, yogurt, cream, aaruul and, from mare's milk, airag.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &5507195065737659494
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5507195065737659492}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.384, y: 0.69000006, z: 0.364}
+  m_Center: {x: 0, y: 0.34500003, z: 0}
 --- !u!1 &5509202304579423274
 GameObject:
   m_ObjectHideFlags: 0
@@ -145805,7 +146148,9 @@ GameObject:
   - component: {fileID: 3586393216276472486}
   - component: {fileID: 8407082058578249077}
   - component: {fileID: 2472020628001729526}
-  m_Layer: 0
+  - component: {fileID: 8407082058578249079}
+  - component: {fileID: 8407082058578249078}
+  m_Layer: 9
   m_Name: SM_UAZ_Van
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -145823,7 +146168,9 @@ GameObject:
   - component: {fileID: 6668416826815608161}
   - component: {fileID: 639827897683851117}
   - component: {fileID: 5601630050954611968}
-  m_Layer: 0
+  - component: {fileID: 6668416826815608163}
+  - component: {fileID: 6668416826815608162}
+  m_Layer: 9
   m_Name: SM_SatelliteDish
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -145841,7 +146188,9 @@ GameObject:
   - component: {fileID: 6834509325023629719}
   - component: {fileID: 8600229997443191422}
   - component: {fileID: 8235651410758757509}
-  m_Layer: 0
+  - component: {fileID: 8600229997443191424}
+  - component: {fileID: 8600229997443191423}
+  m_Layer: 9
   m_Name: SM_ChoppingBlock_Axe
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -145916,7 +146265,7 @@ Transform:
   m_GameObject: {fileID: 5797014215156780945}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -13.846153, y: 0.03, z: 5.769231}
+  m_LocalPosition: {x: -22.153843, y: 0.03, z: 9.230768}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -145933,7 +146282,9 @@ GameObject:
   - component: {fileID: 3167857309239028757}
   - component: {fileID: 8725825140187757345}
   - component: {fileID: 6593685591042003159}
-  m_Layer: 0
+  - component: {fileID: 8725825140187757347}
+  - component: {fileID: 8725825140187757346}
+  m_Layer: 9
   m_Name: SM_HitchingPost
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -146014,6 +146365,43 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &5791945811725067592
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2808976033645691012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Fuel canisters
+  body: Petrol for the motorbike, the van and the generator, bought in town and carried back to camp.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &5791945811725067593
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2808976033645691012}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.35, y: 0.5279057, z: 0.36}
+  m_Center: {x: 0, y: 0.26395285, z: 0}
 --- !u!1 &5797014215156780945
 GameObject:
   m_ObjectHideFlags: 0
@@ -146025,7 +146413,9 @@ GameObject:
   - component: {fileID: 5650458644420927550}
   - component: {fileID: 5076949554422849797}
   - component: {fileID: 7736559994714731877}
-  m_Layer: 0
+  - component: {fileID: 7736559994714731879}
+  - component: {fileID: 7736559994714731878}
+  m_Layer: 9
   m_Name: SM_Rock_A
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -146082,6 +146472,43 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &5850432136071160742
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 350637349322883516}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Fuel canisters
+  body: Petrol for the motorbike, the van and the generator, bought in town and carried back to camp.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &5850432136071160743
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 350637349322883516}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.35000002, y: 0.5279057, z: 0.36}
+  m_Center: {x: 0, y: 0.26395285, z: 0}
 --- !u!4 &5861135216926914583
 Transform:
   m_ObjectHideFlags: 0
@@ -146091,7 +146518,7 @@ Transform:
   m_GameObject: {fileID: 6461303958828280803}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 8.327604, y: 0.03, z: -18.320726}
+  m_LocalPosition: {x: 13.324167, y: 0.6901062, z: -29.313164}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -146170,7 +146597,9 @@ GameObject:
   - component: {fileID: 6094384774856195929}
   - component: {fileID: 3151652166730093778}
   - component: {fileID: 3317908778647495881}
-  m_Layer: 0
+  - component: {fileID: 6094384774856195931}
+  - component: {fileID: 6094384774856195930}
+  m_Layer: 9
   m_Name: SM_ShippingContainer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -146186,12 +146615,49 @@ Transform:
   m_GameObject: {fileID: 6012101424209193595}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 12.44561, y: 0.03, z: -2.963241}
+  m_LocalPosition: {x: 20.047539, y: 0.03, z: -4.616868}
   m_LocalScale: {x: 0.99999976, y: 1, z: 0.99999976}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 495443263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6094384774856195930
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6012101424209193595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Storage container
+  body: A steel container used as a lockable store room for winter supplies, tools and spare parts.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &6094384774856195931
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6012101424209193595}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.51, y: 2.59, z: 6.12}
+  m_Center: {x: 0, y: 1.295, z: 0}
 --- !u!4 &6106768238509198193
 Transform:
   m_ObjectHideFlags: 0
@@ -146201,7 +146667,7 @@ Transform:
   m_GameObject: {fileID: 6197661554386792928}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.2840221, y: 0.03, z: 6.562785}
+  m_LocalPosition: {x: 4.2135363, y: 0.03, z: 8.969681}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -146216,12 +146682,49 @@ Transform:
   m_GameObject: {fileID: 1928707629658382445}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -11.435322, y: 0.03, z: -8.0514}
+  m_LocalPosition: {x: -18.296515, y: 0.03, z: -12.88224}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 495443263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6107460881963887493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1928707629658382445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Borts drying line
+  body: Borts is meat cut into long strips and hung to air-dry in the shade for weeks. It keeps for months and is light to carry when the family moves camp.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &6107460881963887494
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1928707629658382445}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3.2779424, y: 1.7, z: 0.35000002}
+  m_Center: {x: 0, y: 0.85, z: 0}
 --- !u!4 &6108098829218031748
 Transform:
   m_ObjectHideFlags: 0
@@ -146231,7 +146734,7 @@ Transform:
   m_GameObject: {fileID: 6983643202001687931}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -10.971287, y: 0.03, z: -19.74831}
+  m_LocalPosition: {x: -17.55406, y: 0.55343485, z: -31.597296}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -146248,7 +146751,9 @@ GameObject:
   - component: {fileID: 6106768238509198193}
   - component: {fileID: 5472283212399591520}
   - component: {fileID: 8344449576110097222}
-  m_Layer: 0
+  - component: {fileID: 8344449576110097224}
+  - component: {fileID: 8344449576110097223}
+  m_Layer: 9
   m_Name: SM_Shagai
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -146323,7 +146828,9 @@ GameObject:
   - component: {fileID: 8463675166178037292}
   - component: {fileID: 5781146714581525919}
   - component: {fileID: 1577386293536582352}
-  m_Layer: 0
+  - component: {fileID: 8463675166178037294}
+  - component: {fileID: 8463675166178037293}
+  m_Layer: 9
   m_Name: SM_Saddle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -146339,12 +146846,49 @@ Transform:
   m_GameObject: {fileID: 666021603048245083}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.0289917, y: 0.03, z: -11.714985}
+  m_LocalPosition: {x: 10.770844, y: 0.13986999, z: -20.601416}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 495443263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6355534848105447952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 666021603048245083}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Tether line (zel)
+  body: A long rope pegged to the ground. Young animals are tied along it during the day so their mothers stay close to camp and come back to be milked.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &6355534848105447953
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 666021603048245083}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 12.309213, y: 0.514892, z: 0.35000002}
+  m_Center: {x: 0, y: 0.257446, z: 0}
 --- !u!1 &6367534935579187519
 GameObject:
   m_ObjectHideFlags: 0
@@ -146356,7 +146900,9 @@ GameObject:
   - component: {fileID: 9000178560592122755}
   - component: {fileID: 3491188327478517442}
   - component: {fileID: 8057844396091528316}
-  m_Layer: 0
+  - component: {fileID: 9000178560592122757}
+  - component: {fileID: 9000178560592122756}
+  m_Layer: 9
   m_Name: SM_Bones_Scattered
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -146374,7 +146920,9 @@ GameObject:
   - component: {fileID: 6857890446174187111}
   - component: {fileID: 2096917052884537615}
   - component: {fileID: 5366704736589108605}
-  m_Layer: 0
+  - component: {fileID: 6857890446174187113}
+  - component: {fileID: 6857890446174187112}
+  m_Layer: 9
   m_Name: SM_Firewood_Pile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -146389,6 +146937,43 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 676712720595800398}
   m_Mesh: {fileID: -6937793350785825068, guid: cfbe4f7c4f7e6b4479a08f1b77309b93, type: 3}
+--- !u!114 &6406360439483013785
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 676712720595800398}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Fuel canisters
+  body: Petrol for the motorbike, the van and the generator, bought in town and carried back to camp.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &6406360439483013786
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 676712720595800398}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.35, y: 0.5279057, z: 0.36}
+  m_Center: {x: 0, y: 0.26395285, z: 0}
 --- !u!1 &6441290020475295635
 GameObject:
   m_ObjectHideFlags: 0
@@ -146400,13 +146985,52 @@ GameObject:
   - component: {fileID: 310346476357506384}
   - component: {fileID: 5338431725621202856}
   - component: {fileID: 1685116992763509583}
-  m_Layer: 0
+  - component: {fileID: 6441290020475295637}
+  - component: {fileID: 6441290020475295636}
+  m_Layer: 9
   m_Name: SM_LassoPole
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &6441290020475295636
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6441290020475295635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Lasso pole (uurga)
+  body: A long pole with a rope loop at its tip. A rider uses it to catch a horse from the saddle - one of the great herding skills.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &6441290020475295637
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6441290020475295635}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 6.313047, y: 0.35, z: 0.726}
+  m_Center: {x: 0, y: 0.035996668, z: 0}
 --- !u!1 &6461303958828280803
 GameObject:
   m_ObjectHideFlags: 0
@@ -146418,7 +147042,9 @@ GameObject:
   - component: {fileID: 5861135216926914583}
   - component: {fileID: 2761791203758029576}
   - component: {fileID: 7665181588970874775}
-  m_Layer: 0
+  - component: {fileID: 7665181588970874777}
+  - component: {fileID: 7665181588970874776}
+  m_Layer: 9
   m_Name: SM_HayStack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -146436,7 +147062,9 @@ GameObject:
   - component: {fileID: 324648077368779610}
   - component: {fileID: 4267962748334017640}
   - component: {fileID: 6576431476978163265}
-  m_Layer: 0
+  - component: {fileID: 6576431476978163267}
+  - component: {fileID: 6576431476978163266}
+  m_Layer: 9
   m_Name: SM_WindTurbine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -146547,6 +147175,43 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &6576431476978163266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6475206532066923558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Small wind turbine
+  body: Steppe winds are strong. A small turbine helps the solar panel keep the battery charged.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &6576431476978163267
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6475206532066923558}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3.1285472, y: 5.125, z: 2.7496324}
+  m_Center: {x: 0, y: 2.5625, z: 0}
 --- !u!23 &6593685591042003159
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -146606,12 +147271,49 @@ Transform:
   m_GameObject: {fileID: 5523131800646839429}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -5.7666917, y: 0.03, z: -2.217958}
+  m_LocalPosition: {x: -9.226706, y: 0.03, z: -3.5487328}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 495443263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6668416826815608162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5523131800646839429}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Satellite dish
+  body: Most herding families now watch TV through a satellite dish, powered by a solar panel - news and shows reach even the most remote camps.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &6668416826815608163
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5523131800646839429}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.9, y: 1.8397114, z: 0.75413775}
+  m_Center: {x: 0, y: 0.9198557, z: 0}
 --- !u!33 &6735566357638143771
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -146629,12 +147331,49 @@ Transform:
   m_GameObject: {fileID: 3818064955760460081}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.832615, y: 0.03, z: -6.1750097}
+  m_LocalPosition: {x: -7.732184, y: 0.03, z: -9.880015}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 495443263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6782293202792677414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3818064955760460081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Antenna pole
+  body: A tall pole lifts the antenna to catch a mobile and radio signal. Most herding families now carry a mobile phone, even far out on the steppe.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &6782293202792677415
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3818064955760460081}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3.3140903, y: 6, z: 3.8229165}
+  m_Center: {x: 0, y: 3, z: 0}
 --- !u!1 &6833919834806591218
 GameObject:
   m_ObjectHideFlags: 0
@@ -146646,7 +147385,9 @@ GameObject:
   - component: {fileID: 479924654309804566}
   - component: {fileID: 5311800518651849397}
   - component: {fileID: 7797983062673035666}
-  m_Layer: 0
+  - component: {fileID: 7797983062673035668}
+  - component: {fileID: 7797983062673035667}
+  m_Layer: 9
   m_Name: SM_KhiimoriFlag
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -146662,7 +147403,7 @@ Transform:
   m_GameObject: {fileID: 5560246559009937827}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.7914107, y: 0.03, z: 7.5766864}
+  m_LocalPosition: {x: 4.8319955, y: 0.03, z: 11.148413}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -146677,12 +147418,49 @@ Transform:
   m_GameObject: {fileID: 2512549493829721957}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.7543287, y: 0.03, z: -21.483763}
+  m_LocalPosition: {x: -6.84025, y: 1.5460603, z: -33.0345}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 495443263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6839731075639430071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2512549493829721957}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Water trough
+  body: Animals drink here. In summer the herd may need watering every day; in winter herders break the ice for them.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &6839731075639430072
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2512549493829721957}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.3999999, y: 0.449, z: 0.7}
+  m_Center: {x: 0, y: 0.2245, z: 0}
 --- !u!4 &6840521439864305989
 Transform:
   m_ObjectHideFlags: 0
@@ -146692,7 +147470,7 @@ Transform:
   m_GameObject: {fileID: 7304627987630739258}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -14.30986, y: 0.03, z: 16.51138}
+  m_LocalPosition: {x: -17.141275, y: 0.03, z: 11.898659}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -146707,12 +147485,49 @@ Transform:
   m_GameObject: {fileID: 6403225559072157001}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.13052624, z: -0, w: 0.9914449}
-  m_LocalPosition: {x: 4.0006266, y: 0.03, z: 6.0699153}
+  m_LocalPosition: {x: 6.7855225, y: 0.03, z: 9.335981}
   m_LocalScale: {x: 0.99999994, y: 1, z: 0.99999994}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 495443263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6857890446174187112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6403225559072157001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Firewood
+  body: A small stack of wood for the stove. On the steppe it is often bought or gathered far away, so it is used carefully.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &6857890446174187113
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6403225559072157001}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.9606218, y: 0.6, z: 0.69966865}
+  m_Center: {x: 0, y: 0.3, z: 0}
 --- !u!1 &6883387319093308272
 GameObject:
   m_ObjectHideFlags: 0
@@ -146724,13 +147539,52 @@ GameObject:
   - component: {fileID: 3598560419723437307}
   - component: {fileID: 3430774843192527809}
   - component: {fileID: 204453661246610269}
-  m_Layer: 0
+  - component: {fileID: 6883387319093308274}
+  - component: {fileID: 6883387319093308273}
+  m_Layer: 9
   m_Name: SM_AaruulRack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &6883387319093308273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6883387319093308272}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Aaruul drying rack
+  body: Aaruul is curd from boiled, soured milk, pressed and cut into pieces, then dried in the sun and wind for one to two weeks. Hard and long-lasting, it is a herder's travel snack and winter food.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &6883387319093308274
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6883387319093308272}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.6, y: 1.385, z: 0.9}
+  m_Center: {x: 0, y: 0.6925, z: 0}
 --- !u!4 &6935783491233366774
 Transform:
   m_ObjectHideFlags: 0
@@ -146757,13 +147611,52 @@ GameObject:
   - component: {fileID: 6108098829218031748}
   - component: {fileID: 4716026525295101060}
   - component: {fileID: 4859722586716628921}
-  m_Layer: 0
+  - component: {fileID: 6983643202001687933}
+  - component: {fileID: 6983643202001687932}
+  m_Layer: 9
   m_Name: SM_LambPen
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &6983643202001687932
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6983643202001687931}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Lamb pen
+  body: Young lambs and kids are kept apart from their mothers during the day, so the mothers can be milked and the little ones stay safe.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &6983643202001687933
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6983643202001687931}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3.3257167, y: 0.952642, z: 2.9568136}
+  m_Center: {x: 0, y: 0.476321, z: 0}
 --- !u!23 &7042870499736012214
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -146814,6 +147707,43 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &7042870499736012215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4297581379049321077}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Foal line (zel)
+  body: Foals are tied to this line in the morning so the mares stay near and can be milked for airag. In the evening they are let go to graze with their mothers.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &7042870499736012216
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4297581379049321077}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 12.309213, y: 0.514892, z: 0.35000002}
+  m_Center: {x: 0, y: 0.257446, z: 0}
 --- !u!4 &7065113238090283596
 Transform:
   m_ObjectHideFlags: 0
@@ -146823,7 +147753,7 @@ Transform:
   m_GameObject: {fileID: 9116124863131307486}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.2588191, z: -0, w: 0.9659259}
-  m_LocalPosition: {x: 11.418128, y: 0.03, z: 5.233309}
+  m_LocalPosition: {x: 18.269001, y: 0.03, z: 8.373294}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -146840,13 +147770,52 @@ GameObject:
   - component: {fileID: 2042272268396653464}
   - component: {fileID: 1348525050667117279}
   - component: {fileID: 310528975474848753}
-  m_Layer: 0
+  - component: {fileID: 7098157277185707902}
+  - component: {fileID: 7098157277185707901}
+  m_Layer: 9
   m_Name: SM_Argal_Cakes_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &7098157277185707901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7098157277185707900}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Argal (dried dung)
+  body: Where trees are scarce, dried livestock dung is the main fuel. Laid out to dry in the sun, it burns in the ger stove to heat the home, boil tea and cook.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &7098157277185707902
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7098157277185707900}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.8937469, y: 0.35, z: 0.77894855}
+  m_Center: {x: 0, y: 0.035316464, z: 0}
 --- !u!4 &7234145139584025925
 Transform:
   m_ObjectHideFlags: 0
@@ -146856,12 +147825,49 @@ Transform:
   m_GameObject: {fileID: 4072602010254847067}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -10.385979, y: 0.03, z: -3.6656384}
+  m_LocalPosition: {x: -16.617565, y: 0.03, z: -5.8650208}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 495443263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7234145139584025926
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4072602010254847067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Clothesline
+  body: Washing dries fast in the steppe's dry wind and strong sun, even in winter.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &7234145139584025927
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4072602010254847067}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 5.0866027, y: 1.8, z: 0.49999997}
+  m_Center: {x: 0, y: 0.9, z: 0}
 --- !u!23 &7252683658837568855
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -146970,12 +147976,49 @@ Transform:
   m_GameObject: {fileID: 3847417231862037069}
   serializedVersion: 2
   m_LocalRotation: {x: -7.093498e-17, y: 0.9848078, z: 7.093498e-17, w: 0.17364827}
-  m_LocalPosition: {x: -17.695995, y: 0.03, z: 11.059997}
+  m_LocalPosition: {x: -24.872778, y: 0.03, z: 9.01426}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 495443263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7261000506247720378
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3847417231862037069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Steppe stone
+  body: Stones like this are piled into an ovoo, a sacred cairn. Travellers walk around it clockwise three times and add a stone for a safe journey.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &7261000506247720379
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3847417231862037069}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.89364433, y: 0.37960196, z: 0.63562167}
+  m_Center: {x: 0, y: 0.18980098, z: 0}
 --- !u!1 &7304627987630739258
 GameObject:
   m_ObjectHideFlags: 0
@@ -146987,13 +148030,52 @@ GameObject:
   - component: {fileID: 6840521439864305989}
   - component: {fileID: 3405433641981562809}
   - component: {fileID: 4731188320636863047}
-  m_Layer: 0
+  - component: {fileID: 7304627987630739260}
+  - component: {fileID: 7304627987630739259}
+  m_Layer: 9
   m_Name: SM_Rock_D_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &7304627987630739259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7304627987630739258}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Steppe stone
+  body: Stones like this are piled into an ovoo, a sacred cairn. Travellers walk around it clockwise three times and add a stone for a safe journey.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &7304627987630739260
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7304627987630739258}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.1283082, y: 0.6917875, z: 0.5337138}
+  m_Center: {x: 0, y: 0.34589374, z: 0}
 --- !u!4 &7386641598156597584
 Transform:
   m_ObjectHideFlags: 0
@@ -147003,7 +148085,7 @@ Transform:
   m_GameObject: {fileID: 8914339904778266631}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 12.9095545, y: 0.41454437, z: -25.281206}
+  m_LocalPosition: {x: 20.655285, y: 2.569859, z: -40.44993}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -147017,6 +148099,43 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3924196580541088230}
   m_Mesh: {fileID: 8700334945576217301, guid: cfbe4f7c4f7e6b4479a08f1b77309b93, type: 3}
+--- !u!114 &7467089476607981874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3924196580541088230}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Steppe stone
+  body: Stones like this are piled into an ovoo, a sacred cairn. Travellers walk around it clockwise three times and add a stone for a safe journey.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &7467089476607981875
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3924196580541088230}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.1283082, y: 0.6917875, z: 0.5337138}
+  m_Center: {x: 0, y: 0.34589374, z: 0}
 --- !u!1 &7491528778002808610
 GameObject:
   m_ObjectHideFlags: 0
@@ -147028,7 +148147,9 @@ GameObject:
   - component: {fileID: 7763596946987589417}
   - component: {fileID: 3559942377213946545}
   - component: {fileID: 696412724571726763}
-  m_Layer: 0
+  - component: {fileID: 7763596946987589419}
+  - component: {fileID: 7763596946987589418}
+  m_Layer: 9
   m_Name: SM_BlueBarrel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -147044,7 +148165,7 @@ Transform:
   m_GameObject: {fileID: 4557177324277867040}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 13.92024, y: 0.03, z: -11.899561}
+  m_LocalPosition: {x: 22.27238, y: 0.9273783, z: -19.039297}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -147067,12 +148188,49 @@ Transform:
   m_GameObject: {fileID: 4278323292662626720}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 8.609636, y: 0.03, z: -4.0515943}
+  m_LocalPosition: {x: 13.594423, y: 0.03, z: -6.2751493}
   m_LocalScale: {x: 0.99999976, y: 1, z: 0.99999976}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 495443263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7619454336047635754
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4278323292662626720}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Water cart
+  body: A barrel on wheels to haul water from the well back to camp.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &7619454336047635755
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4278323292662626720}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.9104466, y: 1.2894697, z: 1.281}
+  m_Center: {x: 0.000000059604645, y: 0.64473486, z: 0}
 --- !u!23 &7665181588970874775
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -147123,6 +148281,43 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &7665181588970874776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6461303958828280803}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Haystack
+  body: Hay is cut in late summer and stored for winter. When snow and ice cover the grass in a harsh winter (dzud), it can save the herd.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &7665181588970874777
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6461303958828280803}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.7546039, y: 1.5212848, z: 2.3070023}
+  m_Center: {x: 0, y: 0.7606424, z: 0}
 --- !u!4 &7684446878184612953
 Transform:
   m_ObjectHideFlags: 0
@@ -147132,12 +148327,49 @@ Transform:
   m_GameObject: {fileID: 2723428515137068978}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.25881913, z: -0, w: 0.9659258}
-  m_LocalPosition: {x: 7.928581, y: 0.03, z: 6.689742}
+  m_LocalPosition: {x: 12.721763, y: 0.03, z: 10.130048}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 495443263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7684446878184612954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2723428515137068978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Rake
+  body: Used to gather hay and to rake up dried dung for fuel.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &7684446878184612955
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2723428515137068978}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.6007318, y: 0.35, z: 0.42}
+  m_Center: {x: -0.000000029802322, y: 0.025, z: 0}
 --- !u!23 &7736559994714731877
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -147187,6 +148419,43 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &7736559994714731878
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5797014215156780945}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Steppe stone
+  body: Stones like this are piled into an ovoo, a sacred cairn. Travellers walk around it clockwise three times and add a stone for a safe journey.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &7736559994714731879
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5797014215156780945}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.89364433, y: 0.37960196, z: 0.63562167}
+  m_Center: {x: 0, y: 0.18980098, z: 0}
 --- !u!4 &7763596946987589417
 Transform:
   m_ObjectHideFlags: 0
@@ -147196,12 +148465,49 @@ Transform:
   m_GameObject: {fileID: 7491528778002808610}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 6.1798983, y: 0.03, z: -0.882844}
+  m_LocalPosition: {x: 9.887837, y: 0.03, z: -1.4125514}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 495443263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7763596946987589418
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7491528778002808610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Water barrel
+  body: Water is fetched from a well, spring or river and stored in barrels beside the ger, for tea, cooking, washing and the animals.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &7763596946987589419
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7491528778002808610}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.62, y: 0.97, z: 0.6044553}
+  m_Center: {x: 0, y: 0.485, z: 0}
 --- !u!4 &7786263051313425540
 Transform:
   m_ObjectHideFlags: 0
@@ -147211,7 +148517,7 @@ Transform:
   m_GameObject: {fileID: 3124170166444494965}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.25881913, z: -0, w: 0.9659258}
-  m_LocalPosition: {x: 15.309211, y: 0.048312455, z: -13.312357}
+  m_LocalPosition: {x: 24.494734, y: 1.6916547, z: -21.299774}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -147272,6 +148578,43 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &7797983062673035667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6833919834806591218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Khiimori - wind horse flag
+  body: 'Khiimori means "wind horse": the life force that carries a person''s luck, strength and spirit. Families fly the flag near the ger to keep their fortune high.'
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &7797983062673035668
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6833919834806591218}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.93169194, y: 3.4, z: 0.967946}
+  m_Center: {x: 0, y: 1.7, z: 0}
 --- !u!33 &7827185292703223991
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -147280,6 +148623,43 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3179886855537631303}
   m_Mesh: {fileID: -4706301824958118641, guid: cfbe4f7c4f7e6b4479a08f1b77309b93, type: 3}
+--- !u!114 &7827185292703223992
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3179886855537631303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Water tank
+  body: A larger store of water for the family and the animals, so fewer trips to the well are needed.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &7827185292703223993
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3179886855537631303}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.04, y: 1.55, z: 1.1469625}
+  m_Center: {x: 0, y: 0.775, z: 0}
 --- !u!23 &7894750539031246620
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -147333,6 +148713,43 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &7894750539031246621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3183375598618565844}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Motorcycle
+  body: Many herders now round up their animals on motorbikes as well as horses, and ride them to the nearest town.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &7894750539031246622
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3183375598618565844}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.737373, y: 1.042, z: 1.9644554}
+  m_Center: {x: 0, y: 0.521, z: 0}
 --- !u!4 &7920654975839584138
 Transform:
   m_ObjectHideFlags: 0
@@ -147342,12 +148759,49 @@ Transform:
   m_GameObject: {fileID: 3745060830810376448}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.3007058, z: -0, w: 0.953717}
-  m_LocalPosition: {x: 7.3565617, y: 0.03, z: 7.969607}
+  m_LocalPosition: {x: 12.525129, y: 0.03, z: 13.074696}
   m_LocalScale: {x: 0.9999999, y: 1, z: 0.9999999}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 495443263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7920654975839584139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3745060830810376448}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Riding whip (tashuur)
+  body: A short horse whip. By custom it is left outside - it is not carried into the ger.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &7920654975839584140
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3745060830810376448}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.0296626, y: 0.35, z: 0.35000002}
+  m_Center: {x: 0, y: 0.02, z: 0}
 --- !u!23 &8057844396091528316
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -147406,12 +148860,49 @@ Transform:
   m_GameObject: {fileID: 2643617895992257543}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.25881913, z: -0, w: 0.9659258}
-  m_LocalPosition: {x: 6.838116, y: 0.03, z: 14.81592}
+  m_LocalPosition: {x: 10.925304, y: 0.03, z: 23.372917}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 495443263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8170823708684601290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2643617895992257543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Steppe stone
+  body: Stones like this are piled into an ovoo, a sacred cairn. Travellers walk around it clockwise three times and add a stone for a safe journey.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &8170823708684601291
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2643617895992257543}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.5336201, y: 0.35, z: 0.45024216}
+  m_Center: {x: 0, y: 0.115690544, z: 0}
 --- !u!4 &8179985922119270762
 Transform:
   m_ObjectHideFlags: 0
@@ -147421,12 +148912,49 @@ Transform:
   m_GameObject: {fileID: 2075865933446498933}
   serializedVersion: 2
   m_LocalRotation: {x: -2.2412596e-17, y: 0.86602545, z: 2.2412596e-17, w: -0.49999994}
-  m_LocalPosition: {x: 3.4052117, y: 0.03, z: -16.458519}
+  m_LocalPosition: {x: 5.4483395, y: 0.084934995, z: -26.33363}
   m_LocalScale: {x: 1.0000001, y: 1, z: 1.0000001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 495443263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8179985922119270763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2075865933446498933}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Steppe stone
+  body: Stones like this are piled into an ovoo, a sacred cairn. Travellers walk around it clockwise three times and add a stone for a safe journey.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &8179985922119270764
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2075865933446498933}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.89364433, y: 0.37960196, z: 0.63562167}
+  m_Center: {x: 0, y: 0.18980098, z: 0}
 --- !u!23 &8235651410758757509
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -147526,6 +149054,43 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &8344449576110097223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6197661554386792928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Shagai (ankle bones)
+  body: 'Sheep ankle bones used for games and fortune-telling. Each side has a name: horse, camel, sheep or goat.'
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &8344449576110097224
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6197661554386792928}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.35000002, y: 0.35, z: 0.35000002}
+  m_Center: {x: 0, y: 0.02013714, z: 0}
 --- !u!33 &8361586517394672529
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -147534,6 +149099,43 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3124170166444494965}
   m_Mesh: {fileID: -6002685030234745395, guid: cfbe4f7c4f7e6b4479a08f1b77309b93, type: 3}
+--- !u!114 &8361586517394672530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3124170166444494965}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Horse skull
+  body: Mongolians honour their horses. A beloved horse's skull is placed up on stones or on an ovoo (a sacred cairn) as a sign of respect.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &8361586517394672531
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3124170166444494965}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.76005983, y: 0.61345387, z: 0.89834523}
+  m_Center: {x: 0, y: 0.30672693, z: 0}
 --- !u!33 &8407082058578249077
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -147542,6 +149144,43 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5509202304579423274}
   m_Mesh: {fileID: -7286299779226349389, guid: cfbe4f7c4f7e6b4479a08f1b77309b93, type: 3}
+--- !u!114 &8407082058578249078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5509202304579423274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: UAZ "furgon" van
+  body: A Russian 4x4 van built since 1965, nicknamed "bukhanka" - the loaf - for its shape. Tough and easy to repair, it is everywhere in the Mongolian countryside.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &8407082058578249079
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5509202304579423274}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.99, y: 2.2, z: 4.42}
+  m_Center: {x: 0, y: 1.1, z: 0}
 --- !u!23 &8450941495100400168
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -147600,12 +149239,49 @@ Transform:
   m_GameObject: {fileID: 6340109223714184715}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 7.9312296, y: 0.9899999, z: 8.89259}
+  m_LocalPosition: {x: 13.099794, y: 0.9899999, z: 13.997677}
   m_LocalScale: {x: 0.99999976, y: 1, z: 0.99999976}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 495443263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8463675166178037293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6340109223714184715}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Saddle
+  body: The Mongolian saddle has a high wooden frame, often decorated with silver. Children learn to ride when they are very young.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &8463675166178037294
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6340109223714184715}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.564, y: 0.8508013, z: 0.72}
+  m_Center: {x: 0, y: 0.42540064, z: 0}
 --- !u!23 &8489411474659074957
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -147655,6 +149331,43 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &8489411474659074958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2106486450029618355}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Arag basket
+  body: A wicker basket worn on the back for gathering dried dung (argal) from the pasture. Collecting fuel is an everyday job for the whole family.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &8489411474659074959
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2106486450029618355}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.65, y: 0.62377644, z: 0.70500004}
+  m_Center: {x: 0, y: 0.31188822, z: 0}
 --- !u!33 &8600229997443191422
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -147663,6 +149376,43 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5560246559009937827}
   m_Mesh: {fileID: 5506137117216234876, guid: cfbe4f7c4f7e6b4479a08f1b77309b93, type: 3}
+--- !u!114 &8600229997443191423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5560246559009937827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Chopping block and axe
+  body: Wood is split here for the stove. Firewood is precious on the open steppe, so it is mixed with dried dung to make it last.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &8600229997443191424
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5560246559009937827}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.1355448, y: 0.86563474, z: 0.6488048}
+  m_Center: {x: 0, y: 0.43281737, z: 0}
 --- !u!23 &8616020951216083674
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -147715,6 +149465,43 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &8616020951216083675
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4830410836369750337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Bridle and halter
+  body: Horse tack hangs ready by the ger. Bridles and halters are often made of braided leather or rope, and riders keep them close for the day's herding.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &8616020951216083676
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4830410836369750337}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.35000002, y: 0.90343946, z: 0.36900994}
+  m_Center: {x: 0, y: 0.45171973, z: 0}
 --- !u!23 &8663523385108400785
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -147768,6 +149555,43 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &8663523385108400786
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5367848563629061025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Solar panel and battery
+  body: By 2012 a government programme had handed out about 100,000 solar panels, reaching some 70% of nomads. They power lights, the TV and phone charging.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &8663523385108400787
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5367848563629061025}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.2549999, y: 0.94962025, z: 0.88756406}
+  m_Center: {x: 0, y: 0.47481012, z: 0}
 --- !u!23 &8680316918362753570
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -147825,6 +149649,43 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5713195464631628181}
   m_Mesh: {fileID: 5367452210273419242, guid: cfbe4f7c4f7e6b4479a08f1b77309b93, type: 3}
+--- !u!114 &8725825140187757346
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5713195464631628181}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Hitching post
+  body: Visitors tie their horses here. Custom says you ride up slowly and call "Nokhoi khori!" - "Hold the dog!" - before walking to the door.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &8725825140187757347
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5713195464631628181}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3.47, y: 1.61, z: 0.35000002}
+  m_Center: {x: 0, y: 0.805, z: 0}
 --- !u!4 &8745153936330439859
 Transform:
   m_ObjectHideFlags: 0
@@ -147834,12 +149695,49 @@ Transform:
   m_GameObject: {fileID: 2358115198951457504}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 6.527467, y: 0.03, z: 4.6624765}
+  m_LocalPosition: {x: 10.443946, y: 0.03, z: 7.4599614}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 495443263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8745153936330439860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2358115198951457504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Argal pile
+  body: Dried dung is stacked near the ger so there is always fuel for the stove, especially before the long, cold winter.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &8745153936330439861
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2358115198951457504}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.6072026, y: 0.77894413, z: 1.6707414}
+  m_Center: {x: 0, y: 0.38947207, z: 0}
 --- !u!4 &8791944743643698170
 Transform:
   m_ObjectHideFlags: 0
@@ -147849,12 +149747,49 @@ Transform:
   m_GameObject: {fileID: 129764852285216075}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.34202012, z: -0, w: 0.9396927}
-  m_LocalPosition: {x: 16.932467, y: 0.03, z: 4.5153255}
+  m_LocalPosition: {x: 27.091946, y: 0.03, z: 7.2245197}
   m_LocalScale: {x: 0.9999999, y: 1, z: 0.9999999}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 495443263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8791944743643698171
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 129764852285216075}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Steppe stone
+  body: Stones like this are piled into an ovoo, a sacred cairn. Travellers walk around it clockwise three times and add a stone for a safe journey.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &8791944743643698172
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 129764852285216075}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.5187378, y: 0.67529476, z: 0.9788481}
+  m_Center: {x: 0, y: 0.33764738, z: 0}
 --- !u!33 &8792765082393718668
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -147912,6 +149847,43 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &8870883225814168882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3859179382934663031}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Steppe stone
+  body: Stones like this are piled into an ovoo, a sacred cairn. Travellers walk around it clockwise three times and add a stone for a safe journey.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &8870883225814168883
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3859179382934663031}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.5336201, y: 0.35, z: 0.45024216}
+  m_Center: {x: 0, y: 0.115690544, z: 0}
 --- !u!1 &8914339904778266631
 GameObject:
   m_ObjectHideFlags: 0
@@ -147923,13 +149895,53 @@ GameObject:
   - component: {fileID: 7386641598156597584}
   - component: {fileID: 3627403608233826046}
   - component: {fileID: 8450941495100400168}
-  m_Layer: 0
+  - component: {fileID: 8914339904778266633}
+  - component: {fileID: 8914339904778266632}
+  m_Layer: 9
   m_Name: SM_Shelter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &8914339904778266632
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8914339904778266631}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Animal shelter
+  body: A shed where the herd rests out of the wind and snow. In a harsh winter, shelter can be the difference between life and death for livestock.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!64 &8914339904778266633
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8914339904778266631}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -5381017670750211489, guid: cfbe4f7c4f7e6b4479a08f1b77309b93, type: 3}
 --- !u!23 &8994660271555539324
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -147979,6 +149991,43 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &8994660271555539325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1843898985058825596}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Saddle rack
+  body: Saddles rest here outside, off the ground, ready for the next ride.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &8994660271555539326
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1843898985058825596}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.1, y: 0.9750754, z: 0.72479934}
+  m_Center: {x: 0, y: 0.4875377, z: 0}
 --- !u!4 &9000178560592122755
 Transform:
   m_ObjectHideFlags: 0
@@ -147988,12 +150037,49 @@ Transform:
   m_GameObject: {fileID: 6367534935579187519}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 13.328726, y: 0.08493546, z: -14.994817}
+  m_LocalPosition: {x: 21.325962, y: 1.448982, z: -23.991707}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 495443263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9000178560592122756
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6367534935579187519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Animal bones
+  body: 'Herders use almost every part of an animal: meat, milk, wool, hide and bone. What is left on the steppe is picked clean by birds and weather.'
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &9000178560592122757
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6367534935579187519}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.1695883, y: 0.35, z: 0.9100301}
+  m_Center: {x: 0, y: 0.0377078, z: 0}
 --- !u!4 &9059771962391811386
 Transform:
   m_ObjectHideFlags: 0
@@ -148003,12 +150089,49 @@ Transform:
   m_GameObject: {fileID: 4159724529456636862}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.08715582, z: -0, w: 0.9961947}
-  m_LocalPosition: {x: -18.946833, y: 0.03, z: -4.4580774}
+  m_LocalPosition: {x: -30.31493, y: 0.03, z: -7.132923}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 495443263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9059771962391811387
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4159724529456636862}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Steppe stone
+  body: Stones like this are piled into an ovoo, a sacred cairn. Travellers walk around it clockwise three times and add a stone for a safe journey.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &9059771962391811388
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4159724529456636862}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.5187378, y: 0.67529476, z: 0.9788481}
+  m_Center: {x: 0, y: 0.33764738, z: 0}
 --- !u!1 &9116124863131307486
 GameObject:
   m_ObjectHideFlags: 0
@@ -148020,13 +150143,52 @@ GameObject:
   - component: {fileID: 7065113238090283596}
   - component: {fileID: 805054107545370358}
   - component: {fileID: 8680316918362753570}
-  m_Layer: 0
+  - component: {fileID: 9116124863131307488}
+  - component: {fileID: 9116124863131307487}
+  m_Layer: 9
   m_Name: SM_KhasagCart
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &9116124863131307487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9116124863131307486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Wooden cart
+  body: A traditional big-wheeled cart pulled by an ox, yak or camel. Carts like this once carried the folded ger and belongings to the next pasture.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &9116124863131307488
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9116124863131307486}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.8999997, y: 1.5, z: 3.7588804}
+  m_Center: {x: 0, y: 0.75, z: 0}
 --- !u!4 &9128688840625908252
 Transform:
   m_ObjectHideFlags: 0
@@ -148036,12 +150198,50 @@ Transform:
   m_GameObject: {fileID: 500800888694748903}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.00000047683716, y: 0.03, z: -22.999996}
+  m_LocalPosition: {x: 2.4333248, y: 1.6761844, z: -38.139515}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 495443263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9128688840625908253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 500800888694748903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Livestock corral
+  body: A fenced pen keeps the sheep and goats together at night, safe from wolves. Herders count and check the animals here every evening.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!64 &9128688840625908254
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 500800888694748903}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -5443074824565439239, guid: cfbe4f7c4f7e6b4479a08f1b77309b93, type: 3}
 --- !u!4 &9199374850720095867
 Transform:
   m_ObjectHideFlags: 0
@@ -148051,12 +150251,49 @@ Transform:
   m_GameObject: {fileID: 5111201737071968757}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -15.414208, y: 0.03, z: -15.41421}
+  m_LocalPosition: {x: -24.662733, y: 0.03, z: -24.662739}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 495443263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9199374850720095868
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5111201737071968757}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Outhouse
+  body: A simple wooden toilet, set well away from the ger and the water.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &9199374850720095869
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5111201737071968757}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.4, y: 2.187171, z: 1.6451712}
+  m_Center: {x: 0, y: 1.0935855, z: 0}
 --- !u!23 &9219001495223343248
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -148106,6 +150343,43 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &9219001495223343249
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4557177324277867040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5910038d8cd28e840a072262acdde2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInfo
+  title: Steppe stone
+  body: Stones like this are piled into an ovoo, a sacred cairn. Travellers walk around it clockwise three times and add a stone for a safe journey.
+  anchor: {fileID: 0}
+  topMargin: 0.15
+--- !u!65 &9219001495223343250
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4557177324277867040}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.5336201, y: 0.35, z: 0.45024216}
+  m_Center: {x: 0, y: 0.115690544, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

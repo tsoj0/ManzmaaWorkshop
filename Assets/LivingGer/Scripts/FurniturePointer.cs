@@ -5,8 +5,10 @@ using UnityEngine;
 /// One per scene. Same pattern as BookInteraction: each frame a Physics.Raycast from each controller
 /// anchor against the Furniture layer. The hovered piece (or ger door) glows through a
 /// MaterialPropertyBlock on _EmissionColor (shared materials are never instanced).
-/// Index trigger on a furniture piece shows its info pop-up; the same piece again, or empty space,
-/// hides it. Index trigger on a ger door (GerDoor) opens or closes it.
+/// Index trigger (or an index pinch with hand tracking, aimed from the hand's pointer pose) on a
+/// tappable object (FurnitureInfo: ger furniture and outdoor camp props) shows its info pop-up on top
+/// of it; the same object again, or empty space, hides it. The same press on a ger door (GerDoor)
+/// opens or closes it.
 /// </summary>
 public class FurniturePointer : MonoBehaviour
 {
@@ -16,7 +18,7 @@ public class FurniturePointer : MonoBehaviour
     [SerializeField] private Transform head;
 
     [Header("Ray")]
-    [SerializeField] private float rayDistance = 5f;
+    [SerializeField] private float rayDistance = 40f;
     [SerializeField] private LayerMask furnitureLayer;
 
     [Header("Hover glow")]
@@ -31,6 +33,8 @@ public class FurniturePointer : MonoBehaviour
     private readonly HashSet<Component> _glowing = new HashSet<Component>();
     private readonly HashSet<Component> _hoveredNow = new HashSet<Component>();
     private MaterialPropertyBlock _block;
+    private OVRHand _leftHand, _rightHand;
+    private bool _leftWasPinching, _rightWasPinching;
 
     private void Start()
     {
@@ -45,6 +49,13 @@ public class FurniturePointer : MonoBehaviour
         }
         if (furnitureLayer.value == 0) furnitureLayer = LayerMask.GetMask("Furniture");
 
+        foreach (var h in FindObjectsByType<OVRHand>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            var which = h.GetHand();
+            if (which == OVRPlugin.Hand.HandLeft && _leftHand == null) _leftHand = h;
+            if (which == OVRPlugin.Hand.HandRight && _rightHand == null) _rightHand = h;
+        }
+
         if (popup != null && !popup.gameObject.scene.IsValid())   // a prefab asset: make the one instance
             popup = Instantiate(popup);
         if (popup != null)
@@ -56,24 +67,47 @@ public class FurniturePointer : MonoBehaviour
 
     private void Update()
     {
-        Component right = Cast(rightAnchor);
-        Component left = Cast(leftAnchor);
+        Component right = Side(rightAnchor, _rightHand, OVRInput.Controller.RTouch, ref _rightWasPinching, out bool rightPress);
+        Component left = Side(leftAnchor, _leftHand, OVRInput.Controller.LTouch, ref _leftWasPinching, out bool leftPress);
 
         _hoveredNow.Clear();
         if (right != null) _hoveredNow.Add(right);
         if (left != null) _hoveredNow.Add(left);
         UpdateGlow();
 
-        if (OVRInput.GetDown(OVRInput.Button.PrimaryIndexTrigger, OVRInput.Controller.RTouch)) Click(right);
-        if (OVRInput.GetDown(OVRInput.Button.PrimaryIndexTrigger, OVRInput.Controller.LTouch)) Click(left);
+        if (rightPress) Click(right);
+        if (leftPress) Click(left);
     }
 
-    /// <summary>The GerDoor or FurnitureInfo the anchor points at, or null.</summary>
-    private Component Cast(Transform anchor)
+    /// <summary>
+    /// One hand: the ray comes from the hand's pointer pose while it is tracked without a controller,
+    /// otherwise from the controller anchor. Press is the index pinch or the index trigger.
+    /// </summary>
+    private Component Side(Transform anchor, OVRHand hand, OVRInput.Controller controller,
+                           ref bool wasPinching, out bool press)
     {
-        if (anchor == null) return null;
-        if (!Physics.Raycast(anchor.position, anchor.forward, out RaycastHit hit, rayDistance,
-                             furnitureLayer, QueryTriggerInteraction.Ignore))
+        bool useHand = hand != null && hand.IsTracked && hand.IsPointerPoseValid
+                       && !OVRInput.IsControllerConnected(controller);
+        if (useHand)
+        {
+            var pose = hand.PointerPose;
+            bool pinching = hand.GetFingerIsPinching(OVRHand.HandFinger.Index);
+            press = pinching && !wasPinching;
+            wasPinching = pinching;
+            return Cast(pose.position, pose.forward);
+        }
+
+        wasPinching = false;
+        press = OVRInput.GetDown(OVRInput.Button.PrimaryIndexTrigger, controller);
+        if (anchor == null || !anchor.gameObject.activeInHierarchy) return null;
+        return Cast(anchor.position, anchor.forward);
+    }
+
+    /// <summary>The GerDoor or FurnitureInfo the ray points at, or null.</summary>
+    private Component Cast(Vector3 origin, Vector3 direction)
+    {
+        if (!Physics.Raycast(origin, direction, out RaycastHit hit, rayDistance,
+                             furnitureLayer, QueryTriggerInteraction.Collide))
             return null;
         var door = hit.collider.GetComponentInParent<GerDoor>();
         if (door != null) return door;
