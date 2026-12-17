@@ -27,7 +27,7 @@ namespace Manzmaa.EditorTools
         const int Res = 128;          // detail cells per 50 m tile (0.39 m)
         const int PerPatch = 64;      // 25 m patches -> few draw calls
         const float DetailDistance = 30f;   // dense small curls: draw them closer (the haze and mint ground hide the edge)
-        const int Bands = 9;
+        const int Bands = 10;
 
         // Palette rows (dark -> light along U)
         static readonly Color[,] Palette =
@@ -41,8 +41,9 @@ namespace Manzmaa.EditorTools
             { new Color(0.45f, 0.60f, 0.95f), new Color(0.66f, 0.78f, 1.00f) }, // 6 blue
             { new Color(0.95f, 0.62f, 0.22f), new Color(1.00f, 0.80f, 0.36f) }, // 7 flower centre
             { new Color(0.20f, 0.36f, 0.30f), new Color(0.40f, 0.60f, 0.50f) }, // 8 felt "shadow" patch under a tuft (dark centre -> ground mint edge)
+            { new Color(0.40f, 0.43f, 0.46f), new Color(0.68f, 0.70f, 0.72f) }, // 9 river pebbles (dark underside -> pale top)
         };
-        const int Lush = 0, Dry = 1, Stem = 2, Pink = 3, Yellow = 4, White = 5, Blue = 6, Centre = 7, Shade = 8;
+        const int Lush = 0, Dry = 1, Stem = 2, Pink = 3, Yellow = 4, White = 5, Blue = 6, Centre = 7, Shade = 8, Stone = 9;
 
         [MenuItem("Tools/Manzmaa/Scatter Felt Meadow")]
         public static string Scatter()
@@ -56,11 +57,13 @@ namespace Manzmaa.EditorTools
                 Proto(MakePrefab("Meadow_TuftDry", Tuft(rnd, 4, Dry, 0.2f, 0.32f), mat), 0.5f, 0.8f),
                 Proto(MakePrefab("Meadow_FlowersPinkWhite", FlowersA(rnd), mat), 0.85f, 1.25f),
                 Proto(MakePrefab("Meadow_FlowersYellowBlue", FlowersB(rnd), mat), 0.85f, 1.25f),
+                Proto(MakePrefab("Meadow_Pebbles", Pebbles(rnd), mat), 0.8f, 1.4f),
             };
 
             var clear = ClearZones();
             var river = FeltRiver.EdgeDistance();   // null when the scene has no river
-            int tiles = 0; long tufts = 0, flowers = 0;
+            var worn = FeltGroundPaint.Context();    // dirt, straw, paths, shore: no grass there
+            int tiles = 0; long tufts = 0, flowers = 0, pebbles = 0;
             foreach (var t in Object.FindObjectsByType<Terrain>(FindObjectsInactive.Include))
             {
                 var td = t.terrainData;
@@ -70,8 +73,8 @@ namespace Manzmaa.EditorTools
                 td.detailPrototypes = protos;
 
                 var alpha = td.alphamapLayers >= 2 ? td.GetAlphamaps(0, 0, td.alphamapWidth, td.alphamapHeight) : null;
-                var maps = new int[4][,];
-                for (int i = 0; i < 4; i++) maps[i] = new int[Res, Res];
+                var maps = new int[5][,];
+                for (int i = 0; i < 5; i++) maps[i] = new int[Res, Res];
                 Vector3 o = t.transform.position, s = td.size;
                 float cellArea = (s.x / Res) * (s.z / Res);
                 var r = new System.Random(1000 + Mathf.RoundToInt(o.x * 7 + o.z * 13));
@@ -82,6 +85,9 @@ namespace Manzmaa.EditorTools
                     float u = (x + 0.5f) / Res, v = (y + 0.5f) / Res;
                     float wx = o.x + u * s.x, wz = o.z + v * s.z;
                     if (IsClear(clear, wx, wz)) continue;
+                    var mark = FeltGroundPaint.Sample(worn, wx, wz);
+                    if (mark.pebbles > 0.3f && r.NextDouble() < 2.2f * mark.pebbles * cellArea) { maps[4][y, x]++; pebbles++; }
+                    if (mark.bare > 0.45f) continue;                               // worn ground: no grass, no flowers
                     float toWater = river != null ? river(wx, wz) : 999f;
                     if (toWater < 0.15f) continue;                                  // nothing growing in the stream
                     if (toWater >= 0.6f && td.GetSteepness(u, v) > 35f) continue;  // (river banks may be steep)
@@ -92,7 +98,7 @@ namespace Manzmaa.EditorTools
 
                     // Tufts: loose clumps (~4-5 m blobs) over a thin scatter everywhere.
                     float clump = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.38f, 0.72f, Mathf.PerlinNoise(wx * 0.22f + 3.3f, wz * 0.22f + 8.1f)));
-                    float tuftDensity = 2.0f + 3.5f * clump;                         // per m² (avg ~3.7): small curls, packed close
+                    float tuftDensity = (2.0f + 3.5f * clump) * (1f - 1.6f * mark.bare);   // per m² (avg ~3.7), thinning into worn ground
                     if (toWater < 3f) tuftDensity *= 1.7f;                           // lush along the banks
                     if (r.NextDouble() < tuftDensity * cellArea)
                     {
@@ -110,7 +116,7 @@ namespace Manzmaa.EditorTools
                         flowers++;
                     }
                 }
-                for (int i = 0; i < 4; i++) td.SetDetailLayer(0, 0, i, maps[i]);
+                for (int i = 0; i < 5; i++) td.SetDetailLayer(0, 0, i, maps[i]);
 
                 t.drawTreesAndFoliage = true;
                 t.detailObjectDistance = DetailDistance;
@@ -121,7 +127,7 @@ namespace Manzmaa.EditorTools
             }
             AssetDatabase.SaveAssets();
             UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
-            string log = $"[FeltMeadow] {tufts} tufts + {flowers} flower clusters on {tiles} tiles (drawn within {DetailDistance} m)";
+            string log = $"[FeltMeadow] {tufts} tufts + {flowers} flower clusters + {pebbles} pebble clusters on {tiles} tiles (drawn within {DetailDistance} m)";
             Debug.Log(log);
             return log;
         }
@@ -180,7 +186,7 @@ namespace Manzmaa.EditorTools
             for (int y = 0; y < 64; y++)
             for (int x = 0; x < 64; x++)
             {
-                int band = Mathf.Min(y / (64 / Bands), Bands - 1);
+                int band = Mathf.Min(y * Bands / 64, Bands - 1);   // matches the UV v = (band + 0.5) / Bands
                 px[y * 64 + x] = Color.Lerp(Palette[band, 0], Palette[band, 1], x / 63f);
             }
             tex.SetPixels32(px); tex.Apply();
@@ -399,6 +405,33 @@ namespace Manzmaa.EditorTools
                 ring[k] = mb.Add(new Vector3(Mathf.Cos(a) * rr, 0.01f, Mathf.Sin(a) * rr), up, Shade, 0.98f);
             }
             for (int k = 0; k < 8; k++) mb.Tri(c, ring[(k + 1) % 8], ring[k]);
+        }
+
+        /// <summary>A little cluster of 4 felted river pebbles (12 tris each), pale on top.</summary>
+        static Mesh Pebbles(System.Random r)
+        {
+            var mb = new MB();
+            for (int k = 0; k < 4; k++)
+            {
+                var at = k == 0 ? Vector3.zero : new Vector3(R(r, -0.11f, 0.11f), 0f, R(r, -0.11f, 0.11f));
+                float rad = R(r, 0.025f, 0.05f), tall = rad * R(r, 0.45f, 0.7f), yaw = R(r, 0f, 6.28f);
+                float sx = R(r, 0.8f, 1.25f);
+                int top = mb.Add(at + new Vector3(0f, tall, 0f), Vector3.up, Stone, 0.95f);
+                int bot = mb.Add(at + new Vector3(0f, -0.01f, 0f), Vector3.down, Stone, 0.05f);
+                var ring = new int[6];
+                for (int i = 0; i < 6; i++)
+                {
+                    float a = yaw + i * Mathf.PI / 3f;
+                    var o = new Vector3(Mathf.Cos(a) * rad * sx, tall * 0.35f, Mathf.Sin(a) * rad);
+                    ring[i] = mb.Add(at + o, (o.normalized + Vector3.up * 0.3f).normalized, Stone, 0.55f);
+                }
+                for (int i = 0; i < 6; i++)
+                {
+                    mb.Tri(top, ring[(i + 1) % 6], ring[i]);
+                    mb.Tri(bot, ring[i], ring[(i + 1) % 6]);
+                }
+            }
+            return mb.Build("Meadow_Pebbles");
         }
 
         static Mesh Tuft(System.Random r, int blades, int band, float hMin, float hMax)

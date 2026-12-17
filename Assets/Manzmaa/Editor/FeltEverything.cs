@@ -451,6 +451,7 @@ namespace Manzmaa.EditorTools
                 }
                 px[y * N + x] = Color.Lerp(mint, butter, yellow);
             }
+            FeltGroundPaint.Paint(px, N, minX, minZ, maxX, maxZ);   // dirt, straw, paths, pebbly shore
             var tex = new Texture2D(N, N, TextureFormat.RGB24, false);
             tex.SetPixels32(px); tex.Apply();
             string path = GroundDir + "T_Ground_Felt_Colour.png";
