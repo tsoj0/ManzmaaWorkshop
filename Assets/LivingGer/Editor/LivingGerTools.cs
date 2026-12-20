@@ -539,7 +539,7 @@ namespace LivingGer.EditorTools
             int direct = ger.Cast<Transform>().Count(t => t.name.StartsWith("GER_") && t.GetComponent<MeshFilter>() != null);
             var gerRenderers = ger.GetComponentsInChildren<Renderer>(true);
             int allGer = gerRenderers.Count(r => r.name.StartsWith("GER_"));
-            Line(direct == 30, $"{direct} GER_* meshes directly under LivingGer_Ger (expected 30); {allGer} GER_* renderers in total incl. children");
+            Line(direct == 30 || direct == 31, $"{direct} GER_* meshes directly under LivingGer_Ger (expected 30, or 31 once Set Up Ger Cover has split the canvas); {allGer} GER_* renderers in total incl. children");
             var badGer = gerRenderers.Where(r => r.sharedMaterials.Any(m => m == null || !m.name.StartsWith("LG_Ger_"))).Select(r => r.name).ToList();
             Line(badGer.Count == 0, "every ger renderer uses only LG_Ger_* materials" + (badGer.Count > 0 ? ": bad on " + string.Join(", ", badGer) : ""));
 
