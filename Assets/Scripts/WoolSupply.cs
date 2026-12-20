@@ -19,6 +19,9 @@ public class WoolSupply : MonoBehaviour
     [SerializeField] private bool fitToGrid = true;
     [Tooltip("Square size (meters) Wool.fbx is modelled for at scale 1 (a soaked tuft covers this).")]
     [SerializeField] private float modelSquareSize = 0.25f;
+    [Tooltip("Width (meters) of a tuft while it sits in the basket and is carried. It spreads out to the\n" +
+             "square's size once placed. 0 = carry it at full square size.")]
+    [SerializeField] private float carryWidth = 0.4f;
     [Tooltip("World scale of each tuft when fitToGrid is off.")]
     [SerializeField] private float woolScale = 1.2f;
     [Tooltip("Parent for tufts once they're on the quilt (keeps the hierarchy tidy). Optional.")]
@@ -61,7 +64,9 @@ public class WoolSupply : MonoBehaviour
         var prefab = woolPrefab != null ? woolPrefab : grid.woolPrefab;
         var go = Instantiate(prefab, slot.position, slot.rotation, transform);
         go.name = $"{prefab.name}_{_spawned.Count + 1:00}";
-        go.transform.localScale = Vector3.one * (fitToGrid ? grid.CellWorldWidth / modelSquareSize : woolScale);
+        float placed = fitToGrid ? grid.CellWorldWidth / modelSquareSize : woolScale;
+        float carried = carryWidth > 0f ? Mathf.Min(placed, carryWidth / modelSquareSize) : placed;
+        go.transform.localScale = Vector3.one * carried;
 
         var wool = go.GetComponent<PlaceableWool>();
         if (wool == null)
@@ -72,6 +77,7 @@ public class WoolSupply : MonoBehaviour
         }
         wool.Grid = grid;
         wool.Slot = slot;
+        wool.PlacedScale = placed;
         wool.Placed += OnPlaced;
         _spawned.Add(wool);
     }

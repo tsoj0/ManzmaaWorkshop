@@ -238,6 +238,7 @@ public class PhaseManager : MonoBehaviour
         {
             DisableShearingOnlyObjects();  // hide the Hair_Cutter; sheep stay active and keep roaming
             ClearAllWool();                // remove every wool patch — still on the sheep or already sheared
+            SheepWanderer.SendAllToRiver(); // shearing is over: the flock goes to graze by the river
         }
         SetGroupActive(GroupFor(next), true);
         Current = next;

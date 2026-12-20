@@ -53,6 +53,9 @@ public class FeltButton : MonoBehaviour
 
     public void SetHovered(bool hovered) => _hovered = hovered;
 
+    /// <summary>True while a pointer rests on this button.</summary>
+    public bool IsHovered => _hovered;
+
     /// <summary>Press the button (fires onPressed unless still cooling down).</summary>
     public bool Press()
     {

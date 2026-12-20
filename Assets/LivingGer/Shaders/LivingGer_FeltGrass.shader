@@ -45,6 +45,14 @@ Shader "LivingGer/FeltGrass"
         // people dizzy. Fibre lightness + bumps fade out between these distances (also skips the read).
         _DetailFadeStart("Fibre Fade Start (m)", Float) = 1.5
         _DetailFadeEnd("Fibre Fade End (m)", Float) = 6
+        // Grass is only drawn out to the terrain's detail distance (30 m). Fade it into the ground before
+        // that, so the edge where tufts appear / disappear while walking isn't noticed.
+        [Header(Distance Fade)]
+        _FarColor("Ground Colour (albedo far grass fades to)", Color) = (0.45, 0.66, 0.56, 1)
+        _FarFadeStart("Fade Start (m)", Float) = 14
+        _FarFadeEnd("Fade End (m, < draw distance)", Float) = 26
+        _FarShrink("Sink Into Ground at Fade End (0-1)", Range(0, 1)) = 0.6
+        _FarSkipV("Don't Fade Atlas Rows Above (v)", Range(0, 1)) = 0.9
         [Header(Wind)]
         _WindStrength("Wind Sway (m at tip height 1)", Range(0, 0.5)) = 0.12
         _WindSpeed("Wind Speed", Range(0, 5)) = 1.3
@@ -83,15 +91,30 @@ Shader "LivingGer/FeltGrass"
         half _WindWaveScale;
         float4 _WindDirection;
         float _WindHeight;
+        half4 _FarColor;
+        float _FarFadeStart;
+        float _FarFadeEnd;
+        half _FarShrink;
+        half _FarSkipV;
         UNITY_TEXTURE_STREAMING_DEBUG_VARS;
     CBUFFER_END
 
     // World position of a grass vertex after wind. Sway grows with the square of the height in the
     // tuft's own space, so the root and the flat shadow patch never move.
+    // 0 near .. 1 at the fade end: how far this point has blended into the ground.
+    float GrassFarFade(float3 posWS)
+    {
+        float d = distance(posWS, GetCameraPositionWS());
+        return saturate((d - _FarFadeStart) / max(_FarFadeEnd - _FarFadeStart, 0.01));
+    }
+
     float3 GrassWindWS(float3 posOS)
     {
         float3 posWS = TransformObjectToWorld(posOS);
         float3 rootWS = TransformObjectToWorld(float3(0, 0, 0));
+        // far tufts sink towards their root (same in every pass, so depth stays consistent)
+        float far = GrassFarFade(rootWS);
+        posWS.y = lerp(posWS.y, rootWS.y + (posWS.y - rootWS.y) * (1.0 - _FarShrink), far * far);
         float h = saturate(posOS.y / _WindHeight);
         h *= h;
         float2 dir = normalize(_WindDirection.xz + 1e-4);
@@ -303,8 +326,11 @@ Shader "LivingGer/FeltGrass"
                 half fibreFade = saturate((_DetailFadeEnd - viewDist) / max(_DetailFadeEnd - _DetailFadeStart, 0.01));
                 FeltDetail(input.positionOS, normalize(input.normalOS), fibreFade, fibre, mottle, nDetailOS);
 
+                half far = (half)GrassFarFade(input.positionWS);
+                far *= step(input.uv.y, _FarSkipV);   // atlas rows above this (river pebbles on the grey shore) keep their colour
+
                 SurfaceData surfaceData = (SurfaceData)0;
-                surfaceData.albedo = FeltAlbedo(input.uv, fibre.b, mottle);
+                surfaceData.albedo = lerp(FeltAlbedo(input.uv, fibre.b, mottle), _FarColor.rgb, far);
                 surfaceData.metallic = 0;
                 surfaceData.specular = 0;
                 surfaceData.smoothness = _Smoothness;
@@ -316,6 +342,8 @@ Shader "LivingGer/FeltGrass"
                 InputData inputData = (InputData)0;
                 inputData.positionWS = input.positionWS;
                 inputData.normalWS = NormalizeNormalPerPixel(TransformObjectToWorldNormal(nDetailOS));
+                // far away, shade like the flat ground under it (blades lit side-on read lighter/darker)
+                inputData.normalWS = normalize(lerp(inputData.normalWS, half3(0, 1, 0), far));
                 inputData.viewDirectionWS = GetWorldSpaceNormalizeViewDir(input.positionWS);
             #if defined(REQUIRES_VERTEX_SHADOW_COORD_INTERPOLATOR)
                 inputData.shadowCoord = input.shadowCoord;
@@ -355,7 +383,7 @@ Shader "LivingGer/FeltGrass"
 
                 half3 N = inputData.normalWS;
                 half3 V = inputData.viewDirectionWS;
-                half rim = pow(1.0h - saturate(dot(N, V)), _FuzzPower);
+                half rim = pow(1.0h - saturate(dot(N, V)), _FuzzPower) * (1.0h - far);   // no edge glow far off
                 half3 fuzzCol = lerp(surfaceData.albedo, half3(1, 1, 1), _FuzzWhiten);
 
                 half3 color = GlobalIllumination(brdfData, brdfDataClearCoat, 0, inputData.bakedGI, aoFactor.indirectAmbientOcclusion,

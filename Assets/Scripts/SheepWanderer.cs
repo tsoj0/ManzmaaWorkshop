@@ -14,6 +14,10 @@ public class SheepWanderer : MonoBehaviour
     [SerializeField] private float maxIdleSeconds = 1.5f;
     [SerializeField] private float arrivalThreshold = 0.6f;
 
+    [Header("Staying out / getting unstuck")]
+    [Tooltip("Seconds of pushing against something (a fence) without moving before picking a new spot.")]
+    [SerializeField] private float stuckSeconds = 1.5f;
+
     [Header("Facing")]
     [SerializeField] private bool flipModelForward = true;
     [SerializeField] private float turnSpeedDegPerSec = 720f;
@@ -56,6 +60,13 @@ public class SheepWanderer : MonoBehaviour
     private bool _isIdling;
     private float _idleEndTime;
     private float _nextAnimationCheck;
+    private int _areaMask = NavMesh.AllAreas;
+    private bool _toRiver;
+    private float _stuckCheckAt;
+    private Vector3 _stuckCheckPos;
+
+    /// <summary>NavMesh area that only sheep avoid (the workshop and the gers).</summary>
+    public const string BlockedArea = "SheepBlocked";
 
     void Awake()
     {
@@ -69,6 +80,11 @@ public class SheepWanderer : MonoBehaviour
             _agent.updateRotation = false;
             _agent.autoBraking = false;
             _agent.obstacleAvoidanceType = ObstacleAvoidanceType.NoObstacleAvoidance;
+
+            // Keep sheep paths out of the workshop and the gers (the guide trail still uses them).
+            int blocked = NavMesh.GetAreaFromName(BlockedArea);
+            if (blocked >= 0) _agent.areaMask &= ~(1 << blocked);
+            _areaMask = _agent.areaMask;
         }
         if (_animator != null) _animator.applyRootMotion = false;
         if (_rb != null)
@@ -77,7 +93,7 @@ public class SheepWanderer : MonoBehaviour
             _rb.useGravity = false;
             _rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ | RigidbodyConstraints.FreezePositionY;
             _rb.interpolation = RigidbodyInterpolation.None;
-            _rb.collisionDetectionMode = CollisionDetectionMode.Discrete;
+            _rb.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;   // no slipping through thin fence rails
             _rb.linearDamping = bodyDrag;
             _rb.angularDamping = 8f;
             _rb.mass = bodyMass;
@@ -137,6 +153,20 @@ public class SheepWanderer : MonoBehaviour
             }
         }
 
+        // Pushing into a fence: give up on this spot and pick another.
+        if (Time.time >= _stuckCheckAt)
+        {
+            bool pushing = _agent.hasPath && _agent.desiredVelocity.sqrMagnitude > 0.04f;
+            Vector3 moved = transform.position - _stuckCheckPos; moved.y = 0f;
+            if (pushing && moved.sqrMagnitude < 0.0025f && _stuckCheckPos != Vector3.zero)
+            {
+                _agent.ResetPath();
+                PickNewDestination();
+            }
+            _stuckCheckPos = transform.position;
+            _stuckCheckAt = Time.time + stuckSeconds;
+        }
+
         if (!_agent.pathPending && _agent.remainingDistance <= arrivalThreshold)
         {
             if (Time.time >= _idleUntil)
@@ -153,7 +183,7 @@ public class SheepWanderer : MonoBehaviour
 
         if (!_agent.isOnNavMesh)
         {
-            if (NavMesh.SamplePosition(_rb.position, out NavMeshHit reAttach, 5f, NavMesh.AllAreas))
+            if (NavMesh.SamplePosition(_rb.position, out NavMeshHit reAttach, 5f, _areaMask))
             {
                 _agent.Warp(reAttach.position);
                 _navMeshY = reAttach.position.y;
@@ -243,7 +273,7 @@ public class SheepWanderer : MonoBehaviour
             // the sheep at this new ground height. Sampling from a high point so we always
             // find ground even if the hand released the sheep way up in the air.
             Vector3 from = transform.position + Vector3.up * 0.5f;
-            if (NavMesh.SamplePosition(from, out NavMeshHit hit, 30f, NavMesh.AllAreas))
+            if (NavMesh.SamplePosition(from, out NavMeshHit hit, 30f, _areaMask))
             {
                 if (_rb != null) _rb.position = hit.position;
                 transform.position = hit.position;
@@ -254,15 +284,44 @@ public class SheepWanderer : MonoBehaviour
         }
     }
 
+    /// <summary>Once sheared, the sheep walks off to graze by the river and stays there.</summary>
+    public void GoToRiver()
+    {
+        if (_toRiver) return;
+        _toRiver = true;
+        _isIdling = false;
+        _idleUntil = 0f;
+        if (_activeGrabs == 0 && _agent != null && _agent.isActiveAndEnabled && _agent.isOnNavMesh)
+        {
+            PlayWalkAnimation();
+            PickNewDestination();
+        }
+    }
+
+    /// <summary>Send every sheep to the river (shearing is over).</summary>
+    public static void SendAllToRiver()
+    {
+        foreach (var sheep in FindObjectsByType<SheepWanderer>(FindObjectsSortMode.None))
+            sheep.GoToRiver();
+    }
+
     private void PickNewDestination()
     {
+        var pasture = RiverPasture.Instance;
+        if (_toRiver && pasture != null && pasture.TryPickSpot(transform.position, _areaMask, out Vector3 spot))
+        {
+            _agent.SetDestination(spot);
+            return;
+        }
+
         float half = wanderAreaSize * 0.5f;
         for (int i = 0; i < 24; i++)
         {
             Vector3 candidate = wanderCenter + new Vector3(
                 Random.Range(-half, half), 0f, Random.Range(-half, half));
 
-            if (NavMesh.SamplePosition(candidate, out NavMeshHit hit, 15f, NavMesh.AllAreas))
+            if (NavMesh.SamplePosition(candidate, out NavMeshHit hit, 15f, _areaMask)
+                && !SheepNoGoZone.IsBlocked(hit.position))
             {
                 _agent.SetDestination(hit.position);
                 return;
@@ -273,7 +332,7 @@ public class SheepWanderer : MonoBehaviour
     private void SnapToNavMesh()
     {
         if (_agent == null || !_agent.enabled) return;
-        if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 5f, NavMesh.AllAreas))
+        if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 5f, _areaMask))
         {
             _agent.Warp(hit.position);
         }

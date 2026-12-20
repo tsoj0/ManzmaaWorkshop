@@ -373,7 +373,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaceableWool
   _grabbable: {fileID: 6281685142668279602}
-  maxDropHeight: 1.8
+  maxDropHeight: 1.6
   returnTime: 0.4
 --- !u!1001 &2625906292766200359
 PrefabInstance:

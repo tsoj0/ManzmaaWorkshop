@@ -4,7 +4,8 @@ using Oculus.Interaction;
 /// <summary>
 /// A handle on a rope tied to the finished roll. Grab it and pull: everything the hand (or the player
 /// walking backwards) moves in the pull direction counts towards Progress. Let go and it swings back
-/// to the end of the rope, so the player can pull hand over hand. FeltingSequence decides what each
+/// to the end of the rope, so the player can pull hand over hand. It can be grabbed from afar too
+/// (point and hold grip / pinch): it then follows the hand one to one, so pulling the hand back pulls it. FeltingSequence decides what each
 /// pull does (wrapping the hide, dragging the roll).
 /// </summary>
 public class PullHandle : MonoBehaviour
@@ -14,6 +15,8 @@ public class PullHandle : MonoBehaviour
     [SerializeField] private float ropeLength = 1.2f;
     [Tooltip("How far above the roll's centre the handle rests (meters).")]
     [SerializeField] private float restLift = 0.5f;
+    [Tooltip("The handle never rests lower than this above the rope's anchor (meters).")]
+    [SerializeField] private float minHeight = 0.35f;
 
     [Header("Rope")]
     [Tooltip("Rope from the roll to the handle. Created automatically if left empty.")]
@@ -28,12 +31,23 @@ public class PullHandle : MonoBehaviour
     private Transform _anchor;
     private Vector3 _direction, _last;
     private float _distance, _pulled;
+    private float _rope, _lift;
     private bool _active, _wasHeld;
 
     /// <summary>Start a pull of <paramref name="distance"/> meters along <paramref name="direction"/>,
     /// with the rope tied to <paramref name="anchor"/>.</summary>
-    public void Begin(Vector3 direction, float distance, Transform anchor)
+    public void Begin(Vector3 direction, float distance, Transform anchor) =>
+        Begin(direction, distance, anchor, ropeLength, restLift);
+
+    /// <summary>As above, with its own resting rope length and lift (e.g. a short grip on a felt edge).</summary>
+    public void Begin(Vector3 direction, float distance, Transform anchor, float rest, float lift)
     {
+        _rope = rest;
+        _lift = lift;
+        foreach (var interactable in GetComponentsInChildren<GrabInteractable>(true)) interactable.enabled = true;
+        foreach (var interactable in GetComponentsInChildren<Oculus.Interaction.HandGrab.HandGrabInteractable>(true)) interactable.enabled = true;
+        foreach (var interactable in GetComponentsInChildren<DistanceGrabInteractable>(true)) interactable.enabled = true;
+        foreach (var interactable in GetComponentsInChildren<Oculus.Interaction.HandGrab.DistanceHandGrabInteractable>(true)) interactable.enabled = true;
         if (_grabbable == null) _grabbable = GetComponent<Grabbable>();
         if (rope == null) rope = BuildRope();
         gameObject.SetActive(true);
@@ -55,6 +69,8 @@ public class PullHandle : MonoBehaviour
         _active = false;
         foreach (var interactable in GetComponentsInChildren<GrabInteractable>(true)) interactable.enabled = false;
         foreach (var interactable in GetComponentsInChildren<Oculus.Interaction.HandGrab.HandGrabInteractable>(true)) interactable.enabled = false;
+        foreach (var interactable in GetComponentsInChildren<DistanceGrabInteractable>(true)) interactable.enabled = false;
+        foreach (var interactable in GetComponentsInChildren<Oculus.Interaction.HandGrab.DistanceHandGrabInteractable>(true)) interactable.enabled = false;
         gameObject.SetActive(false);
     }
 
@@ -80,7 +96,10 @@ public class PullHandle : MonoBehaviour
 
     private void Rest()
     {
-        transform.position = _anchor.position + _direction * ropeLength + Vector3.up * restLift;
+        // Never below knee height: a handle lying in the grass is hard to see and to reach.
+        Vector3 p = _anchor.position + _direction * _rope + Vector3.up * _lift;
+        p.y = Mathf.Max(p.y, _anchor.position.y + minHeight);
+        transform.position = p;
     }
 
     private LineRenderer BuildRope()

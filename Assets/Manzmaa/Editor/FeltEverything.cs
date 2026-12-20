@@ -424,6 +424,7 @@ namespace Manzmaa.EditorTools
                 GameObjectUtility.SetStaticEditorFlags(t.gameObject, f & ~StaticEditorFlags.ContributeGI);
             }
             log.AppendLine($"  felt ground: {terrains.Length} tiles, {tris:N0} triangles, material Ground_Felt (LivingGer/Felt); terrain hidden, colliders kept");
+            OuthousePits.CutGround(log);   // the rebuilt ground must open up again over the outhouse pits
         }
 
         static Texture2D BakeColourMap(Terrain[] terrains, float minX, float minZ, float maxX, float maxZ)

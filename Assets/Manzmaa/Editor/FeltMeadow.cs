@@ -30,10 +30,14 @@ namespace Manzmaa.EditorTools
         const int Bands = 10;
 
         // Palette rows (dark -> light along U)
+        /// <summary>The felt ground's meadow colour as it renders (colour map median x the Ground_Felt tint
+        /// 0.82): grass tips end in it, so the blades melt into the ground at their heads.</summary>
+        static readonly Color GroundTip = new Color(0.45f, 0.66f, 0.56f);
+
         static readonly Color[,] Palette =
         {
-            { new Color(0.38f, 0.62f, 0.36f), new Color(0.64f, 0.86f, 0.52f) }, // 0 lush grass: pastel warm yellow-green, reads against the cool mint ground
-            { new Color(0.60f, 0.64f, 0.38f), new Color(0.93f, 0.86f, 0.58f) }, // 1 dry grass: pastel olive with butter tips
+            { new Color(0.38f, 0.62f, 0.36f), GroundTip },                       // 0 lush grass: yellow-green base, tip fades into the ground colour
+            { new Color(0.60f, 0.64f, 0.38f), GroundTip },                       // 1 dry grass: olive base, tip fades into the ground colour
             { new Color(0.20f, 0.46f, 0.24f), new Color(0.34f, 0.60f, 0.30f) }, // 2 stem
             { new Color(0.95f, 0.62f, 0.72f), new Color(1.00f, 0.80f, 0.86f) }, // 3 pink
             { new Color(0.98f, 0.80f, 0.30f), new Color(1.00f, 0.93f, 0.55f) }, // 4 yellow
@@ -187,7 +191,9 @@ namespace Manzmaa.EditorTools
             for (int x = 0; x < 64; x++)
             {
                 int band = Mathf.Min(y * Bands / 64, Bands - 1);   // matches the UV v = (band + 0.5) / Bands
-                px[y * 64 + x] = Color.Lerp(Palette[band, 0], Palette[band, 1], x / 63f);
+                float t = x / 63f;
+                if (band <= 1) t = Mathf.Clamp01(t / 0.7f);   // grass blade tips sit at u≈0.7: reach the full tip colour there
+                px[y * 64 + x] = Color.Lerp(Palette[band, 0], Palette[band, 1], t);
             }
             tex.SetPixels32(px); tex.Apply();
             File.WriteAllBytes(texPath, tex.EncodeToPNG());
@@ -218,6 +224,10 @@ namespace Manzmaa.EditorTools
             mat.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(texPath));
             mat.SetColor("_BaseColor", Color.white);
             mat.SetTexture("_FeltDetail", AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/LivingGer/Textures/T_Felt_Detail.png"));
+            // far grass melts into the ground before the draw distance, so tufts don't visibly pop in
+            mat.SetColor("_FarColor", GroundTip);
+            mat.SetFloat("_FarFadeStart", DetailDistance * 0.45f);
+            mat.SetFloat("_FarFadeEnd", DetailDistance - 4f);
             mat.SetFloat("_DetailTiles", 22f);       // fine wool fibres on a small blade
             mat.SetFloat("_MottleTiles", 3f);
             mat.SetFloat("_FibreContrast", 0.28f);

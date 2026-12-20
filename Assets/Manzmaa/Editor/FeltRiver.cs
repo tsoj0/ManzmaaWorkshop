@@ -35,7 +35,7 @@ namespace Manzmaa.EditorTools
         };
 
         /// <summary>Half width of the water at distance s (m) from the spring.</summary>
-        static float HalfWidth(float s) => Mathf.Lerp(0.9f, 1.7f, Mathf.SmoothStep(0f, 1f, s / 45f));
+        internal static float HalfWidth(float s) => Mathf.Lerp(0.9f, 1.7f, Mathf.SmoothStep(0f, 1f, s / 45f));
         static float Depth(float s) => Mathf.Lerp(0.2f, 0.32f, Mathf.SmoothStep(0f, 1f, s / 45f));
 
         public struct PathPt { public Vector2 p, n; public float s; }
@@ -344,7 +344,7 @@ namespace Manzmaa.EditorTools
             return $"{count} not-walkable volumes over the water";
         }
 
-        static string BakeNavMesh()
+        internal static string BakeNavMesh()
         {
             var surfaceGo = GameObject.Find("Terrain_Tiles");
             var surf = surfaceGo != null ? surfaceGo.GetComponent<NavMeshSurface>() : null;

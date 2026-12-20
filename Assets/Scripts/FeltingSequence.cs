@@ -5,17 +5,18 @@ using Oculus.Interaction.Locomotion;
 /// Runs the Felting phase, which follows Beating, in the traditional Mongolian order: soak the quilt
 /// (the old "mother felt"), lay the beaten wool flat on it one square at a time, roll the quilt up
 /// around the rod with the wool inside, pour water over the roll to bind the fibres, wrap the roll in
-/// animal hide, then drag it along the ground to press the wool into dense felt.
+/// animal hide, drag it along the ground to press the wool into dense felt, then unroll the quilt
+/// and fold the new felt twice.
 ///
 /// Lives on the root of the felting area (quilt, wool basket, roll rod), which stays where it was
 /// placed in the scene. PhaseManager calls Begin() under the black fade, which teleports the player
 /// to PlayerStart (the quilt's near edge, facing it) and starts soaking.
 /// Each step shows its instruction on the HUD subtitle and its own progress bar over the quilt;
-/// when the felt is rolled, ManzmaaFeedback.FinishFelting() ends the experience.
+/// when the new felt has been folded, ManzmaaFeedback.FinishFelting() ends the experience.
 /// </summary>
 public class FeltingSequence : MonoBehaviour
 {
-    public enum Step { Idle, Soaking, Placing, Rolling, WateringRoll, Wrapping, Dragging, Done }
+    public enum Step { Idle, Soaking, Placing, Rolling, WateringRoll, Wrapping, Dragging, Unrolling, Folding, Done }
 
     [Header("Parts")]
     [SerializeField] private WoolGrid grid;
@@ -37,6 +38,14 @@ public class FeltingSequence : MonoBehaviour
     [Tooltip("Where the centre of the roll ends up. Move it in the Scene view to change the drag's " +
              "direction and length.")]
     [SerializeField] private Transform dragEnd;
+
+    [Header("Unrolling and folding")]
+    [Tooltip("Material of the finished felt. Leave empty to use the wool's own material.")]
+    [SerializeField] private Material feltMaterial;
+    [Tooltip("How much of the quilt the finished felt covers (1 = the whole quilt).")]
+    [SerializeField, Range(0.5f, 1f)] private float feltCoverage = 0.9f;
+    [Tooltip("Thickness of the finished felt (meters).")]
+    [SerializeField] private float feltThickness = 0.02f;
 
     [Header("Player")]
     [Tooltip("Where the player is teleported when felting starts (under the black fade): the quilt's near " +
@@ -63,6 +72,9 @@ public class FeltingSequence : MonoBehaviour
     [TextArea] [SerializeField] private string rollWaterText = "Pour water over the roll to lock the wool fibres together.";
     [TextArea] [SerializeField] private string wrapText = "Protect the roll. Grab the handle and pull to wrap it in animal hide.";
     [TextArea] [SerializeField] private string dragText = "Horses drag this roll for miles to press the wool. Pull the rope, hand over hand or walking backwards, to drag it.";
+    [TextArea] [SerializeField] private string unrollText = "The wool is pressed. Take off the hide, grab the handle and pull to unroll the quilt.";
+    [TextArea] [SerializeField] private string fold1Text = "Here is your new felt! Grab the handle on its edge and pull it over to fold it in half.";
+    [TextArea] [SerializeField] private string fold2Text = "Fold it in half once more.";
 
     [Header("Progress bar")]
     [Tooltip("Height of the progress bar above the quilt.")]
@@ -79,6 +91,13 @@ public class FeltingSequence : MonoBehaviour
     private float _hideLength;    // local Y scale of the hide when it covers the whole roll
     private Vector3 _dragStart;   // the quilt's position before dragging
     private Vector3 _dragPath;    // how far the quilt moves over the whole drag
+    private Vector3 _rollDirection; // which way the rolling edge travelled (flat)
+    private float _rollLength;    // how far the rolling edge travelled
+    private Transform _unrollAnchor; // follows the rolling edge while unrolling
+    private Transform _felt;      // the finished felt sheet (four quarters)
+    private Transform _foldPivot; // the hinge of the current fold
+    private Transform _foldEdge;  // the edge the handle holds during the current fold
+    private int _fold;            // 0 = first fold, 1 = second fold
 
     /// <summary>Start the felting phase. Safe to call once; later calls are ignored.</summary>
     public void Begin()
@@ -105,7 +124,9 @@ public class FeltingSequence : MonoBehaviour
             case Step.Rolling:      rollHandle.FinishNow(); break;
             case Step.WateringRoll: StartWrapping(); break;
             case Step.Wrapping:
-            case Step.Dragging:     pullHandle.Complete(); break;
+            case Step.Dragging:
+            case Step.Unrolling:
+            case Step.Folding:      pullHandle.Complete(); break;
         }
     }
 
@@ -173,6 +194,10 @@ public class FeltingSequence : MonoBehaviour
     {
         if (Current != Step.Rolling) return;
         rollHandle.onRolled.RemoveListener(StartWateringRoll);
+
+        Vector3 rolled = Vector3.ProjectOnPlane(roller.RollFront - _rollStart, Vector3.up);
+        _rollLength = rolled.magnitude;
+        _rollDirection = _rollLength > 0.001f ? rolled / _rollLength : roller.transform.forward;
         if (waterBottle == null) { Finish(); return; }
 
         Current = Step.WateringRoll;
@@ -251,8 +276,145 @@ public class FeltingSequence : MonoBehaviour
             roller.transform.position = _dragStart + _dragPath * dragged;
 
             _bar.SetValue(dragged, $"{Mathf.FloorToInt(dragged * 100f)}%");
-            if (dragged >= 1f) Finish();
+            if (dragged >= 1f) StartUnrolling();
         }
+        else if (Current == Step.Unrolling)
+        {
+            float unrolled = pullHandle.Progress;
+            roller.SetProgress(1f - unrolled);
+            _unrollAnchor.position = roller.RollFront;
+
+            _bar.SetValue(unrolled, $"{Mathf.FloorToInt(unrolled * 100f)}%");
+            if (unrolled >= 1f) StartFolding();
+        }
+        else if (Current == Step.Folding)
+        {
+            float folded = pullHandle.Progress;
+            // Fold 1 turns the right half over the left (about the felt's forward axis); fold 2 turns
+            // the far half over the near half (about its right axis).
+            _foldPivot.localRotation = _fold == 0
+                ? Quaternion.AngleAxis(180f * folded, Vector3.forward)
+                : Quaternion.AngleAxis(180f * folded, Vector3.left);
+
+            _bar.SetValue(folded, $"{Mathf.FloorToInt(folded * 100f)}%");
+            if (folded >= 1f)
+            {
+                _fold++;
+                if (_fold < 2) StartFold();
+                else Finish();
+            }
+        }
+    }
+
+    // ---- Unrolling and folding ---------------------------------------------
+
+    private void StartUnrolling()
+    {
+        Current = Step.Unrolling;
+        if (_hide != null) { Destroy(_hide.gameObject); _hide = null; }   // unwrap the hide
+
+        if (_unrollAnchor == null) _unrollAnchor = new GameObject("UnrollAnchor").transform;
+        _unrollAnchor.SetParent(transform, true);
+        _unrollAnchor.position = roller.RollFront;
+        // The rolling edge goes back the way it came.
+        pullHandle.Begin(-_rollDirection, Mathf.Max(_rollLength, 0.5f), _unrollAnchor, 0.6f, 0.3f);
+
+        NewBar();
+        _bar.SetValue(0f, "0%");
+        ManzmaaFeedback.Instance?.ShowInstruction(unrollText);
+    }
+
+    private void StartFolding()
+    {
+        Current = Step.Folding;
+        roller.SetProgress(0f);
+
+        // The pressed wool has become one sheet of felt: swap the separate tufts for it.
+        Material mat = feltMaterial;
+        foreach (var wool in grid.PlacedWool)
+        {
+            if (mat == null && wool != null && wool.Renderer != null) mat = wool.Renderer.sharedMaterial;
+        }
+        roller.ReleaseAllWool();
+        foreach (var wool in grid.PlacedWool)
+            if (wool != null) wool.gameObject.SetActive(false);
+
+        BuildFelt(mat != null ? mat : hideMaterial);
+        _fold = 0;
+        StartFold();
+    }
+
+    private void StartFold()
+    {
+        float t = feltThickness;
+        float halfW = _feltHalf.x, halfL = _feltHalf.y;
+
+        if (_fold == 0)
+        {
+            // Hinge along the middle (forward axis), on top of the sheet; the right half folds over.
+            _foldPivot = NewChild(_felt, "FoldHinge1", new Vector3(0f, t, 0f));
+            foreach (var q in _quarters)
+                if (q.localPosition.x > 0f) q.SetParent(_foldPivot, true);
+            _foldEdge = NewChild(_foldPivot, "FoldEdge1", new Vector3(halfW, 0f, 0f));
+            pullHandle.Begin(-_felt.right, halfW * 2f, _foldEdge, 0.05f, 0.12f);
+            ManzmaaFeedback.Instance?.ShowInstruction(fold1Text);
+        }
+        else
+        {
+            // Hinge across the middle (right axis), on top of the two layers; the far half folds over.
+            _foldPivot = NewChild(_felt, "FoldHinge2", new Vector3(0f, 2f * t, 0f));
+            foreach (var q in _quarters)
+                if (_felt.InverseTransformPoint(q.position).z > 0f) q.SetParent(_foldPivot, true);
+            _foldEdge = NewChild(_foldPivot, "FoldEdge2", new Vector3(0f, 0f, halfL));
+            pullHandle.Begin(-_felt.forward, halfL * 2f, _foldEdge, 0.05f, 0.12f);
+            ManzmaaFeedback.Instance?.ShowInstruction(fold2Text);
+        }
+
+        NewBar();
+        _bar.SetValue(0f, "0%");
+    }
+
+    private Vector2 _feltHalf;    // half width (local X) and half length (local Z) of the felt sheet
+    private readonly System.Collections.Generic.List<Transform> _quarters = new System.Collections.Generic.List<Transform>();
+
+    /// <summary>A flat felt sheet on top of the unrolled quilt, made of four quarters so it can be
+    /// folded in half twice.</summary>
+    private void BuildFelt(Material mat)
+    {
+        Transform g = grid.transform;
+        Vector3 scale = g.lossyScale;
+        _feltHalf = new Vector2(grid.quiltSize.x * scale.x, grid.quiltSize.y * scale.z) * (feltCoverage * 0.5f);
+        float t = feltThickness;
+
+        Vector3 forward = Vector3.ProjectOnPlane(g.forward, Vector3.up);
+        if (forward.sqrMagnitude < 0.0001f) forward = Vector3.forward;
+        _felt = new GameObject("NewFelt").transform;
+        _felt.SetPositionAndRotation(g.TransformPoint(new Vector3(0f, grid.surfaceHeight, 0f)) + Vector3.up * 0.004f,
+            Quaternion.LookRotation(forward, Vector3.up));
+        _felt.SetParent(transform, true);
+
+        _quarters.Clear();
+        for (int sx = -1; sx <= 1; sx += 2)
+            for (int sz = -1; sz <= 1; sz += 2)
+            {
+                var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                go.name = $"FeltQuarter_{(sx > 0 ? "R" : "L")}{(sz > 0 ? "F" : "N")}";
+                Destroy(go.GetComponent<Collider>());
+                if (mat != null) go.GetComponent<Renderer>().sharedMaterial = mat;
+                Transform q = go.transform;
+                q.SetParent(_felt, false);
+                q.localPosition = new Vector3(sx * _feltHalf.x * 0.5f, t * 0.5f, sz * _feltHalf.y * 0.5f);
+                q.localScale = new Vector3(_feltHalf.x, t, _feltHalf.y);
+                _quarters.Add(q);
+            }
+    }
+
+    private static Transform NewChild(Transform parent, string name, Vector3 localPosition)
+    {
+        var t = new GameObject(name).transform;
+        t.SetParent(parent, false);
+        t.localPosition = localPosition;
+        return t;
     }
 
     // ---- Helpers ------------------------------------------------------------

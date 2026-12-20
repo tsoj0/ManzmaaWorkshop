@@ -25,6 +25,7 @@ public class SheepWoolMeter : MonoBehaviour
     private OverheadProgressBar _bar;
     private float _nextUpdate;
     private bool _cleared;
+    private bool _sentToRiver;
 
     private void Start()
     {
@@ -50,7 +51,16 @@ public class SheepWoolMeter : MonoBehaviour
 
         int remaining = CountRemaining();
         UpdateBar(remaining);
-        if (remaining <= 0) _bar.Show(false);
+        if (remaining <= 0)
+        {
+            _bar.Show(false);
+            if (!_sentToRiver)
+            {
+                _sentToRiver = true;
+                var sheep = GetComponent<SheepWanderer>();
+                if (sheep != null) sheep.GoToRiver();   // fully sheared: off to graze by the river
+            }
+        }
     }
 
     // A patch counts as "still on the sheep" while it remains parented under us. WoolCutter cuts by

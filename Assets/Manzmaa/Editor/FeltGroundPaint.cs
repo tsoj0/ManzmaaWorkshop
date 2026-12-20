@@ -11,6 +11,8 @@ namespace Manzmaa.EditorTools
     ///   * small dirt paths from the ger door (to the beating area, the pens and the trough)
     ///   * yellow straw under and around the animal shelter
     ///   * gray pebbly shore along the river (FeltMeadow scatters felt pebbles there)
+    ///   * a footpath from the ger door round the side of the outhouses to their doors, and bare
+    ///     ground (no grass) under the outhouses, where the floor and the pit are
     /// Everything is found from the scene by name, so moving a prop and re-running keeps it right.
     /// Tools/Manzmaa/Paint Felt Ground rebuilds the ground colour map and re-scatters the meadow.
     /// </summary>
@@ -29,6 +31,7 @@ namespace Manzmaa.EditorTools
         {
             internal readonly List<Box> pens = new List<Box>();
             internal readonly List<Box> straw = new List<Box>();
+            internal readonly List<Box> bareOnly = new List<Box>();   // no grass, no paint (under the outhouses)
             internal readonly List<(Vector2 c, float r)> gers = new List<(Vector2, float)>();
             internal readonly List<Vector2[]> paths = new List<Vector2[]>();
             internal System.Func<float, float, float> river;
@@ -42,12 +45,14 @@ namespace Manzmaa.EditorTools
         {
             var c = new Ctx();
             var env = GameObject.Find("Environment");
+            var outhouses = new List<Transform>();
             if (env != null)
                 foreach (Transform t in env.transform)
                 {
                     if (!t.gameObject.activeInHierarchy) continue;
                     if (t.name.StartsWith("SM_Corral") || t.name.StartsWith("SM_LambPen")) { if (TryBox(t, out var b)) c.pens.Add(b); }
                     else if (t.name.StartsWith("SM_Shelter")) { if (TryBox(t, out var b)) c.straw.Add(b); }
+                    else if (t.name.StartsWith("SM_Outhouse")) { outhouses.Add(t); if (TryBox(t, out var b)) c.bareOnly.Add(b); }
                 }
 
             foreach (var go in UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetRootGameObjects())
@@ -69,6 +74,7 @@ namespace Manzmaa.EditorTools
                 AddPathTo(c, apron, f, "BeatingGroup");
                 AddPathTo(c, apron, f, "Environment/SM_LambPen");
                 AddPathTo(c, apron, f, "Environment/SM_Trough");
+                AddOuthousePath(c, apron, f, outhouses);
             }
             c.river = FeltRiver.EdgeDistance();
             return c;
@@ -100,6 +106,148 @@ namespace Manzmaa.EditorTools
                 pts.Add(p);
             }
             c.paths.Add(pts.ToArray());
+        }
+
+        /// <summary>From the ger apron, round the side of the outhouses (their doors face away from camp)
+        /// and along the front past every door.</summary>
+        static void AddOuthousePath(Ctx c, Vector2 from, Vector2 leaveDir, List<Transform> outhouses)
+        {
+            if (outhouses.Count == 0) return;
+            Vector3 centre = Vector3.zero;
+            foreach (var o in outhouses) centre += o.position;
+            centre /= outhouses.Count;
+            var t0 = outhouses[0];
+            Vector2 fwd = new Vector2(t0.forward.x, t0.forward.z).normalized;   // door side
+            Vector2 side = new Vector2(t0.right.x, t0.right.z).normalized;
+            Vector2 P = new Vector2(centre.x, centre.z);
+
+            float half = 0f;   // how far the row of outhouses reaches sideways from its centre
+            foreach (var o in outhouses) half = Mathf.Max(half, Mathf.Abs(Vector2.Dot(new Vector2(o.position.x, o.position.z) - P, side)));
+            half += 0.7f;
+            const float FrontOut = 1.5f;   // the path runs this far in front of the doors
+
+            float s = Mathf.Sign(Vector2.Dot(from - P, side));   // go round the end nearer to camp
+            if (s == 0f) s = 1f;
+            Vector2 sidePt = P + side * s * (half + 1.0f);
+            Vector2 corner = sidePt + fwd * FrontOut;
+            Vector2 farEnd = P + fwd * FrontOut - side * s * (half - 0.4f);
+
+            // ger apron -> beside the outhouses, going round the corral and pens (their fences are solid)
+            var pts = Route(from + leaveDir * 1.5f, sidePt, c.pens, 1.3f);
+            pts.Insert(0, from);
+            pts = Smooth(Densify(pts, 1.2f), 3);   // short steps first, so rounding only softens the corners
+            // round the corner, then along the doors
+            for (int i = 1; i <= 6; i++)
+            {
+                float t = i / 6f;
+                pts.Add((1 - t) * (1 - t) * sidePt + 2 * (1 - t) * t * (sidePt + fwd * FrontOut) + t * t * (corner - side * s * 0.6f));
+            }
+            pts.Add(farEnd);
+            c.paths.Add(pts.ToArray());
+        }
+
+        /// <summary>A polyline from a to b that steps round every box in the way (padded), by its corners
+        /// on whichever side is shorter.</summary>
+        static List<Vector2> Route(Vector2 a, Vector2 b, List<Box> boxesIn, float pad)
+        {
+            // Pens that touch (the corral and the lamb pen) leave no way between them: walk round them
+            // as one. Each padded pen becomes a world-aligned rectangle; overlapping ones are merged.
+            var rects = new List<Rect>();
+            foreach (var bx in boxesIn)
+            {
+                float ex = Mathf.Abs(bx.ax.x) * bx.hx + Mathf.Abs(bx.az.x) * bx.hz + pad;
+                float ez = Mathf.Abs(bx.ax.y) * bx.hx + Mathf.Abs(bx.az.y) * bx.hz + pad;
+                rects.Add(Rect.MinMaxRect(bx.c.x - ex, bx.c.y - ez, bx.c.x + ex, bx.c.y + ez));
+            }
+            for (bool merged = true; merged;)
+            {
+                merged = false;
+                for (int i = 0; i < rects.Count && !merged; i++)
+                    for (int j = i + 1; j < rects.Count && !merged; j++)
+                        if (rects[i].Overlaps(rects[j]))
+                        {
+                            var u = Rect.MinMaxRect(Mathf.Min(rects[i].xMin, rects[j].xMin), Mathf.Min(rects[i].yMin, rects[j].yMin),
+                                                    Mathf.Max(rects[i].xMax, rects[j].xMax), Mathf.Max(rects[i].yMax, rects[j].yMax));
+                            rects.RemoveAt(j); rects[i] = u; merged = true;
+                        }
+            }
+            var boxes = new List<Box>();
+            foreach (var r in rects)
+                boxes.Add(new Box { c = r.center, ax = Vector2.right, az = Vector2.up, hx = r.width * 0.5f, hz = r.height * 0.5f });
+            pad = 0f;
+
+            var pts = new List<Vector2> { a, b };
+            for (int pass = 0; pass < 6; pass++)
+            {
+                bool changed = false;
+                for (int i = 0; i < pts.Count - 1 && !changed; i++)
+                    foreach (var box in boxes)
+                    {
+                        if (!SegHitsBox(pts[i], pts[i + 1], box, pad)) continue;
+                        float hx = box.hx + pad, hz = box.hz + pad;
+                        var k = new[] { box.c + box.ax * hx + box.az * hz, box.c - box.ax * hx + box.az * hz,
+                                        box.c - box.ax * hx - box.az * hz, box.c + box.ax * hx - box.az * hz };
+                        // the two ways round: corners on each side of the line through the box
+                        Vector2 dir = (pts[i + 1] - pts[i]).normalized, n = new Vector2(-dir.y, dir.x);
+                        var left = new List<Vector2>(); var right = new List<Vector2>();
+                        foreach (var q in k) (Vector2.Dot(q - box.c, n) >= 0f ? left : right).Add(q);
+                        List<Vector2> Order(List<Vector2> side) { side.Sort((u, v) => Vector2.Dot(u - pts[i], dir).CompareTo(Vector2.Dot(v - pts[i], dir))); return side; }
+                        float Len(List<Vector2> side) { float l = 0f; var prev = pts[i]; foreach (var q in side) { l += (q - prev).magnitude; prev = q; } return l + (pts[i + 1] - prev).magnitude; }
+                        var way = Len(Order(left)) <= Len(Order(right)) ? left : right;
+                        pts.InsertRange(i + 1, way);
+                        changed = true;
+                        break;
+                    }
+                if (!changed) break;
+            }
+            return pts;
+        }
+
+        static bool SegHitsBox(Vector2 a, Vector2 b, Box box, float pad)
+        {
+            // slab test in the box's own axes, shrunk a little so a path along a corner doesn't re-trigger
+            Vector2 la = new Vector2(Vector2.Dot(a - box.c, box.ax), Vector2.Dot(a - box.c, box.az));
+            Vector2 lb = new Vector2(Vector2.Dot(b - box.c, box.ax), Vector2.Dot(b - box.c, box.az));
+            float hx = box.hx + pad - 0.05f, hz = box.hz + pad - 0.05f;
+            float t0 = 0f, t1 = 1f; Vector2 d = lb - la;
+            for (int ax = 0; ax < 2; ax++)
+            {
+                float p = ax == 0 ? la.x : la.y, dd = ax == 0 ? d.x : d.y, h = ax == 0 ? hx : hz;
+                if (Mathf.Abs(dd) < 1e-6f) { if (p < -h || p > h) return false; continue; }
+                float u0 = (-h - p) / dd, u1 = (h - p) / dd;
+                if (u0 > u1) { var tmp = u0; u0 = u1; u1 = tmp; }
+                t0 = Mathf.Max(t0, u0); t1 = Mathf.Min(t1, u1);
+                if (t0 > t1) return false;
+            }
+            return true;
+        }
+
+        static List<Vector2> Densify(List<Vector2> pts, float step)
+        {
+            var o = new List<Vector2> { pts[0] };
+            for (int i = 0; i < pts.Count - 1; i++)
+            {
+                int n = Mathf.Max(1, Mathf.CeilToInt((pts[i + 1] - pts[i]).magnitude / step));
+                for (int k = 1; k <= n; k++) o.Add(Vector2.Lerp(pts[i], pts[i + 1], k / (float)n));
+            }
+            return o;
+        }
+
+        /// <summary>Chaikin corner cutting: rounds the corners, keeps both ends.</summary>
+        static List<Vector2> Smooth(List<Vector2> pts, int passes)
+        {
+            for (int p = 0; p < passes; p++)
+            {
+                var o = new List<Vector2> { pts[0] };
+                for (int i = 0; i < pts.Count - 1; i++)
+                {
+                    o.Add(Vector2.Lerp(pts[i], pts[i + 1], 0.25f));
+                    o.Add(Vector2.Lerp(pts[i], pts[i + 1], 0.75f));
+                }
+                o.Add(pts[pts.Count - 1]);
+                pts = o;
+            }
+            return pts;
         }
 
         static bool TryBox(Transform t, out Box b)
@@ -172,6 +320,7 @@ namespace Manzmaa.EditorTools
 
             foreach (var b in c.pens) Lay(Dirt, Inside(BoxSd(b, p, -0.15f), 0.5f, x, z, 11.3f));
             foreach (var b in c.straw) Lay(Straw, Inside(BoxSd(b, p, 1.8f), 1.0f, x, z, 17.9f));
+            foreach (var b in c.bareOnly) m.bare = Mathf.Max(m.bare, Inside(BoxSd(b, p, 0.15f), 0.2f, x, z, 29.3f));
 
             if (c.river != null)
             {
@@ -213,6 +362,10 @@ namespace Manzmaa.EditorTools
             foreach (var g in c.gers) if ((p - g.c).sqrMagnitude < (g.r + 18f) * (g.r + 18f)) return true;
             foreach (var b in c.pens) if ((p - b.c).sqrMagnitude < 15f * 15f) return true;
             foreach (var b in c.straw) if ((p - b.c).sqrMagnitude < 12f * 12f) return true;
+            foreach (var b in c.bareOnly) if ((p - b.c).sqrMagnitude < 4f * 4f) return true;
+            foreach (var path in c.paths)
+                for (int i = 0; i < path.Length - 1; i++)
+                    if (SegDist(p, path[i], path[i + 1]) < 2f) return true;
             return c.river != null && c.river(x, z) < ShoreWidth + 2f;
         }
 
@@ -223,6 +376,7 @@ namespace Manzmaa.EditorTools
             var build = typeof(FeltEverything).GetMethod("BuildGround", BindingFlags.NonPublic | BindingFlags.Static);
             if (build != null) build.Invoke(null, new object[] { log }); else log.AppendLine("BuildGround not found");
             log.AppendLine(FeltMeadow.Scatter());
+            log.AppendLine(OuthousePits.Build());
             UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
             Debug.Log("[FeltGroundPaint] " + log);
         }

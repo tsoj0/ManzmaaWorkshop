@@ -14,8 +14,9 @@ using Oculus.Interaction;
 public class PlaceableWool : MonoBehaviour
 {
     [SerializeField] private Grabbable _grabbable;
-    [Tooltip("Highest (meters) above the quilt a tuft can be let go and still snap into its square.")]
-    [SerializeField] private float maxDropHeight = 0.5f;
+    [Tooltip("Highest (meters) above the quilt a tuft can be let go and still snap into its square.\n" +
+             "Generous: the player lets go from where they stand, at waist or chest height.")]
+    [SerializeField] private float maxDropHeight = 1.6f;
     [Tooltip("Seconds a dropped tuft takes to float back to its basket slot.")]
     [SerializeField] private float returnTime = 0.4f;
 
@@ -23,6 +24,9 @@ public class PlaceableWool : MonoBehaviour
     public WoolGrid Grid { get; set; }
     /// <summary>The basket slot this tuft returns to, and that is refilled once it is placed.</summary>
     public Transform Slot { get; set; }
+    /// <summary>Uniform world scale the tuft grows to once it lands on a square (0 = keep its size).
+    /// Set by WoolSupply: tufts are carried hand-sized and spread out to cover a square when placed.</summary>
+    public float PlacedScale { get; set; }
     public bool IsPlaced { get; private set; }
     public bool IsHeld => _grabbable != null && _grabbable.SelectingPointsCount > 0;
 
@@ -119,6 +123,14 @@ public class PlaceableWool : MonoBehaviour
         // Switch off grabbing so the placed tuft stays put.
         foreach (var interactable in GetComponentsInChildren<GrabInteractable>(true)) interactable.enabled = false;
         foreach (var interactable in GetComponentsInChildren<Oculus.Interaction.HandGrab.HandGrabInteractable>(true)) interactable.enabled = false;
+        foreach (var interactable in GetComponentsInChildren<DistanceGrabInteractable>(true)) interactable.enabled = false;
+        foreach (var interactable in GetComponentsInChildren<Oculus.Interaction.HandGrab.DistanceHandGrabInteractable>(true)) interactable.enabled = false;
+
+        if (PlacedScale > 0f)   // spread out to cover the square
+        {
+            float parent = transform.parent != null ? transform.parent.lossyScale.x : 1f;
+            transform.localScale = Vector3.one * (PlacedScale / Mathf.Max(parent, 1e-4f));
+        }
 
         Placed?.Invoke(this);
     }
