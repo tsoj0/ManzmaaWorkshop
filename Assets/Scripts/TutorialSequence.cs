@@ -150,6 +150,9 @@ public class TutorialSequence : MonoBehaviour
         yield return FadeOutAndFinish();
     }
 
+    [ContextMenu("Test: Skip Tutorial (Play mode)")]
+    private void TestSkip() { if (Application.isPlaying) SkipTutorial(); }
+
     /// <summary>Skip the tutorial immediately (Skip button): play skip audio, stop narration, fade out, jump to gameplay.</summary>
     public void SkipTutorial()
     {
@@ -229,6 +232,7 @@ public class TutorialSequence : MonoBehaviour
         if (revealOnComplete != null)
             foreach (var go in revealOnComplete)
                 if (go != null) go.SetActive(true);
+        ManzmaaFeedback.Instance?.OnTutorialSkippedOnReload();
         gameObject.SetActive(false);
     }
 

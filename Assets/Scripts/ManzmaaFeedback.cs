@@ -18,8 +18,8 @@ using TMPro;
 ///
 /// The subtitle label doubles as the instruction line for the felting steps (ShowInstruction).
 ///
-/// The two sticker Images live on the existing head-locked Restart canvas (HeadLockedHUD), so they
-/// inherit its follow behaviour — no separate follower is added here.
+/// The sticker Images, the subtitle strip and the big Restart button live on the head-locked
+/// FeedbackHUD canvas (built by Tools/Manzmaa/Build Feedback HUD), so they follow the view.
 /// </summary>
 public class ManzmaaFeedback : MonoBehaviour
 {
@@ -59,8 +59,13 @@ public class ManzmaaFeedback : MonoBehaviour
     [SerializeField] private AudioClip Beat3;
 
     [Header("Beat3 subtitle")]
+    [Tooltip("Show the message below once every clump is beaten. Off for now: the text is out of date " +
+             "(it says the work is over and to open the book), but felting follows.")]
+    [SerializeField] private bool showBeat3Subtitle = false;
     [Tooltip("Subtitle label on the head-locked HUD canvas, shown when the Beat3 finale starts.")]
     [SerializeField] private TMP_Text subtitleText;
+    [Tooltip("The felt strip behind the subtitle. Shown and hidden together with it. Optional.")]
+    [SerializeField] private GameObject subtitleBacking;
     [Tooltip("The text shown when Beat3 starts playing (the finale). Stays up through the end.")]
     [TextArea]
     [SerializeField] private string beat3Subtitle = "Well done!";
@@ -88,6 +93,8 @@ public class ManzmaaFeedback : MonoBehaviour
     [SerializeField] private float endRestartScale = 2.5f;
     [Tooltip("The Next Step button. Hidden once the last step is done.")]
     [SerializeField] private GameObject nextStepButton;
+    [Tooltip("The nav HUD panel. Tucked into its corner at the end so it doesn't cover the big Restart button.")]
+    [SerializeField] private LazyFollowPanel navPanel;
 
     [Header("Transient sticker tuning")]
     [SerializeField] private float popDuration = 0.18f;
@@ -156,6 +163,16 @@ public class ManzmaaFeedback : MonoBehaviour
     }
 
     /// <summary>
+    /// Called instead of OnTutorialComplete when the scene was reloaded straight into a phase (the nav
+    /// HUD's ◀ / ↻): the fighting sticker comes back, without the tutorial-complete cue.
+    /// </summary>
+    public void OnTutorialSkippedOnReload()
+    {
+        _tutorialHandled = true;
+        ShowPersistentSticker(fightingSticker);
+    }
+
+    /// <summary>
     /// Called by PhaseManager when the beating phase begins (clumps activated). Reveals the fighting
     /// sticker and plays the opening Beat1 cue. Beat3 follows when every clump is beaten
     /// (RegisterWoolBeaten).
@@ -212,10 +229,7 @@ public class ManzmaaFeedback : MonoBehaviour
     /// <summary>Show a felting-step instruction on the HUD subtitle line. Stays up until replaced.</summary>
     public void ShowInstruction(string text)
     {
-        if (subtitleText == null) return;
-        EnsureCanvasActive(subtitleText);
-        subtitleText.text = text;
-        subtitleText.enabled = !string.IsNullOrEmpty(text);
+        SetSubtitle(text);
     }
 
     /// <summary>Clear the HUD subtitle / instruction line.</summary>
@@ -251,6 +265,7 @@ public class ManzmaaFeedback : MonoBehaviour
     {
         PhaseManager.Instance?.MarkFinished();   // the nav HUD's ↻ now restarts the whole experience
         if (nextStepButton != null) nextStepButton.SetActive(false);
+        if (navPanel != null) navPanel.StayDocked();
         if (restartButton == null) return;
         EnsureCanvasActive(restartButton);
         restartButton.gameObject.SetActive(true);
@@ -262,18 +277,21 @@ public class ManzmaaFeedback : MonoBehaviour
     /// HideSubtitle() clears it as the centred Restart appears (see EndAfterCue).</summary>
     private void ShowBeat3Subtitle()
     {
-        if (subtitleText == null) return;
-        EnsureCanvasActive(subtitleText);
-        subtitleText.text = beat3Subtitle;
-        subtitleText.enabled = true;
+        if (showBeat3Subtitle) SetSubtitle(beat3Subtitle);
     }
 
     /// <summary>Hide the Beat3 subtitle (called as the finale Restart takes centre stage).</summary>
-    private void HideSubtitle()
+    private void HideSubtitle() => SetSubtitle(null);
+
+    /// <summary>Show <paramref name="text"/> on the subtitle strip, or hide the strip if it's empty.</summary>
+    private void SetSubtitle(string text)
     {
         if (subtitleText == null) return;
-        subtitleText.text = string.Empty;
-        subtitleText.enabled = false;
+        bool show = !string.IsNullOrEmpty(text);
+        if (show) EnsureCanvasActive(subtitleText);
+        subtitleText.text = show ? text : string.Empty;
+        subtitleText.enabled = show;
+        if (subtitleBacking != null) subtitleBacking.SetActive(show);
     }
 
     // ---- Generic sticker API (extend by passing any sprite) -----------------
@@ -409,8 +427,7 @@ public class ManzmaaFeedback : MonoBehaviour
     {
         if (subtitleText == null) return;
         subtitleText.raycastTarget = false; // never intercept clicks meant for the Restart button
-        subtitleText.text = string.Empty;
-        subtitleText.enabled = false;
+        SetSubtitle(null);
     }
 
     /// <summary>The Restart canvas is enabled around tutorial-complete; make sure it's on before showing.</summary>

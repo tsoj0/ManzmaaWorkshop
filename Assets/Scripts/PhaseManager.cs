@@ -188,8 +188,20 @@ public class PhaseManager : MonoBehaviour
         AdvancePhase();
     }
 
-    /// <summary>Testing shortcut (Play mode, PhaseManager's ⋮ menu): run each phase change in turn
-    /// until the last phase, so felting can be tried without shearing and beating first.</summary>
+    // Testing shortcuts (Play mode, PhaseManager's ⋮ menu): the HUD buttons, without a headset, and
+    // a jump to the last phase.
+
+    [ContextMenu("Test: Next (Play mode)")]
+    private void TestNext() { if (Application.isPlaying) NextStep(); }
+
+    [ContextMenu("Test: Previous (Play mode)")]
+    private void TestPrevious() { if (Application.isPlaying) PreviousStep(); }
+
+    [ContextMenu("Test: Restart (Play mode)")]
+    private void TestRestart() { if (Application.isPlaying) RestartStep(); }
+
+    /// <summary>Run each phase change in turn until the last phase, so felting can be tried without
+    /// shearing and beating first.</summary>
     [ContextMenu("Skip To Last Phase (Play mode)")]
     private void SkipToLastPhase()
     {

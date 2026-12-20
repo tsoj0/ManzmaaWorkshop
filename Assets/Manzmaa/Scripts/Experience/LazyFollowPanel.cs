@@ -58,6 +58,14 @@ public class LazyFollowPanel : MonoBehaviour
     /// <summary>Bring the panel back to full size in front of you (new content, or you pointed at it).</summary>
     public void Wake() => _lastInteraction = Time.unscaledTime;
 
+    /// <summary>Tuck the panel into its corner, and from now on keep it there unless it's pointed at
+    /// (the end of the experience, when the big Restart button takes the middle of the view).</summary>
+    public void StayDocked()
+    {
+        idleSeconds = 0f;
+        _lastInteraction = float.MinValue;
+    }
+
     /// <summary>Kept for older callers: same as Wake, and jumps straight to full size.</summary>
     public void Snap()
     {
