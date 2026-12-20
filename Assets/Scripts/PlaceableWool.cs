@@ -5,8 +5,8 @@ using Oculus.Interaction;
 
 /// <summary>
 /// Makes a wet-wool tuft something the player picks up from the basket and lays on the quilt.
-/// Let go over the quilt and it snaps into the square underneath (one tuft per square, via
-/// WoolGrid); let go anywhere else, or over a taken square, and it floats back to its basket slot.
+/// Let go over the quilt and it snaps into the nearest free square (one tuft per square, via
+/// WoolGrid); let go anywhere else and it floats back to its basket slot.
 /// Once placed it can no longer be grabbed, so the grid can't be emptied again by accident.
 /// Put this on the root of the WetWoolTuft prefab, next to WetWool and the Grabbable.
 /// </summary>
@@ -24,9 +24,9 @@ public class PlaceableWool : MonoBehaviour
     public WoolGrid Grid { get; set; }
     /// <summary>The basket slot this tuft returns to, and that is refilled once it is placed.</summary>
     public Transform Slot { get; set; }
-    /// <summary>Uniform world scale the tuft grows to once it lands on a square (0 = keep its size).
+    /// <summary>World scale the tuft grows to once it lands on a square (zero = keep its size).
     /// Set by WoolSupply: tufts are carried hand-sized and spread out to cover a square when placed.</summary>
-    public float PlacedScale { get; set; }
+    public Vector3 PlacedScale { get; set; }
     public bool IsPlaced { get; private set; }
     public bool IsHeld => _grabbable != null && _grabbable.SelectingPointsCount > 0;
 
@@ -81,7 +81,7 @@ public class PlaceableWool : MonoBehaviour
             // Mark placed before snapping: filling the last square ends the placing step, which
             // clears every tuft that isn't placed out of the basket — this one included otherwise.
             IsPlaced = true;
-            if (WithinDropHeight() && Grid.TrySnapWool(_wool, transform.position))
+            if (WithinDropHeight() && TrySnap(transform.position))
                 LockInPlace();
             else
             {
@@ -108,8 +108,26 @@ public class PlaceableWool : MonoBehaviour
         // Marked placed before snapping, for the same reason as a drop (see Update).
         Grid.SetHover(null);
         IsPlaced = true;
-        if (Grid.TrySnapWool(_wool, point)) LockInPlace();
+        if (TrySnap(point)) LockInPlace();
         else IsPlaced = false;
+    }
+
+    /// <summary>Snap into a square at full size. It has to be spread out before snapping: the last tuft
+    /// starts the rolling step straight from there, which skins the wool to the quilt as it is.</summary>
+    private bool TrySnap(Vector3 point)
+    {
+        Vector3 carried = transform.localScale;
+        SpreadOut();
+        if (Grid.TrySnapWool(_wool, point)) return true;
+        transform.localScale = carried;
+        return false;
+    }
+
+    private void SpreadOut()
+    {
+        if (PlacedScale.x <= 0f) return;
+        float parent = transform.parent != null ? transform.parent.lossyScale.x : 1f;
+        transform.localScale = PlacedScale / Mathf.Max(parent, 1e-4f);
     }
 
     private bool WithinDropHeight()
@@ -125,12 +143,6 @@ public class PlaceableWool : MonoBehaviour
         foreach (var interactable in GetComponentsInChildren<Oculus.Interaction.HandGrab.HandGrabInteractable>(true)) interactable.enabled = false;
         foreach (var interactable in GetComponentsInChildren<DistanceGrabInteractable>(true)) interactable.enabled = false;
         foreach (var interactable in GetComponentsInChildren<Oculus.Interaction.HandGrab.DistanceHandGrabInteractable>(true)) interactable.enabled = false;
-
-        if (PlacedScale > 0f)   // spread out to cover the square
-        {
-            float parent = transform.parent != null ? transform.parent.lossyScale.x : 1f;
-            transform.localScale = Vector3.one * (PlacedScale / Mathf.Max(parent, 1e-4f));
-        }
 
         Placed?.Invoke(this);
     }

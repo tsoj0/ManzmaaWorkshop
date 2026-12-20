@@ -8,9 +8,13 @@ using Oculus.Interaction.Locomotion;
 /// animal hide, drag it along the ground to press the wool into dense felt, then unroll the quilt
 /// and fold the new felt twice.
 ///
-/// Lives on the root of the felting area (quilt, wool basket, roll rod), which stays where it was
-/// placed in the scene. PhaseManager calls Begin() under the black fade, which teleports the player
-/// to PlayerStart (the quilt's near edge, facing it) and starts soaking.
+/// Everything but the drag happens on a raised table (FeltingTable), within reach of PlayerStart.
+/// For the drag, a short fade lays the roll on the ground and turns the player to face it; another
+/// fade puts both back at the table.
+///
+/// Lives on the root of the felting area (table, quilt, wool basket, roll rod), which stays where it
+/// was placed in the scene. PhaseManager calls Begin() under the black fade, which teleports the
+/// player to PlayerStart (the table's near edge, facing it) and starts soaking.
 /// Each step shows its instruction on the HUD subtitle and its own progress bar over the quilt;
 /// when the new felt has been folded, ManzmaaFeedback.FinishFelting() ends the experience.
 /// </summary>
@@ -19,6 +23,8 @@ public class FeltingSequence : MonoBehaviour
     public enum Step { Idle, Soaking, Placing, Rolling, WateringRoll, Wrapping, Dragging, Unrolling, Folding, Done }
 
     [Header("Parts")]
+    [Tooltip("The raised table. Its Height is the one value that sets how high the work area is.")]
+    [SerializeField] private FeltingTable table;
     [SerializeField] private WoolGrid grid;
     [SerializeField] private QuiltRoller roller;
     [SerializeField] private WoolSupply supply;
@@ -30,16 +36,39 @@ public class FeltingSequence : MonoBehaviour
              "end the experience after the roll is watered.")]
     [SerializeField] private PullHandle pullHandle;
 
+    [Header("Where the rope handle rests (within reach of the player)")]
+    [SerializeField] private Transform wrapHandleSpot;
+    [SerializeField] private Transform dragHandleSpot;
+    [SerializeField] private Transform unrollHandleSpot;
+    [Tooltip("First fold (the right half over the left).")]
+    [SerializeField] private Transform fold1HandleSpot;
+    [Tooltip("Second fold (the far half over the near half): the strap brings the handle to the middle.")]
+    [SerializeField] private Transform fold2HandleSpot;
+
     [Header("Wrapping and dragging")]
     [Tooltip("Material of the hide wrapped around the roll.")]
     [SerializeField] private Material hideMaterial;
     [Tooltip("How far (meters) the handle must be pulled to wrap the roll.")]
-    [SerializeField] private float wrapPullDistance = 1f;
-    [Tooltip("Where the centre of the roll ends up. Move it in the Scene view to change the drag's " +
-             "direction and length.")]
+    [SerializeField] private float wrapPullDistance = 0.6f;
+    [Tooltip("How far (meters) the finished roll slides back towards the player, so it's in reach of the bottle.")]
+    [SerializeField] private float rollSlide = 0.3f;
+    [Tooltip("On the ground: where the centre of the roll starts and ends. Move them in the Scene view to " +
+             "change the drag's direction and length.")]
+    [SerializeField] private Transform dragStart;
     [SerializeField] private Transform dragEnd;
+    [Tooltip("Where the player is moved for the drag, facing the roll.")]
+    [SerializeField] private Transform dragStand;
+    [Tooltip("How far (meters) the handle must be pulled to drag the roll all the way.")]
+    [SerializeField] private float dragPullDistance = 1.5f;
+    [Tooltip("Seconds each half of the short fade to and from the drag takes.")]
+    [SerializeField] private float spotFade = 0.4f;
 
     [Header("Unrolling and folding")]
+    [Tooltip("How far (meters) the handle must be pulled to unroll the quilt, and for each fold.")]
+    [SerializeField] private float unrollPullDistance = 0.6f;
+    [SerializeField] private float foldPullDistance = 0.6f;
+    [Tooltip("How much of a fold (0..1) must be pulled before the felt falls over by itself.")]
+    [SerializeField, Range(0.5f, 1f)] private float foldFinishAt = 0.6f;
     [Tooltip("Material of the finished felt. Leave empty to use the wool's own material.")]
     [SerializeField] private Material feltMaterial;
     [Tooltip("How much of the quilt the finished felt covers (1 = the whole quilt).")]
@@ -48,7 +77,7 @@ public class FeltingSequence : MonoBehaviour
     [SerializeField] private float feltThickness = 0.02f;
 
     [Header("Player")]
-    [Tooltip("Where the player is teleported when felting starts (under the black fade): the quilt's near " +
+    [Tooltip("Where the player is teleported when felting starts (under the black fade): the table's near " +
              "edge, facing the quilt. Move or turn it in the Scene view to change the spot. Leave empty to " +
              "leave the player where they are.")]
     [SerializeField] private Transform playerStart;
@@ -77,8 +106,15 @@ public class FeltingSequence : MonoBehaviour
     [TextArea] [SerializeField] private string fold2Text = "Fold it in half once more.";
 
     [Header("Progress bar")]
-    [Tooltip("Height of the progress bar above the quilt.")]
-    [SerializeField] private float barMargin = 0.45f;
+    [Tooltip("Where the progress bar floats while working at the table.")]
+    [SerializeField] private Transform tableBarSpot;
+    [Tooltip("Size of the bar at the table, which is seen from close by (1 = the size used elsewhere).")]
+    [SerializeField] private float tableBarSize = 0.6f;
+    [Tooltip("Lowest height of the progress bar above the start of the drag.")]
+    [SerializeField] private float barMargin = 0.5f;
+    [Tooltip("The bar is raised for taller players, so it's never further below eye level than this (degrees). " +
+             "The instruction strip hangs lower and would cover it.")]
+    [SerializeField, Range(0f, 30f)] private float barAngle = 11f;
 
     public Step Current { get; private set; } = Step.Idle;
 
@@ -87,12 +123,15 @@ public class FeltingSequence : MonoBehaviour
     private Material _quilt;      // darkens as it's soaked
     private Color _dryQuilt;
     private Vector3 _rollStart;   // the rolling edge before the quilt was rolled
+    private Pose _tablePose;      // where the quilt lies on the table
+    private Coroutine _slide;     // the finished roll sliding closer
+    private bool _changingSpot;   // between the table and the drag, under the short fade
     private Transform _hide;      // the hide around the roll; its centre is the roll's centre
     private float _hideLength;    // local Y scale of the hide when it covers the whole roll
-    private Vector3 _dragStart;   // the quilt's position before dragging
+    private float _hideRadius;    // meters
+    private Vector3 _dragFrom;    // the quilt's position before dragging
     private Vector3 _dragPath;    // how far the quilt moves over the whole drag
     private Vector3 _rollDirection; // which way the rolling edge travelled (flat)
-    private float _rollLength;    // how far the rolling edge travelled
     private Transform _unrollAnchor; // follows the rolling edge while unrolling
     private Transform _felt;      // the finished felt sheet (four quarters)
     private Transform _foldPivot; // the hinge of the current fold
@@ -103,7 +142,9 @@ public class FeltingSequence : MonoBehaviour
     public void Begin()
     {
         if (Current != Step.Idle) return;
-        if (playerStart != null) MovePlayerToStart();
+        if (table != null) table.Prepare();
+        _tablePose = new Pose(roller.transform.position, roller.transform.rotation);
+        if (playerStart != null) MovePlayerTo(playerStart);
         if (waterBottle != null) waterBottle.gameObject.SetActive(false);
         if (rollHandle != null) rollHandle.gameObject.SetActive(false);
         if (pullHandle != null) pullHandle.gameObject.SetActive(false);
@@ -117,6 +158,7 @@ public class FeltingSequence : MonoBehaviour
     /// <summary>Complete the current step as if the player had done it (the HUD's Next Step button).</summary>
     public void SkipStep()
     {
+        if (_changingSpot) return;
         switch (Current)
         {
             case Step.Soaking:      StartPlacing(); break;
@@ -196,9 +238,9 @@ public class FeltingSequence : MonoBehaviour
         rollHandle.onRolled.RemoveListener(StartWateringRoll);
 
         Vector3 rolled = Vector3.ProjectOnPlane(roller.RollFront - _rollStart, Vector3.up);
-        _rollLength = rolled.magnitude;
-        _rollDirection = _rollLength > 0.001f ? rolled / _rollLength : roller.transform.forward;
-        if (waterBottle == null) { Finish(); return; }
+        _rollDirection = rolled.sqrMagnitude > 1e-6f ? rolled.normalized : roller.transform.forward;
+        _slide = StartCoroutine(SlideRollCloser());
+        if (waterBottle == null) { StartWrapping(); return; }
 
         Current = Step.WateringRoll;
         StartPouring(rollWaterText);
@@ -206,13 +248,13 @@ public class FeltingSequence : MonoBehaviour
 
     private void StartWrapping()
     {
-        if (pullHandle == null || dragEnd == null) { Finish(); return; }
+        if (pullHandle == null || dragStart == null || dragEnd == null) { Finish(); return; }
 
         Current = Step.Wrapping;
-        waterBottle.gameObject.SetActive(false);
+        if (waterBottle != null) waterBottle.gameObject.SetActive(false);
 
         BuildHide();
-        pullHandle.Begin(Vector3.ProjectOnPlane(dragEnd.position - _hide.position, Vector3.up), wrapPullDistance, _hide);
+        pullHandle.Begin(-_rollDirection, wrapPullDistance, _hide, wrapHandleSpot, 0.85f);
 
         NewBar();
         _bar.SetValue(0f, "0%");
@@ -222,13 +264,66 @@ public class FeltingSequence : MonoBehaviour
     private void StartDragging()
     {
         Current = Step.Dragging;
-        _dragStart = roller.transform.position;
-        _dragPath = Vector3.ProjectOnPlane(dragEnd.position - _hide.position, Vector3.up);
-        pullHandle.Begin(_dragPath, _dragPath.magnitude, _hide);
-
-        NewBar();
-        _bar.SetValue(0f, "0%");
         ManzmaaFeedback.Instance?.ShowInstruction(dragText);
+        StartCoroutine(ChangeSpot(dragStand, LayRollOnGround, () =>
+        {
+            pullHandle.Begin(_dragPath, dragPullDistance, _hide, dragHandleSpot, 0.95f);
+            NewBar();
+            _bar.SetValue(0f, "0%");
+        }));
+    }
+
+    /// <summary>Put the wrapped roll on the ground at DragStart, lying across the way it'll be dragged.</summary>
+    private void LayRollOnGround()
+    {
+        if (_slide != null) StopCoroutine(_slide);
+        _dragPath = Vector3.ProjectOnPlane(dragEnd.position - dragStart.position, Vector3.up);
+
+        Transform quilt = roller.transform;
+        float turn = Vector3.SignedAngle(_rollDirection, -_dragPath, Vector3.up);
+        quilt.rotation = Quaternion.AngleAxis(turn, Vector3.up) * quilt.rotation;
+        quilt.position += dragStart.position + Vector3.up * _hideRadius - _hide.position;
+        _dragFrom = quilt.position;
+    }
+
+    /// <summary>Fade out, change things and move the player while it's black, fade back in.</summary>
+    private System.Collections.IEnumerator ChangeSpot(Transform stand, System.Action underBlack, System.Action whenMoved)
+    {
+        _changingSpot = true;
+        OVRScreenFade fade = PhaseManager.GetOrAddScreenFade();
+        if (fade != null)
+        {
+            fade.fadeColor = Color.black;
+            fade.fadeTime = spotFade;
+            fade.FadeOut();
+            yield return new WaitForSeconds(spotFade);
+        }
+
+        pullHandle.End();   // out of the hand, so moving the player isn't taken for a pull
+        if (_bar != null) _bar.Show(false);
+        underBlack();
+        if (stand != null) MovePlayerTo(stand);
+        yield return null;  // the locomotor moves the player at the end of the frame
+        yield return null;
+        whenMoved();
+        _changingSpot = false;
+
+        // A phase change or restart that began meanwhile runs its own fade.
+        bool leaving = PhaseManager.Instance != null && PhaseManager.Instance.IsTransitioning;
+        if (fade != null && !leaving) fade.FadeIn();
+    }
+
+    private System.Collections.IEnumerator SlideRollCloser()
+    {
+        Transform quilt = roller.transform;
+        Vector3 from = quilt.position, to = from - _rollDirection * rollSlide;
+        const float seconds = 0.7f;
+        for (float t = 0f; t < seconds; t += Time.deltaTime)
+        {
+            quilt.position = Vector3.Lerp(from, to, Mathf.SmoothStep(0f, 1f, t / seconds));
+            yield return null;
+        }
+        quilt.position = to;
     }
 
     private void Finish()
@@ -244,7 +339,7 @@ public class FeltingSequence : MonoBehaviour
 
     private void Update()
     {
-        if (_bar == null) return;
+        if (_bar == null || _changingSpot) return;
 
         if (Current == Step.Soaking)
         {
@@ -273,7 +368,7 @@ public class FeltingSequence : MonoBehaviour
         else if (Current == Step.Dragging)
         {
             float dragged = pullHandle.Progress;
-            roller.transform.position = _dragStart + _dragPath * dragged;
+            roller.transform.position = _dragFrom + _dragPath * dragged;
 
             _bar.SetValue(dragged, $"{Mathf.FloorToInt(dragged * 100f)}%");
             if (dragged >= 1f) StartUnrolling();
@@ -311,17 +406,25 @@ public class FeltingSequence : MonoBehaviour
     private void StartUnrolling()
     {
         Current = Step.Unrolling;
-        if (_hide != null) { Destroy(_hide.gameObject); _hide = null; }   // unwrap the hide
+        ManzmaaFeedback.Instance?.ShowInstruction(unrollText);
+        StartCoroutine(ChangeSpot(playerStart, LayRollOnTable, () =>
+        {
+            // The rolling edge goes back the way it came.
+            pullHandle.Begin(-_rollDirection, unrollPullDistance, _unrollAnchor, unrollHandleSpot, 0.85f);
+            NewBar();
+            _bar.SetValue(0f, "0%");
+        }));
+    }
+
+    /// <summary>Put the roll back where the quilt lies on the table, without its hide.</summary>
+    private void LayRollOnTable()
+    {
+        if (_hide != null) { Destroy(_hide.gameObject); _hide = null; }
+        roller.transform.SetPositionAndRotation(_tablePose.position, _tablePose.rotation);
 
         if (_unrollAnchor == null) _unrollAnchor = new GameObject("UnrollAnchor").transform;
         _unrollAnchor.SetParent(transform, true);
         _unrollAnchor.position = roller.RollFront;
-        // The rolling edge goes back the way it came.
-        pullHandle.Begin(-_rollDirection, Mathf.Max(_rollLength, 0.5f), _unrollAnchor, 0.6f, 0.3f);
-
-        NewBar();
-        _bar.SetValue(0f, "0%");
-        ManzmaaFeedback.Instance?.ShowInstruction(unrollText);
     }
 
     private void StartFolding()
@@ -355,8 +458,9 @@ public class FeltingSequence : MonoBehaviour
             _foldPivot = NewChild(_felt, "FoldHinge1", new Vector3(0f, t, 0f));
             foreach (var q in _quarters)
                 if (q.localPosition.x > 0f) q.SetParent(_foldPivot, true);
-            _foldEdge = NewChild(_foldPivot, "FoldEdge1", new Vector3(halfW, 0f, 0f));
-            pullHandle.Begin(-_felt.right, halfW * 2f, _foldEdge, 0.05f, 0.12f);
+            // Tied near the player's corner of the edge, where the handle rests.
+            _foldEdge = NewChild(_foldPivot, "FoldEdge1", new Vector3(halfW, 0f, -halfL * 0.7f));
+            pullHandle.Begin(-_felt.right, foldPullDistance, _foldEdge, fold1HandleSpot, foldFinishAt);
             ManzmaaFeedback.Instance?.ShowInstruction(fold1Text);
         }
         else
@@ -365,8 +469,8 @@ public class FeltingSequence : MonoBehaviour
             _foldPivot = NewChild(_felt, "FoldHinge2", new Vector3(0f, 2f * t, 0f));
             foreach (var q in _quarters)
                 if (_felt.InverseTransformPoint(q.position).z > 0f) q.SetParent(_foldPivot, true);
-            _foldEdge = NewChild(_foldPivot, "FoldEdge2", new Vector3(0f, 0f, halfL));
-            pullHandle.Begin(-_felt.forward, halfL * 2f, _foldEdge, 0.05f, 0.12f);
+            _foldEdge = NewChild(_foldPivot, "FoldEdge2", new Vector3(-halfW * 0.5f, 0f, halfL));
+            pullHandle.Begin(-_felt.forward, foldPullDistance, _foldEdge, fold2HandleSpot, foldFinishAt);
             ManzmaaFeedback.Instance?.ShowInstruction(fold2Text);
         }
 
@@ -444,8 +548,7 @@ public class FeltingSequence : MonoBehaviour
     private bool StreamOnRoll()
     {
         if (!(waterBottle.LandingPoint is Vector3 point)) return false;
-        Vector3 rollDirection = Vector3.ProjectOnPlane(roller.RollFront - _rollStart, Vector3.up).normalized;
-        return Mathf.Abs(Vector3.Dot(point - roller.RollFront, rollDirection)) <= rollWaterRadius;
+        return Mathf.Abs(Vector3.Dot(point - roller.RollFront, _rollDirection)) <= rollWaterRadius;
     }
 
     /// <summary>A cylinder fitted around the rolled quilt, parented to it so it's dragged along with
@@ -459,12 +562,12 @@ public class FeltingSequence : MonoBehaviour
         Bounds bounds = GeometryUtility.CalculateBounds(baked.vertices, quilt.transform.localToWorldMatrix);
         Destroy(baked);
 
-        Vector3 rollDirection = Vector3.ProjectOnPlane(roller.RollFront - _rollStart, Vector3.up).normalized;
-        Vector3 axis = Vector3.Cross(Vector3.up, rollDirection);
+        Vector3 axis = Vector3.Cross(Vector3.up, _rollDirection);
         Vector3 size = bounds.size;
-        float length = Mathf.Abs(axis.x) * size.x + Mathf.Abs(axis.z) * size.z + 0.1f;
-        float across = Mathf.Abs(rollDirection.x) * size.x + Mathf.Abs(rollDirection.z) * size.z;
+        float length = Mathf.Abs(axis.x) * size.x + Mathf.Abs(axis.z) * size.z + 0.06f;
+        float across = Mathf.Abs(_rollDirection.x) * size.x + Mathf.Abs(_rollDirection.z) * size.z;
         float thickness = Mathf.Max(size.y, across) * 1.1f;
+        _hideRadius = thickness * 0.5f;
 
         var go = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
         go.name = "Hide";
@@ -486,14 +589,27 @@ public class FeltingSequence : MonoBehaviour
     private void NewBar()
     {
         if (_bar != null) Destroy(_bar.gameObject);
-        _bar = OverheadProgressBar.Create("FeltingMeter", roller.transform,
-            roller.GetComponentInChildren<SkinnedMeshRenderer>(), barMargin);
+        _bar = Current == Step.Dragging
+            ? OverheadProgressBar.Create("FeltingMeter", dragStart, null, BarHeight(dragStart, dragStand, barMargin))
+            : OverheadProgressBar.Create("FeltingMeter", tableBarSpot, null, BarHeight(tableBarSpot, playerStart, 0f), tableBarSize);
     }
 
-    /// <summary>Teleport the player's feet to PlayerStart, facing the way it faces.</summary>
-    private void MovePlayerToStart()
+    /// <summary>How far above <paramref name="spot"/> the bar has to float to be seen over the
+    /// instruction strip by the player standing at <paramref name="stand"/>.</summary>
+    private float BarHeight(Transform spot, Transform stand, float lowest)
     {
-        var pose = new Pose(playerStart.position, Quaternion.Euler(0f, playerStart.eulerAngles.y, 0f));
+        var rig = FindAnyObjectByType<OVRCameraRig>();
+        if (rig == null || stand == null) return lowest;
+        Vector3 to = spot.position - stand.position;
+        float eyes = rig.centerEyeAnchor.localPosition.y;   // floor-level tracking
+        float distance = new Vector2(to.x, to.z).magnitude;
+        return Mathf.Max(lowest, eyes - distance * Mathf.Tan(barAngle * Mathf.Deg2Rad) - to.y);
+    }
+
+    /// <summary>Teleport the player's feet to <paramref name="spot"/>, facing the way it faces.</summary>
+    private void MovePlayerTo(Transform spot)
+    {
+        var pose = new Pose(spot.position, Quaternion.Euler(0f, spot.eulerAngles.y, 0f));
 
         // Same path the teleport uses, so the player's body/collider moves with them.
         var locomotor = FindAnyObjectByType<FirstPersonLocomotor>();

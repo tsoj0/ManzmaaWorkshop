@@ -21,6 +21,8 @@ public class WoolGrid : MonoBehaviour
     public GameObject woolPrefab;
     [Tooltip("Optional parent for spawned wool (keeps the hierarchy tidy).")]
     public Transform woolParent;
+    [Tooltip("How far (meters) outside the quilt wool can be let go and still land in the nearest free square.")]
+    public float dropMargin = 0.15f;
 
     [Header("Mouse placement (legacy Input Manager)")]
     [Tooltip("Click on the quilt to place wool. Turn off if you place wool from your own code.")]
@@ -35,8 +37,6 @@ public class WoolGrid : MonoBehaviour
     public float lineWidth = 0.006f;
     [Tooltip("Highlight on the square a held wool piece would drop into.")]
     public Color freeCellColor = new Color(0.4f, 1f, 0.4f, 0.45f);
-    [Tooltip("Highlight when the square under a held wool piece is already taken.")]
-    public Color takenCellColor = new Color(1f, 0.35f, 0.3f, 0.45f);
 
     [Header("Events")]
     public UnityEvent<Vector2Int> onWoolPlaced;
@@ -58,6 +58,9 @@ public class WoolGrid : MonoBehaviour
 
     /// <summary>Width of one square in world meters (includes the quilt's scale).</summary>
     public float CellWorldWidth => CellSize.x * transform.lossyScale.x;
+
+    /// <summary>Length of one square in world meters (includes the quilt's scale).</summary>
+    public float CellWorldLength => CellSize.y * transform.lossyScale.z;
 
     void Awake()
     {
@@ -89,9 +92,31 @@ public class WoolGrid : MonoBehaviour
     public bool IsNearQuilt(Vector3 worldPoint, float margin)
     {
         var local = transform.InverseTransformPoint(worldPoint);
-        float localMargin = margin / transform.lossyScale.x;
-        return Mathf.Abs(local.x) <= quiltSize.x * 0.5f + localMargin
-            && Mathf.Abs(local.z) <= quiltSize.y * 0.5f + localMargin;
+        Vector3 scale = transform.lossyScale;
+        return Mathf.Abs(local.x) <= quiltSize.x * 0.5f + margin / scale.x
+            && Mathf.Abs(local.z) <= quiltSize.y * 0.5f + margin / scale.z;
+    }
+
+    /// <summary>The free square a piece let go at <paramref name="worldPoint"/> should land in: the one
+    /// nearest to it, so a drop on a taken square, or up to dropMargin outside the quilt, still lands
+    /// well. Returns false if the point is farther off the quilt, or the grid is full.</summary>
+    public bool TryGetDropCell(Vector3 worldPoint, out Vector2Int cell)
+    {
+        cell = default;
+        if (!IsNearQuilt(worldPoint, dropMargin)) return false;
+
+        float best = float.MaxValue;
+        for (int x = 0; x < columns; x++)
+            for (int z = 0; z < rows; z++)
+            {
+                var c = new Vector2Int(x, z);
+                if (IsFilled(c)) continue;
+                float d = Vector3.ProjectOnPlane(CellCenter(c) - worldPoint, transform.up).sqrMagnitude;
+                if (d >= best) continue;
+                best = d;
+                cell = c;
+            }
+        return best < float.MaxValue;
     }
 
     /// <summary>World position of a cell's centre on the quilt's top surface.</summary>
@@ -135,10 +160,11 @@ public class WoolGrid : MonoBehaviour
         return wool;
     }
 
-    /// <summary>Snap a wool piece the user dragged and dropped. Returns false if the cell is off-quilt or taken.</summary>
+    /// <summary>Snap a wool piece the user dragged and dropped into the nearest free square. Returns
+    /// false if it was dropped away from the quilt, or the grid is full.</summary>
     public bool TrySnapWool(WetWool wool, Vector3 dropPoint)
     {
-        if (!TryGetCell(dropPoint, out var cell) || IsFilled(cell)) return false;
+        if (!TryGetDropCell(dropPoint, out var cell)) return false;
         Assign(wool, cell);
         return true;
     }
@@ -187,10 +213,10 @@ public class WoolGrid : MonoBehaviour
         if (!show) SetHover(null);
     }
 
-    /// <summary>Highlight the square under worldPoint (green if free, red if taken). Null hides it.</summary>
+    /// <summary>Highlight the square wool let go at worldPoint would land in. Null hides it.</summary>
     public void SetHover(Vector3? worldPoint)
     {
-        if (worldPoint == null || !TryGetCell(worldPoint.Value, out var cell))
+        if (worldPoint == null || !TryGetDropCell(worldPoint.Value, out var cell))
         {
             if (highlight != null) highlight.enabled = false;
             return;
@@ -198,7 +224,7 @@ public class WoolGrid : MonoBehaviour
         if (highlight == null) BuildHighlight();
         var c = CellCenter(cell);
         highlight.transform.position = c + transform.up * 0.004f;
-        highlight.material.color = IsFilled(cell) ? takenCellColor : freeCellColor;
+        highlight.material.color = freeCellColor;
         highlight.enabled = true;
     }
 

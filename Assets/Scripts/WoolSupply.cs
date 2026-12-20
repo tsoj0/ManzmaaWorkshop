@@ -64,8 +64,14 @@ public class WoolSupply : MonoBehaviour
         var prefab = woolPrefab != null ? woolPrefab : grid.woolPrefab;
         var go = Instantiate(prefab, slot.position, slot.rotation, transform);
         go.name = $"{prefab.name}_{_spawned.Count + 1:00}";
-        float placed = fitToGrid ? grid.CellWorldWidth / modelSquareSize : woolScale;
-        float carried = carryWidth > 0f ? Mathf.Min(placed, carryWidth / modelSquareSize) : placed;
+        Vector3 placed = Vector3.one * woolScale;
+        if (fitToGrid)
+        {
+            placed.x = grid.CellWorldWidth / modelSquareSize;
+            placed.z = grid.CellWorldLength / modelSquareSize;
+            placed.y = Mathf.Min(placed.x, placed.z);
+        }
+        float carried = carryWidth > 0f ? Mathf.Min(placed.y, carryWidth / modelSquareSize) : placed.y;
         go.transform.localScale = Vector3.one * carried;
 
         var wool = go.GetComponent<PlaceableWool>();

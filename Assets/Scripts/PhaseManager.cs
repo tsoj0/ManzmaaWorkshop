@@ -57,6 +57,9 @@ public class PhaseManager : MonoBehaviour
 
     private bool _transitioning;
 
+    /// <summary>True while a phase change or reload is fading the view.</summary>
+    public bool IsTransitioning => _transitioning;
+
     // Set just before a reload so the reloaded scene opens straight into this phase (the nav HUD's
     // ◀ and ↻). A reload gives every phase a clean state (sheep wool, clumps, quilt), which toggling
     // groups back on could not.
@@ -306,9 +309,9 @@ public class PhaseManager : MonoBehaviour
             if (go != null) go.SetActive(active);
     }
 
-    // Same fade-acquisition the gameplay scripts already use: reuse the one OVRScreenFade in the
-    // scene, or add one to the camera rig's centre-eye anchor if somehow absent.
-    private static OVRScreenFade GetOrAddScreenFade()
+    /// <summary>Same fade-acquisition the gameplay scripts already use: reuse the one OVRScreenFade in
+    /// the scene, or add one to the camera rig's centre-eye anchor if somehow absent.</summary>
+    public static OVRScreenFade GetOrAddScreenFade()
     {
         var existing = FindAnyObjectByType<OVRScreenFade>();
         if (existing != null) return existing;

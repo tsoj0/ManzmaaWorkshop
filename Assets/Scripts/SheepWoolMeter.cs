@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Oculus.Interaction;
+using Oculus.Interaction.HandGrab;
 
 /// <summary>
 /// Lives on a shearable sheep. At start it catalogues every wool patch hanging off the sheep
@@ -9,7 +11,7 @@ using UnityEngine;
 ///
 /// On the shearing -> beating fade, PhaseManager calls <see cref="ClearWool"/> so every patch —
 /// still attached or already on the ground — is destroyed in one go and the bar is hidden, while
-/// the sheep itself keeps roaming.
+/// the sheep itself keeps roaming. It can't be grabbed any more from then on.
 /// </summary>
 public class SheepWoolMeter : MonoBehaviour
 {
@@ -92,9 +94,21 @@ public class SheepWoolMeter : MonoBehaviour
     public void ClearWool()
     {
         _cleared = true;
+        StopBeingGrabbable();
         for (int i = 0; i < _patches.Count; i++)
             if (_patches[i] != null) Destroy(_patches[i].gameObject);
         _patches.Clear();
         if (_bar != null) _bar.Show(false);
+    }
+
+    /// <summary>The sheep's grab components remember the colliders of all its wool patches from the
+    /// start. Once the patches are destroyed, Meta's grab code throws on them every frame, and then
+    /// nothing in the scene can be grabbed. So they're switched off (which unregisters them) first.</summary>
+    private void StopBeingGrabbable()
+    {
+        foreach (var grab in GetComponentsInChildren<GrabInteractable>(true)) grab.enabled = false;
+        foreach (var grab in GetComponentsInChildren<HandGrabInteractable>(true)) grab.enabled = false;
+        foreach (var grab in GetComponentsInChildren<DistanceGrabInteractable>(true)) grab.enabled = false;
+        foreach (var grab in GetComponentsInChildren<DistanceHandGrabInteractable>(true)) grab.enabled = false;
     }
 }

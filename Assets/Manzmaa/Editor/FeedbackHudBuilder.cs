@@ -15,6 +15,7 @@ namespace Manzmaa.EditorTools
     ///   - Sticker_Persistent: the small "fighting" sticker, bottom left
     ///   - Sticker_Transient: the big "good" sticker that pops up left of centre
     ///   - EndRestart: a large copy of the nav HUD's Restart button, shown once everything is done
+    ///   - HudLookDown on the root: keeps the strip and the button above the felting table when looking down
     /// It then fills in ManzmaaFeedback's references. Move or resize the objects afterwards as you like;
     /// the canvas is in millimetres (1 unit = 1 mm), at ViewDistance in front of the eyes.
     /// </summary>
@@ -118,6 +119,8 @@ namespace Manzmaa.EditorTools
             else log.AppendLine("  Btn_Restart not found on the NavHUD: the end button is empty.");
             end.gameObject.SetActive(false);
 
+            AddLookDown(root, backing.gameObject, end.gameObject);
+
             // ---- wire it up
             var so = new SerializedObject(feedback);
             so.FindProperty("subtitleText").objectReferenceValue = text;
@@ -138,6 +141,15 @@ namespace Manzmaa.EditorTools
             AssetDatabase.SaveAssets();
             log.AppendLine("Done. Save the scene (Ctrl+S).");
             Debug.Log(log.ToString());
+        }
+
+        static void AddLookDown(GameObject root, params GameObject[] whileShowing)
+        {
+            var so = new SerializedObject(Undo.AddComponent<HudLookDown>(root));
+            var list = so.FindProperty("whileShowing");
+            list.arraySize = whileShowing.Length;
+            for (int i = 0; i < whileShowing.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = whileShowing[i];
+            so.ApplyModifiedProperties();
         }
 
         // ---- UI helpers ------------------------------------------------------

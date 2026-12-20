@@ -241,7 +241,7 @@ GameObject:
   - component: {fileID: 5141087419304889925}
   - component: {fileID: 6281685142668279602}
   - component: {fileID: 9128983272450410398}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: WetWoolTuft
   m_TagString: Untagged
   m_Icon: {fileID: 0}

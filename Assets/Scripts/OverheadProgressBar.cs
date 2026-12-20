@@ -36,15 +36,16 @@ public class OverheadProgressBar : MonoBehaviour
 
     private static Sprite _whiteSprite;
 
-    /// <summary>Spawn a new bar GameObject that tracks <paramref name="target"/>.</summary>
-    public static OverheadProgressBar Create(string name, Transform target, Renderer sizeSource, float margin)
+    /// <summary>Spawn a new bar GameObject that tracks <paramref name="target"/>. <paramref name="size"/>
+    /// shrinks it for bars seen from close by.</summary>
+    public static OverheadProgressBar Create(string name, Transform target, Renderer sizeSource, float margin, float size = 1f)
     {
         var go = new GameObject(name);
-        var bar = go.AddComponent<OverheadProgressBar>();
+        var bar = go.AddComponent<OverheadProgressBar>();   // Awake builds it
         bar.target = target;
         bar.sizeSource = sizeSource;
         bar.margin = margin;
-        bar.Build();
+        bar.transform.localScale *= size;
         return bar;
     }
 

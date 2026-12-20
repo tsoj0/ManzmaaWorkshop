@@ -13,6 +13,8 @@ using UnityEngine;
 ///
 /// Tools > Manzmaa > Build Felting Area          — refuses if FeltingGroup already exists (delete it to rebuild;
 ///                                                 an existing WaterBottle is reused, not rebuilt).
+///                                                 This builds it on the ground: run Raise Felting Area
+///                                                 afterwards to put it on the table.
 /// Tools > Manzmaa > Use Selected As Water Bottle — swap the placeholder bottle for a real model.
 /// </summary>
 public static class FeltingSetup
