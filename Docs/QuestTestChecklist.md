@@ -26,6 +26,7 @@ Before you start:
 - [ ] The tutorial's pages and pointer work with both hands.
 - [ ] Manzmaa moves to the sheep only while you are looking away (she never pops in front of you).
 - [ ] Shearing works; the wool counter and stickers show.
+- [ ] Once the tutorial ends, the instruction strip says to shear with the clippers in your right hand, and it is readable when looking down at the sheep.
 - [ ] Leaving shearing: Manzmaa turns hopeful.
 - [ ] Frame rate stays at the target the whole time, also when you face the sheep and the door (see "Heavy parts", item 1).
 
@@ -33,6 +34,7 @@ Before you start:
 
 - [ ] Manzmaa is at the beating spot, hopeful.
 - [ ] Beating works; the good sticker shows at the end.
+- [ ] The instruction strip says to hit each clump with the sticks, and goes away once the last clump is beaten.
 - [ ] The old "the work is over, open the book" message does **not** appear (it is hidden on purpose).
 
 ## 4. Felting: every step reached while standing at the table edge
@@ -70,11 +72,12 @@ Write down your height and what felt right: ______
       outside the roof, steam rises from the pot and the tea set.
 - [ ] Inside, the rain sounds muffled, as if hitting the felt roof. Walk out of the door: it gets clearer again.
 - [ ] Manzmaa is inside and happy.
-- [ ] About 5 s later the big end **Restart** button appears.
+- [ ] About 5 s later the big end **Restart** button appears, with "Press Restart to begin again." on the strip below it (not covering it).
 - [ ] Pressing **Next** during the ending does nothing harmful.
 
 ## 6. Previous / Restart / Next everywhere
 
+- [ ] After every Previous / Restart, the strip shows the right instruction for the part you land in (nothing during the intro tutorial).
 - [ ] **Restart** after the end: back to the very start. The ger is bare, the sky clear, no rain or rain sound, no fire,
       Manzmaa worried at the frame, the felting table reset, you at the start spot, and the arrival plays again.
 - [ ] **Restart** during the ending (for example while the cover goes on): back to the start of felting, clear sky, bare ger, no rain.

@@ -70,6 +70,17 @@ public class ManzmaaFeedback : MonoBehaviour
     [TextArea]
     [SerializeField] private string beat3Subtitle = "Well done!";
 
+    [Header("Instructions (HUD subtitle)")]
+    [Tooltip("Shown when shearing starts (after the intro, or on Restart / Previous into shearing).")]
+    [TextArea]
+    [SerializeField] private string shearingInstruction = "Touch the sheep's wool with the clippers in your right hand to shear it.";
+    [Tooltip("Shown when beating starts. Cleared once every clump is beaten.")]
+    [TextArea]
+    [SerializeField] private string beatingInstruction = "Hit each wool clump with your sticks until its number reaches zero.";
+    [Tooltip("Shown with the big Restart button at the very end.")]
+    [TextArea]
+    [SerializeField] private string endInstruction = "Press Restart to begin again.";
+
     [Header("References")]
     [Tooltip("CenterEyeAnchor. The cue AudioSource is parented here so cues play head-centred.")]
     [SerializeField] private Transform centerEyeAnchor;
@@ -160,6 +171,7 @@ public class ManzmaaFeedback : MonoBehaviour
 
         ShowPersistentSticker(fightingSticker);
         PlayCue(shear1);
+        ShowShearingInstruction();
 
         // Off to the sheep, once the player isn't looking at her or the sheep spot.
         ManzmaaCharacter.Instance?.GoToWhenUnseen(ManzmaaCharacter.Spot.Sheep);
@@ -173,6 +185,7 @@ public class ManzmaaFeedback : MonoBehaviour
     {
         _tutorialHandled = true;
         ShowPersistentSticker(fightingSticker);
+        ShowShearingInstruction();   // a reload into a later phase replaces it with that phase's own
 
         // Already at the sheep (a reload into a later phase moves her on from there).
         ManzmaaCharacter.Instance?.GoTo(ManzmaaCharacter.Spot.Sheep);
@@ -188,6 +201,15 @@ public class ManzmaaFeedback : MonoBehaviour
         ShowPersistentSticker(fightingSticker);
         if (Beat1 != null)
             PlayCue(Beat1);
+        ShowInstruction(beatingInstruction);
+    }
+
+    /// <summary>The shearing instruction, only while shearing is the current phase.</summary>
+    private void ShowShearingInstruction()
+    {
+        var phases = PhaseManager.Instance;
+        if (phases == null || phases.Current == PhaseManager.Phase.Shearing)
+            ShowInstruction(shearingInstruction);
     }
 
     /// <summary>
@@ -280,6 +302,7 @@ public class ManzmaaFeedback : MonoBehaviour
         PhaseManager.Instance?.MarkFinished();   // the nav HUD's ↻ now restarts the whole experience
         if (nextStepButton != null) nextStepButton.SetActive(false);
         if (navPanel != null) navPanel.StayDocked();
+        ShowInstruction(endInstruction);
         if (restartButton == null) return;
         EnsureCanvasActive(restartButton);
         restartButton.gameObject.SetActive(true);
@@ -291,7 +314,7 @@ public class ManzmaaFeedback : MonoBehaviour
     /// HideSubtitle() clears it as the centred Restart appears (see EndAfterCue).</summary>
     private void ShowBeat3Subtitle()
     {
-        if (showBeat3Subtitle) SetSubtitle(beat3Subtitle);
+        SetSubtitle(showBeat3Subtitle ? beat3Subtitle : null);   // clears the beating instruction
     }
 
     /// <summary>Hide the Beat3 subtitle (called as the finale Restart takes centre stage).</summary>
