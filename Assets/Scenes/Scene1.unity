@@ -72388,25 +72388,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayProgression
   overcast:
-    sun: {r: 0.8, g: 0.85, b: 0.92, a: 1}
-    sunIntensity: 0.55
-    skyTint: {r: 0.42, g: 0.46, b: 0.52, a: 1}
-    skyExposure: 0.95
+    sun: {r: 0.72, g: 0.77, b: 0.86, a: 1}
+    sunIntensity: 0.35
+    skyTint: {r: 0.3, g: 0.33, b: 0.38, a: 1}
+    skyExposure: 0.65
     sunSize: 0
     atmosphere: 0.7
-    fog: {r: 0.55, g: 0.59, b: 0.63, a: 1}
+    fog: {r: 0.38, g: 0.41, b: 0.45, a: 1}
     fogEnd: 150
-    ambientSky: {r: 0.58, g: 0.62, b: 0.68, a: 1}
-    ambientEquator: {r: 0.62, g: 0.64, b: 0.66, a: 1}
-    ambientGround: {r: 0.46, g: 0.54, b: 0.5, a: 1}
-    clouds: {r: 0.58, g: 0.6, b: 0.64, a: 1}
-    skyDome: {r: 0.5, g: 0.53, b: 0.57, a: 1}
+    ambientSky: {r: 0.42, g: 0.45, b: 0.51, a: 1}
+    ambientEquator: {r: 0.45, g: 0.47, b: 0.5, a: 1}
+    ambientGround: {r: 0.33, g: 0.38, b: 0.36, a: 1}
+    clouds: {r: 0.42, g: 0.44, b: 0.48, a: 1}
+    skyDome: {r: 0.32, g: 0.34, b: 0.38, a: 1}
   secondsPerStage: 6
   followFelting: 1
   skyDomeShader: {fileID: 4800000, guid: 572b70c40eb501c46a0552d3446230c7, type: 3}
   skyDomeCover: 0.9
   clouds: {fileID: 4954299660869282317}
-  cloudGrowth: 1.1
+  cloudGrowth: 1.5
+  keepCloudBottoms: 1
   cloudDrop: 0
   cloudDrift: 0.2
   overhead: {fileID: 1181817358}

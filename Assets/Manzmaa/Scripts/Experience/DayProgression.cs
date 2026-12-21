@@ -29,12 +29,12 @@ public class DayProgression : MonoBehaviour
     [Header("Overcast (the last stage)")]
     [SerializeField] private Mood overcast = new Mood
     {
-        sun = new Color(0.80f, 0.85f, 0.92f), sunIntensity = 0.55f,
-        skyTint = new Color(0.42f, 0.46f, 0.52f), skyExposure = 0.95f, sunSize = 0f, atmosphere = 0.7f,
-        fog = new Color(0.55f, 0.59f, 0.63f), fogEnd = 150f,
-        ambientSky = new Color(0.58f, 0.62f, 0.68f), ambientEquator = new Color(0.62f, 0.64f, 0.66f), ambientGround = new Color(0.46f, 0.54f, 0.50f),
-        clouds = new Color(0.58f, 0.60f, 0.64f),
-        skyDome = new Color(0.50f, 0.53f, 0.57f),
+        sun = new Color(0.72f, 0.77f, 0.86f), sunIntensity = 0.35f,
+        skyTint = new Color(0.30f, 0.33f, 0.38f), skyExposure = 0.65f, sunSize = 0f, atmosphere = 0.7f,
+        fog = new Color(0.38f, 0.41f, 0.45f), fogEnd = 150f,
+        ambientSky = new Color(0.42f, 0.45f, 0.51f), ambientEquator = new Color(0.45f, 0.47f, 0.50f), ambientGround = new Color(0.33f, 0.38f, 0.36f),
+        clouds = new Color(0.42f, 0.44f, 0.48f),
+        skyDome = new Color(0.32f, 0.34f, 0.38f),
     };
 
     [Header("Stages")]
@@ -53,7 +53,9 @@ public class DayProgression : MonoBehaviour
     [Tooltip("The parent of the clouds.")]
     [SerializeField] private Transform clouds;
     [Tooltip("How much bigger the clouds are when overcast.")]
-    [SerializeField, Min(1f)] private float cloudGrowth = 1.1f;
+    [SerializeField, Min(1f)] private float cloudGrowth = 1.5f;
+    [Tooltip("Raise each cloud as it grows, so its underside stays as high as it was (bigger, never lower).")]
+    [SerializeField] private bool keepCloudBottoms = true;
     [Tooltip("How many metres lower the clouds are when overcast.")]
     [SerializeField, Min(0f)] private float cloudDrop = 0f;
     [Tooltip("Share of the way every cloud drifts towards the ger.")]
@@ -86,7 +88,7 @@ public class DayProgression : MonoBehaviour
     private float _drift;   // metres the wind has carried the clouds since the scene started
     private static readonly int ZenithId = Shader.PropertyToID("_Zenith"), HorizonId = Shader.PropertyToID("_Horizon"), AmountId = Shader.PropertyToID("_Amount");
 
-    private struct Cloud { public Transform t; public Vector3 pos, scale, to; }
+    private struct Cloud { public Transform t; public Vector3 pos, scale, to; public float below; }   // below: pivot to underside, at its own size
     private readonly List<Cloud> _clouds = new List<Cloud>();
     private readonly List<Material> _cloudMaterials = new List<Material>();
 
@@ -164,9 +166,24 @@ public class DayProgression : MonoBehaviour
             p += wind * (wrapped - Vector3.Dot(p - centre, wind));
             float edge = 1f - Mathf.Abs(wrapped) / windReach;                    // 0 at either end
             float size = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(edge / windFade));
+            float growth = Mathf.Lerp(1f, cloudGrowth, t);
+            if (keepCloudBottoms) p.y += c.below * (growth - 1f);
             c.t.position = p;
-            c.t.localScale = c.scale * (Mathf.Lerp(1f, cloudGrowth, t) * Mathf.Max(size, 0.001f));
+            c.t.localScale = c.scale * (growth * Mathf.Max(size, 0.001f));
         }
+    }
+
+    /// <summary>How far the cloud's underside is below its pivot, at its own size.</summary>
+    private static float Below(Transform cloud)
+    {
+        bool any = false;
+        float bottom = 0f;
+        foreach (Renderer r in cloud.GetComponentsInChildren<Renderer>(true))
+        {
+            bottom = any ? Mathf.Min(bottom, r.bounds.min.y) : r.bounds.min.y;
+            any = true;
+        }
+        return any ? Mathf.Max(0f, cloud.position.y - bottom) : 0f;
     }
 
     // ---- Clouds -------------------------------------------------------------------
@@ -191,7 +208,7 @@ public class DayProgression : MonoBehaviour
                 to.y = c.position.y;
             }
             to.y -= cloudDrop;
-            _clouds.Add(new Cloud { t = c, pos = c.position, scale = c.localScale, to = to });
+            _clouds.Add(new Cloud { t = c, pos = c.position, scale = c.localScale, to = to, below = Below(c) });
 
             // Tint a copy of the material, so nothing else that shares it changes.
             foreach (Renderer r in c.GetComponentsInChildren<Renderer>())
