@@ -63,6 +63,14 @@ public class DayProgression : MonoBehaviour
     [SerializeField, Min(0)] private int cloudsOverhead = 3;
     [Tooltip("How far apart the clouds overhead are, in metres.")]
     [SerializeField, Min(0f)] private float overheadSpread = 9f;
+    [Tooltip("The wind: the way the clouds drift, all the time (y is ignored).")]
+    [SerializeField] private Vector3 windDirection = new Vector3(1f, 0f, 0.35f);
+    [Tooltip("How fast the clouds drift, in metres per second. 0 = still.")]
+    [SerializeField, Min(0f)] private float windSpeed = 0.6f;
+    [Tooltip("Clouds drift this far past the ger (along the wind), shrink away, and come back on the other side, small and growing.")]
+    [SerializeField, Min(20f)] private float windReach = 150f;
+    [Tooltip("Share of the way near each end where a cloud shrinks away or grows back.")]
+    [SerializeField, Range(0.05f, 0.5f)] private float windFade = 0.2f;
 
     /// <summary>0 = clear, 1 = overcast. Where the weather is now (it moves towards <see cref="Target"/>).</summary>
     public float Cloudiness { get; private set; }
@@ -75,6 +83,7 @@ public class DayProgression : MonoBehaviour
     private int _stage = -1;
     private Renderer _dome;
     private Material _domeMaterial;
+    private float _drift;   // metres the wind has carried the clouds since the scene started
     private static readonly int ZenithId = Shader.PropertyToID("_Zenith"), HorizonId = Shader.PropertyToID("_Horizon"), AmountId = Shader.PropertyToID("_Amount");
 
     private struct Cloud { public Transform t; public Vector3 pos, scale, to; }
@@ -128,9 +137,36 @@ public class DayProgression : MonoBehaviour
             }
         }
 
-        if (Cloudiness == Target) return;
-        Cloudiness = Mathf.MoveTowards(Cloudiness, Target, Time.deltaTime / (secondsPerStage * 8f));
-        Apply(Cloudiness);
+        _drift += windSpeed * Time.deltaTime;
+        if (Cloudiness != Target)
+        {
+            Cloudiness = Mathf.MoveTowards(Cloudiness, Target, Time.deltaTime / (secondsPerStage * 8f));
+            Apply(Cloudiness);
+        }
+        else MoveClouds(Mathf.SmoothStep(0f, 1f, Cloudiness));
+    }
+
+    /// <summary>Where each cloud is: between its clear and overcast place, carried along by the wind.
+    /// A cloud that drifts past the far end shrinks away and comes back from the near end, so the
+    /// sky keeps moving one way without a jump.</summary>
+    private void MoveClouds(float t)
+    {
+        Vector3 wind = new Vector3(windDirection.x, 0f, windDirection.z);
+        wind = wind.sqrMagnitude > 1e-6f ? wind.normalized : Vector3.right;
+        Vector3 centre = overhead != null ? overhead.position : (clouds != null ? clouds.position : Vector3.zero);
+        float span = windReach * 2f;
+        foreach (Cloud c in _clouds)
+        {
+            if (c.t == null) continue;
+            Vector3 p = Vector3.Lerp(c.pos, c.to, t);
+            float along = Vector3.Dot(p - centre, wind) + _drift;
+            float wrapped = Mathf.Repeat(along + windReach, span) - windReach;   // -reach .. reach
+            p += wind * (wrapped - Vector3.Dot(p - centre, wind));
+            float edge = 1f - Mathf.Abs(wrapped) / windReach;                    // 0 at either end
+            float size = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(edge / windFade));
+            c.t.position = p;
+            c.t.localScale = c.scale * (Mathf.Lerp(1f, cloudGrowth, t) * Mathf.Max(size, 0.001f));
+        }
     }
 
     // ---- Clouds -------------------------------------------------------------------
@@ -237,12 +273,7 @@ public class DayProgression : MonoBehaviour
         RenderSettings.ambientEquatorColor = m.ambientEquator;
         RenderSettings.ambientGroundColor = m.ambientGround;
 
-        foreach (Cloud c in _clouds)
-        {
-            if (c.t == null) continue;
-            c.t.position = Vector3.Lerp(c.pos, c.to, t);
-            c.t.localScale = c.scale * Mathf.Lerp(1f, cloudGrowth, t);
-        }
+        MoveClouds(t);
         if (_dome != null)
         {
             float cover = t * skyDomeCover;
