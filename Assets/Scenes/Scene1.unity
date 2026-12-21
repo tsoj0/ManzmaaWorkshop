@@ -2861,8 +2861,8 @@ MonoBehaviour:
   soakedShade: 0.6
   rollWaterSeconds: 4
   rollWaterRadius: 0.35
-  soakText: 'First wet the old felt: tip the water bottle in your hand over it until the bar is full. Then you can lay the wool.'
-  placeText: Take wool from the basket and lay one piece flat in every square of the wet felt.
+  soakText: 'Now wet the wool: tip the water bottle over it until the bar is full.'
+  placeText: Take wool from the basket and lay one piece flat in every square of the felt.
   rollText: Grab the rod on the edge of the felt and push it away to roll the old and new felt together.
   rollWaterText: Pour water over the roll to lock the wool fibres together.
   wrapText: Protect the roll. Grab the handle and pull to wrap it in animal hide.

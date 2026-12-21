@@ -2,9 +2,9 @@ using UnityEngine;
 using Oculus.Interaction.Locomotion;
 
 /// <summary>
-/// Runs the Felting phase, which follows Beating, in the traditional Mongolian order: soak the quilt
-/// (the old "mother felt"), lay the beaten wool flat on it one square at a time, roll the quilt up
-/// around the rod with the wool inside, pour water over the roll to bind the fibres, wrap the roll in
+/// Runs the Felting phase, which follows Beating, in the traditional Mongolian order: lay the beaten
+/// wool flat on the quilt (the old "mother felt") one square at a time, wet the wool, roll the quilt
+/// up around the rod with the wool inside, pour water over the roll to bind the fibres, wrap the roll in
 /// animal hide, drag it along the ground to press the wool into dense felt, then unroll the quilt
 /// and fold the new felt twice.
 ///
@@ -14,13 +14,13 @@ using Oculus.Interaction.Locomotion;
 ///
 /// Lives on the root of the felting area (table, quilt, wool basket, roll rod), which stays where it
 /// was placed in the scene. PhaseManager calls Begin() under the black fade, which teleports the
-/// player to PlayerStart (the table's near edge, facing it) and starts soaking.
+/// player to PlayerStart (the table's near edge, facing it) and starts laying the wool.
 /// Each step shows its instruction on the HUD subtitle and its own progress bar over the quilt;
 /// when the new felt has been folded, ManzmaaFeedback.FinishFelting() ends the experience.
 /// </summary>
 public class FeltingSequence : MonoBehaviour
 {
-    public enum Step { Idle, Soaking, Placing, Rolling, WateringRoll, Wrapping, Dragging, Unrolling, Folding, Done }
+    public enum Step { Idle, Placing, Soaking, Rolling, WateringRoll, Wrapping, Dragging, Unrolling, Folding, Done }
 
     [Header("Parts")]
     [Tooltip("The raised table. Its Height is the one value that sets how high the work area is.")]
@@ -95,8 +95,8 @@ public class FeltingSequence : MonoBehaviour
     [SerializeField] private float rollWaterRadius = 0.5f;
 
     [Header("Instructions (HUD subtitle)")]
-    [TextArea] [SerializeField] private string soakText = "First wet the old felt: tip the water bottle in your hand over it until the bar is full. Then you can lay the wool.";
-    [TextArea] [SerializeField] private string placeText = "Take wool from the basket and lay one piece flat in every square of the wet felt.";
+    [TextArea] [SerializeField] private string soakText = "Now wet the wool: tip the water bottle over it until the bar is full.";
+    [TextArea] [SerializeField] private string placeText = "Take wool from the basket and lay one piece flat in every square of the felt.";
     [TextArea] [SerializeField] private string rollText = "Grab the rod on the edge of the felt and push it away to roll the old and new felt together.";
     [TextArea] [SerializeField] private string rollWaterText = "Pour water over the roll to lock the wool fibres together.";
     [TextArea] [SerializeField] private string wrapText = "Protect the roll. Grab the handle and pull to wrap it in animal hide.";
@@ -141,7 +141,7 @@ public class FeltingSequence : MonoBehaviour
     /// <summary>The finished felt sheet, once it exists (GerEnding lifts it away).</summary>
     public Transform FeltSheet => _felt;
 
-    /// <summary>Which of the 9 felting steps is on: 1 soak … 8 first fold, 9 second fold.
+    /// <summary>Which of the 9 felting steps is on: 1 lay wool, 2 wet it … 8 first fold, 9 second fold.
     /// 0 before felting begins, 10 once the felt is finished.</summary>
     public int StepNumber
     {
@@ -152,7 +152,7 @@ public class FeltingSequence : MonoBehaviour
                 case Step.Idle:    return 0;
                 case Step.Folding: return 8 + Mathf.Min(_fold, 1);
                 case Step.Done:    return 10;
-                default:           return (int)Current;   // Soaking 1 … Unrolling 7
+                default:           return (int)Current;   // Placing 1, Soaking 2 … Unrolling 7
             }
         }
     }
@@ -168,10 +168,9 @@ public class FeltingSequence : MonoBehaviour
         if (rollHandle != null) rollHandle.gameObject.SetActive(false);
         if (pullHandle != null) pullHandle.gameObject.SetActive(false);
 
-        // Out from the start, so the player can see what's coming while the quilt is soaked.
         grid.ShowGrid(true);
         supply.Begin();
-        StartSoaking();
+        StartPlacing();
     }
 
     /// <summary>Complete the current step as if the player had done it (the HUD's Next Step button).</summary>
@@ -180,8 +179,8 @@ public class FeltingSequence : MonoBehaviour
         if (_changingSpot) return;
         switch (Current)
         {
-            case Step.Soaking:      StartPlacing(); break;
             case Step.Placing:      supply.PlaceRemaining(); break;
+            case Step.Soaking:      FinishSoaking(); break;
             case Step.Rolling:      rollHandle.FinishNow(); break;
             case Step.WateringRoll: StartWrapping(); break;
             case Step.Wrapping:
@@ -193,50 +192,56 @@ public class FeltingSequence : MonoBehaviour
 
     // ---- Steps --------------------------------------------------------------
 
-    private void StartSoaking()
-    {
-        if (waterBottle == null) { StartPlacing(); return; }
-
-        Current = Step.Soaking;
-        _quilt = roller.GetComponentInChildren<SkinnedMeshRenderer>().material;
-        _dryQuilt = _quilt.color;
-        StartPouring(soakText);
-    }
-
     private void StartPlacing()
     {
         Current = Step.Placing;
         if (waterBottle != null) waterBottle.gameObject.SetActive(false);
 
         grid.onWoolPlaced.AddListener(OnWoolPlaced);
-        grid.onAllCellsFilled.AddListener(StartRolling);
-
-        // The wool is already out, so some may have been laid down while the quilt was soaking.
-        foreach (var wool in grid.PlacedWool) wool.Soak();
+        grid.onAllCellsFilled.AddListener(StartSoaking);
 
         NewBar();
         _bar.SetValue((float)grid.FilledCount / grid.CellCount, $"{grid.FilledCount}/{grid.CellCount}");
         ManzmaaFeedback.Instance?.ShowInstruction(placeText);
 
-        if (grid.AllFilled) StartRolling();
+        if (grid.AllFilled) StartSoaking();
     }
 
     private void OnWoolPlaced(Vector2Int cell)
     {
-        // The quilt is already wet, so each tuft soaks up water and settles flat as it's laid down.
-        foreach (var wool in grid.PlacedWool) wool.Soak();
-
+        // The wool stays dry and fluffy until it's wetted in the next step.
         if (_bar != null) _bar.SetValue((float)grid.FilledCount / grid.CellCount, $"{grid.FilledCount}/{grid.CellCount}");
+    }
+
+    /// <summary>All the wool is laid: pour water over it. The quilt darkens and the wool settles flat
+    /// as the bar fills (faster where the stream lands).</summary>
+    private void StartSoaking()
+    {
+        if (Current != Step.Placing) return;
+        grid.onWoolPlaced.RemoveListener(OnWoolPlaced);
+        grid.onAllCellsFilled.RemoveListener(StartSoaking);
+        grid.ShowGrid(false);
+        supply.End();
+
+        Current = Step.Soaking;
+        _quilt = roller.GetComponentInChildren<SkinnedMeshRenderer>().material;
+        _dryQuilt = _quilt.color;
+        if (waterBottle == null) { FinishSoaking(); return; }
+        StartPouring(soakText);
+    }
+
+    private void FinishSoaking()
+    {
+        if (Current != Step.Soaking) return;
+        if (_quilt != null) _quilt.color = Color.Lerp(_dryQuilt, Color.black, 1f - soakedShade);
+        if (waterBottle != null) waterBottle.gameObject.SetActive(false);
+        StartRolling();
     }
 
     private void StartRolling()
     {
-        if (Current != Step.Placing) return;
+        if (Current != Step.Soaking) return;
         Current = Step.Rolling;
-        grid.onWoolPlaced.RemoveListener(OnWoolPlaced);
-        grid.onAllCellsFilled.RemoveListener(StartRolling);
-        grid.ShowGrid(false);
-        supply.End();
 
         // The last tuft may still be settling; the wool must be flat before it's skinned to the quilt.
         foreach (var wool in grid.PlacedWool) wool.SetWetnessImmediate(1f);
@@ -365,7 +370,9 @@ public class FeltingSequence : MonoBehaviour
         {
             bool soaked = Pour(StreamOnQuilt(), soakSeconds);
             _quilt.color = Color.Lerp(_dryQuilt, Color.black, _poured * (1f - soakedShade));
-            if (soaked) StartPlacing();
+            foreach (var wool in grid.PlacedWool)   // all of it settles as the bar fills
+                if (wool.Wetness < _poured) wool.SetWetness(_poured);
+            if (soaked) FinishSoaking();
         }
         else if (Current == Step.Rolling)
         {

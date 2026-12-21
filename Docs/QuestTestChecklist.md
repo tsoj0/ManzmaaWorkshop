@@ -41,8 +41,8 @@ Stand where the felting start puts you, at the near edge of the table. Don't ste
 For each step, tick it if you could do it **without bending down to the floor, kneeling, or touching anything real**.
 
 - [ ] The table is at a comfortable working height (0.8 m by default). If not, note the height that would suit you.
-- [ ] 1 Soak: the water bottle is in reach and pours onto the quilt.
-- [ ] 2 Lay wool: every one of the 9 squares, including the far row, can be filled; the wool snaps easily into the nearest free square.
+- [ ] 1 Lay wool: every one of the 9 squares, including the far row, can be filled; the wool snaps easily into the nearest free square. It stays dry and fluffy.
+- [ ] 2 Wet the wool: the water bottle is in reach and pours over the wool; the wool flattens as the bar fills.
 - [ ] 3 Roll: the rod is in reach and finishes rolling by itself part-way.
 - [ ] 4 Water the roll: the bottle reaches the roll.
 - [ ] 5 Wrap: the wrap handle is above the table edge, not on the surface.
