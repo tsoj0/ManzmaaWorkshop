@@ -251,6 +251,7 @@ public class FeltingSequence : MonoBehaviour
         if (pullHandle == null || dragStart == null || dragEnd == null) { Finish(); return; }
 
         Current = Step.Wrapping;
+        ManzmaaStoryHooks.Instance?.Tell(ManzmaaStoryHooks.Moment.MidFelting);   // step 5 of 9
         if (waterBottle != null) waterBottle.gameObject.SetActive(false);
 
         BuildHide();

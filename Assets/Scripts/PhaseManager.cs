@@ -225,6 +225,16 @@ public class PhaseManager : MonoBehaviour
 
     private IEnumerator TransitionRoutine(Phase next)
     {
+        // The live end of a phase (not a reload): Manzmaa's moment. After shearing she brightens as
+        // the view goes dark; ApplyPhaseChange puts her at the next spot under black.
+        if (Current == Phase.Shearing)
+        {
+            ManzmaaCharacter.Instance?.SetMood(ManzmaaCharacter.Mood.Hopeful);
+            ManzmaaStoryHooks.Instance?.Tell(ManzmaaStoryHooks.Moment.AfterShearing);
+        }
+        else if (Current == Phase.Beating)
+            ManzmaaStoryHooks.Instance?.Tell(ManzmaaStoryHooks.Moment.AfterBeating);
+
         OVRScreenFade fade = GetOrAddScreenFade();
         if (fade != null)
         {
@@ -260,6 +270,14 @@ public class PhaseManager : MonoBehaviour
         }
         SetGroupActive(GroupFor(next), true);
         Current = next;
+
+        // Under black or at load (Restart / Previous), so Manzmaa can change place unseen.
+        ManzmaaCharacter manzmaa = ManzmaaCharacter.Instance;
+        if (manzmaa != null)
+        {
+            manzmaa.SetMood(ManzmaaCharacter.Mood.Hopeful, true);
+            manzmaa.GoTo(next == Phase.Beating ? ManzmaaCharacter.Spot.Beating : ManzmaaCharacter.Spot.Felting);
+        }
 
         if (next == Phase.Beating && runIntro)
             ManzmaaFeedback.Instance?.StartBeating();  // fighting sticker + Beat1 intro cue

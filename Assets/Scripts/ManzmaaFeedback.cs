@@ -160,6 +160,9 @@ public class ManzmaaFeedback : MonoBehaviour
 
         ShowPersistentSticker(fightingSticker);
         PlayCue(shear1);
+
+        // Off to the sheep, once the player isn't looking at her or the sheep spot.
+        ManzmaaCharacter.Instance?.GoToWhenUnseen(ManzmaaCharacter.Spot.Sheep);
     }
 
     /// <summary>
@@ -170,6 +173,9 @@ public class ManzmaaFeedback : MonoBehaviour
     {
         _tutorialHandled = true;
         ShowPersistentSticker(fightingSticker);
+
+        // Already at the sheep (a reload into a later phase moves her on from there).
+        ManzmaaCharacter.Instance?.GoTo(ManzmaaCharacter.Spot.Sheep);
     }
 
     /// <summary>
@@ -218,6 +224,7 @@ public class ManzmaaFeedback : MonoBehaviour
         {
             beatingMilestoneFired = true;
             PlayCue(Beat3);                       // every clump beaten -> Beat3 cue
+            ShowTransientSticker(goodSticker, goodStickerDuration);
             ShowBeat3Subtitle();                  // Beat3 subtitle on the HUD
             IdleGlowController.StopAllGlowing();   // stop the clumps glowing/hinting
 
@@ -244,6 +251,8 @@ public class ManzmaaFeedback : MonoBehaviour
         if (nextStepButton != null) nextStepButton.SetActive(false);
         PlayCue(feltingDoneCue);
         ShowTransientSticker(goodSticker, goodStickerDuration);
+        ManzmaaCharacter.Instance?.SetMood(ManzmaaCharacter.Mood.Happy);
+        ManzmaaStoryHooks.Instance?.Tell(ManzmaaStoryHooks.Moment.FeltReady);
         ShowInstruction(feltingDoneSubtitle);
         StartCoroutine(EndAfter(feltingDoneCue != null ? feltingDoneCue.length : feltingDoneHold));
     }
