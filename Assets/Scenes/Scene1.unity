@@ -65380,6 +65380,75 @@ MonoBehaviour:
   _kinematicWhileSelected: 1
   _throwWhenUnselected: 1
   _forceKinematicDisabled: 0
+--- !u!1 &852647941
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 852647943}
+  - component: {fileID: 852647942}
+  m_Layer: 0
+  m_Name: DayProgression
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &852647942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 852647941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc43cd38f3958af49b1b4166fe22acc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DayProgression
+  overcast:
+    sun: {r: 0.8, g: 0.85, b: 0.92, a: 1}
+    sunIntensity: 0.55
+    skyTint: {r: 0.42, g: 0.46, b: 0.52, a: 1}
+    skyExposure: 0.95
+    sunSize: 0
+    atmosphere: 0.7
+    fog: {r: 0.55, g: 0.59, b: 0.63, a: 1}
+    fogEnd: 150
+    ambientSky: {r: 0.58, g: 0.62, b: 0.68, a: 1}
+    ambientEquator: {r: 0.62, g: 0.64, b: 0.66, a: 1}
+    ambientGround: {r: 0.46, g: 0.54, b: 0.5, a: 1}
+    clouds: {r: 0.58, g: 0.6, b: 0.64, a: 1}
+    skyDome: {r: 0.5, g: 0.53, b: 0.57, a: 1}
+  secondsPerStage: 6
+  followFelting: 1
+  skyDomeShader: {fileID: 4800000, guid: 572b70c40eb501c46a0552d3446230c7, type: 3}
+  skyDomeCover: 0.9
+  clouds: {fileID: 4954299660869282317}
+  cloudGrowth: 1.6
+  cloudDrop: 6
+  cloudDrift: 0.2
+  overhead: {fileID: 1181817358}
+  cloudsOverhead: 3
+  overheadSpread: 9
+--- !u!4 &852647943
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 852647941}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &853661583
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -169083,4 +169152,5 @@ SceneRoots:
   - {fileID: 1557864462}
   - {fileID: 435122538}
   - {fileID: 1747537074}
+  - {fileID: 852647943}
   - {fileID: 1930992521}

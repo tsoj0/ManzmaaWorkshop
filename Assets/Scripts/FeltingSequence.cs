@@ -138,6 +138,22 @@ public class FeltingSequence : MonoBehaviour
     private Transform _foldEdge;  // the edge the handle holds during the current fold
     private int _fold;            // 0 = first fold, 1 = second fold
 
+    /// <summary>Which of the 9 felting steps is on: 1 soak … 8 first fold, 9 second fold.
+    /// 0 before felting begins, 10 once the felt is finished.</summary>
+    public int StepNumber
+    {
+        get
+        {
+            switch (Current)
+            {
+                case Step.Idle:    return 0;
+                case Step.Folding: return 8 + Mathf.Min(_fold, 1);
+                case Step.Done:    return 10;
+                default:           return (int)Current;   // Soaking 1 … Unrolling 7
+            }
+        }
+    }
+
     /// <summary>Start the felting phase. Safe to call once; later calls are ignored.</summary>
     public void Begin()
     {
