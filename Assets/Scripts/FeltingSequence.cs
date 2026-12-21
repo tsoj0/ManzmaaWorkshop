@@ -138,6 +138,9 @@ public class FeltingSequence : MonoBehaviour
     private Transform _foldEdge;  // the edge the handle holds during the current fold
     private int _fold;            // 0 = first fold, 1 = second fold
 
+    /// <summary>The finished felt sheet, once it exists (GerEnding lifts it away).</summary>
+    public Transform FeltSheet => _felt;
+
     /// <summary>Which of the 9 felting steps is on: 1 soak … 8 first fold, 9 second fold.
     /// 0 before felting begins, 10 once the felt is finished.</summary>
     public int StepNumber
@@ -623,8 +626,8 @@ public class FeltingSequence : MonoBehaviour
         return Mathf.Max(lowest, eyes - distance * Mathf.Tan(barAngle * Mathf.Deg2Rad) - to.y);
     }
 
-    /// <summary>Teleport the player's feet to <paramref name="spot"/>, facing the way it faces.</summary>
-    private void MovePlayerTo(Transform spot)
+    /// <summary>Teleport the player's feet to <paramref name="spot"/>, facing the way it faces. (Also used by GerEnding.)</summary>
+    public static void MovePlayerTo(Transform spot)
     {
         var pose = new Pose(spot.position, Quaternion.Euler(0f, spot.eulerAngles.y, 0f));
 

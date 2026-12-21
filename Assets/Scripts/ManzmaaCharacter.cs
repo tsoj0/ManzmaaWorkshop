@@ -22,7 +22,7 @@ public class ManzmaaCharacter : MonoBehaviour
     public static ManzmaaCharacter Instance { get; private set; }
 
     public enum Mood { Worried, Hopeful, Happy }
-    public enum Spot { Arrival, Sheep, Beating, Felting, Inside }
+    public enum Spot { Arrival, Sheep, Beating, Felting, Inside, Door }
 
     [Serializable]
     public class BoneTurn

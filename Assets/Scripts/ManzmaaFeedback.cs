@@ -254,7 +254,12 @@ public class ManzmaaFeedback : MonoBehaviour
         ManzmaaCharacter.Instance?.SetMood(ManzmaaCharacter.Mood.Happy);
         ManzmaaStoryHooks.Instance?.Tell(ManzmaaStoryHooks.Moment.FeltReady);
         ShowInstruction(feltingDoneSubtitle);
-        StartCoroutine(EndAfter(feltingDoneCue != null ? feltingDoneCue.length : feltingDoneHold));
+
+        // The ending (ger covered, rain, inside by the fire) runs first; the Restart button comes after.
+        if (GerEnding.Instance != null)
+            GerEnding.Instance.Play(() => { HideSubtitle(); ShowEndRestart(); });
+        else
+            StartCoroutine(EndAfter(feltingDoneCue != null ? feltingDoneCue.length : feltingDoneHold));
     }
 
     /// <summary>Half the shearing goal: shear2 plays once this many patches have landed. Read from the
