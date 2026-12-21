@@ -79283,8 +79283,8 @@ MonoBehaviour:
   skyDomeShader: {fileID: 4800000, guid: 572b70c40eb501c46a0552d3446230c7, type: 3}
   skyDomeCover: 0.9
   clouds: {fileID: 4954299660869282317}
-  cloudGrowth: 1.6
-  cloudDrop: 6
+  cloudGrowth: 1.1
+  cloudDrop: 0
   cloudDrift: 0.2
   overhead: {fileID: 1181817358}
   cloudsOverhead: 3
@@ -183742,7 +183742,7 @@ Transform:
   m_GameObject: {fileID: 5731646253905998007}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.3730168, y: 19.52, z: -11.433429}
+  m_LocalPosition: {x: -2.3730168, y: 30, z: -11.433429}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

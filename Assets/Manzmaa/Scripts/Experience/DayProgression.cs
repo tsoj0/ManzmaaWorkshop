@@ -53,9 +53,9 @@ public class DayProgression : MonoBehaviour
     [Tooltip("The parent of the clouds.")]
     [SerializeField] private Transform clouds;
     [Tooltip("How much bigger the clouds are when overcast.")]
-    [SerializeField, Min(1f)] private float cloudGrowth = 1.6f;
+    [SerializeField, Min(1f)] private float cloudGrowth = 1.1f;
     [Tooltip("How many metres lower the clouds are when overcast.")]
-    [SerializeField, Min(0f)] private float cloudDrop = 6f;
+    [SerializeField, Min(0f)] private float cloudDrop = 0f;
     [Tooltip("Share of the way every cloud drifts towards the ger.")]
     [SerializeField, Range(0f, 0.6f)] private float cloudDrift = 0.2f;
     [Tooltip("Where the nearest clouds gather overhead, so they're seen through the bare roof.")]
