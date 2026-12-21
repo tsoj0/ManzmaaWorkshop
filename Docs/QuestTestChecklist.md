@@ -55,7 +55,7 @@ For each step, tick it if you could do it **without bending down to the floor, k
 - [ ] 8 First fold: the fold edge is easy to grab (it sits above the felt), and the fold finishes by itself part-way.
 - [ ] 9 Second fold: same as the first.
 - [ ] The instruction text for each step shows above the table, readable when looking down.
-- [ ] The sky clouds over a little with each step: clear at step 1, dark grey by step 9, the clouds growing to 1.5x but never coming lower.
+- [ ] The sky clouds over a little with each step: clear at step 1, dark grey by step 9, the clouds growing to 1.5x and coming down 20% lower (the lowest about 14 m up).
 - [ ] Manzmaa stays out of the way (at least about 1 m from anything you need to grab).
 
 Height note: the table height is **Height** on the `FeltingTable` component (0.8 m). **Fit To Player** sets it from your eye height instead.

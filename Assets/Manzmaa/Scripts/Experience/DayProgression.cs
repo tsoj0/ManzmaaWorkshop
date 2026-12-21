@@ -56,6 +56,8 @@ public class DayProgression : MonoBehaviour
     [SerializeField, Min(1f)] private float cloudGrowth = 1.5f;
     [Tooltip("Raise each cloud as it grows, so its underside stays as high as it was (bigger, never lower).")]
     [SerializeField] private bool keepCloudBottoms = true;
+    [Tooltip("Share of their height above the ground the clouds' undersides come down by when overcast (0.2 = 20% lower).")]
+    [SerializeField, Range(0f, 0.5f)] private float cloudLower = 0.2f;
     [Tooltip("How many metres lower the clouds are when overcast.")]
     [SerializeField, Min(0f)] private float cloudDrop = 0f;
     [Tooltip("Share of the way every cloud drifts towards the ger.")]
@@ -157,6 +159,7 @@ public class DayProgression : MonoBehaviour
         wind = wind.sqrMagnitude > 1e-6f ? wind.normalized : Vector3.right;
         Vector3 centre = overhead != null ? overhead.position : (clouds != null ? clouds.position : Vector3.zero);
         float span = windReach * 2f;
+        float ground = overhead != null ? overhead.position.y : 0f;
         foreach (Cloud c in _clouds)
         {
             if (c.t == null) continue;
@@ -168,6 +171,12 @@ public class DayProgression : MonoBehaviour
             float size = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(edge / windFade));
             float growth = Mathf.Lerp(1f, cloudGrowth, t);
             if (keepCloudBottoms) p.y += c.below * (growth - 1f);
+            if (cloudLower > 0f)
+            {
+                // Bring the underside down by a share of its height above the ground.
+                float underside = p.y - c.below * growth;
+                p.y -= (underside - ground) * cloudLower * t;
+            }
             c.t.position = p;
             c.t.localScale = c.scale * (growth * Mathf.Max(size, 0.001f));
         }
