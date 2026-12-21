@@ -68,6 +68,9 @@ public class PhaseManager : MonoBehaviour
 
     /// <summary>TutorialSequence asks this once at start: true if the scene was reloaded into a phase,
     /// so the intro is skipped.</summary>
+    /// <summary>True while loading into a phase (◀ / ↻), so the intro won't run. Doesn't consume it.</summary>
+    public static bool WillSkipIntro => _skipTutorialOnLoad;
+
     public static bool ConsumeSkipTutorial()
     {
         bool skip = _skipTutorialOnLoad;

@@ -94,6 +94,8 @@ public class ManzmaaCharacter : MonoBehaviour
     private Quaternion[] _rest = new Quaternion[0];
     private SkinnedMeshRenderer[] _skins = new SkinnedMeshRenderer[0];
     private Vector2 _headTurn;       // yaw, pitch
+    private Vector3? _lookPoint;     // set by LookAt
+    private bool _lookAtPlayer;      // set by LookAtPlayer
     private PlayableGraph _graph;
     private AnimationMixerPlayable _mixer;
 
@@ -143,7 +145,17 @@ public class ManzmaaCharacter : MonoBehaviour
         CurrentSpot = spot;
         transform.SetPositionAndRotation(at.position, Quaternion.Euler(0f, at.eulerAngles.y, 0f));
         _headTurn = Vector2.zero;
+        LookAsMoodSays();
     }
+
+    /// <summary>Turn the head to a point in the world (as far as Max Head Turn allows), until told otherwise.</summary>
+    public void LookAt(Vector3 point) { _lookPoint = point; _lookAtPlayer = false; }
+
+    /// <summary>Turn the head to the player, whatever the mood, until told otherwise.</summary>
+    public void LookAtPlayer() { _lookPoint = null; _lookAtPlayer = true; }
+
+    /// <summary>Back to normal: the mood's Looks At Player decides.</summary>
+    public void LookAsMoodSays() { _lookPoint = null; _lookAtPlayer = false; }
 
     // ---- Model --------------------------------------------------------------------
 
@@ -334,11 +346,13 @@ public class ManzmaaCharacter : MonoBehaviour
         if (_head == null) return;
         float amount = 0f;
         foreach (MoodLook look in moods) amount += look.Weight * look.looksAtPlayer;
+        if (_lookPoint.HasValue || _lookAtPlayer) amount = 1f;
 
         Vector2 want = Vector2.zero;
-        if (amount > 0f && FindPlayer())
+        if (amount > 0f && (_lookPoint.HasValue || FindPlayer()))
         {
-            Vector3 to = transform.InverseTransformDirection(_player.position - HeadPosition);
+            Vector3 target = _lookPoint ?? _player.position;
+            Vector3 to = transform.InverseTransformDirection(target - HeadPosition);
             float yaw = Mathf.Atan2(to.x, to.z) * Mathf.Rad2Deg;
             float pitch = -Mathf.Atan2(to.y, new Vector2(to.x, to.z).magnitude) * Mathf.Rad2Deg;
             // Nobody turns their head right round: someone far behind isn't looked at.

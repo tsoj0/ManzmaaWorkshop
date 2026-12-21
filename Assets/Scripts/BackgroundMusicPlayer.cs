@@ -15,6 +15,12 @@ public class BackgroundMusicPlayer : MonoBehaviour
     // ManzmaaFeedback (with no beat clips assigned) into Scene2 and let it destroy
     // Scene2's correctly-wired one — so the Scene2 beat cues never played.
     private static AudioSource _persistentSource;
+    private static float _volume = 0.5f;
+
+    /// <summary>The music that plays through every scene load, once it exists. (ArrivalSequence fades it in.)</summary>
+    public static AudioSource Source => _persistentSource;
+    /// <summary>The music's normal volume.</summary>
+    public static float Volume => _volume;
 
     void Awake()
     {
@@ -35,6 +41,7 @@ public class BackgroundMusicPlayer : MonoBehaviour
             _persistentSource.playOnAwake = false;
             _persistentSource.spatialBlend = 0f; // 2D
             _persistentSource.volume = volume;
+            _volume = volume;
         }
     }
 

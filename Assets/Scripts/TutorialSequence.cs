@@ -49,6 +49,16 @@ public class TutorialSequence : MonoBehaviour
     private bool _completing;
     private bool _cueStarted;
     private bool _finished;
+    private bool _holding;
+
+    [Tooltip("Seconds for the dim sphere to fade in when the tutorial starts after the arrival.")]
+    [SerializeField] private float dimFadeIn = 1.0f;
+
+    /// <summary>Raised once when the tutorial is over: finished, skipped, or skipped on a reload.</summary>
+    public event System.Action Ended;
+
+    /// <summary>Raised the moment Skip is pressed (the tutorial then fades out and raises <see cref="Ended"/>).</summary>
+    public event System.Action Skipped;
 
     private void Start()
     {
@@ -61,7 +71,43 @@ public class TutorialSequence : MonoBehaviour
             return;
         }
 
+        if (_holding)
+        {
+            // The arrival runs first: no panel, no dimming, no voice. Only the Skip button shows.
+            if (stepPanels != null)
+                foreach (var p in stepPanels) if (p != null) p.SetActive(false);
+            if (dimSphereRenderer != null) dimSphereRenderer.gameObject.SetActive(false);
+            return;
+        }
+
         GoToStep(0);
+    }
+
+    /// <summary>ArrivalSequence calls this in Awake: wait for <see cref="Begin"/> instead of starting.</summary>
+    public void HoldForArrival() => _holding = true;
+
+    /// <summary>Start the held tutorial: the dim sphere fades in and the first step shows.</summary>
+    public void Begin()
+    {
+        if (!_holding || _completing) return;
+        _holding = false;
+        if (dimSphereRenderer != null)
+        {
+            dimSphereRenderer.gameObject.SetActive(true);
+            StartCoroutine(FadeDimIn(dimSphereRenderer.material));
+        }
+        GoToStep(0);
+    }
+
+    private IEnumerator FadeDimIn(Material sphereMat)
+    {
+        float full = sphereMat.color.a;
+        for (float t = 0f; t < dimFadeIn; t += Time.deltaTime)
+        {
+            SetMatAlpha(sphereMat, Mathf.Lerp(0f, full, t / dimFadeIn));
+            yield return null;
+        }
+        SetMatAlpha(sphereMat, full);
     }
 
     private void Update()
@@ -169,6 +215,7 @@ public class TutorialSequence : MonoBehaviour
         StopAllCoroutines();
         if (narrator != null) narrator.Stop();
         _completing = true;
+        Skipped?.Invoke();
         StartCoroutine(FadeOutAndFinish());
     }
 
@@ -213,6 +260,7 @@ public class TutorialSequence : MonoBehaviour
             ManzmaaFeedback.Instance?.OnTutorialComplete();
         }
 
+        Ended?.Invoke();
         gameObject.SetActive(false);
     }
 
@@ -233,6 +281,7 @@ public class TutorialSequence : MonoBehaviour
             foreach (var go in revealOnComplete)
                 if (go != null) go.SetActive(true);
         ManzmaaFeedback.Instance?.OnTutorialSkippedOnReload();
+        Ended?.Invoke();
         gameObject.SetActive(false);
     }
 
