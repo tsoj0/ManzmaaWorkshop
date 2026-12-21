@@ -27,13 +27,13 @@ namespace Manzmaa.EditorTools
         const string WorkLayer = "Wool";       // not in the locomotion layers, so nothing on the table blocks the player
 
         // Meters.
-        static readonly Vector2 Quilt = new Vector2(1.2f, 0.9f);
-        static readonly Vector2 Top = new Vector2(1.4f, 1.1f);
+        static readonly Vector2 Quilt = new Vector2(1.8f, 1.35f);   // 1.5x the first size (1.2 x 0.9)
+        static readonly Vector2 Top = new Vector2(2.0f, 1.55f);
         const float QuiltToNearEdge = 0.05f;   // the quilt lies close to the player's edge
         const float LegLength = 1.2f;          // longer than the highest table; the rest is in the ground
         const float StandDistance = 0.17f;     // from the table's edge to the player's head
         const float CarryWidth = 0.22f;        // a tuft in the basket and in the hand
-        const float RodLength = 1.3f;
+        const float RodLength = 1.95f;
 
         static float NearEdge => -(Quilt.y * 0.5f + QuiltToNearEdge);
         static float TopCentre => NearEdge + Top.y * 0.5f;
@@ -130,10 +130,11 @@ namespace Manzmaa.EditorTools
 
             Transform spots = Child(raised, "HandleSpots");
             Reset(spots);
-            Transform wrap = Spot(spots, "Wrap", new Vector3(0f, 0.22f, -0.28f));
-            Transform unroll = Spot(spots, "Unroll", new Vector3(0f, 0.22f, -0.28f));
-            Transform fold1 = Spot(spots, "Fold1", new Vector3(0.36f, 0.18f, -0.28f));
-            Transform fold2 = Spot(spots, "Fold2", new Vector3(-0.2f, 0.2f, -0.24f));
+            // Measured from the quilt's near edge, so they stay as close to the player whatever the quilt's size.
+            Transform wrap = Spot(spots, "Wrap", new Vector3(0f, 0.22f, NearEdge + 0.22f));
+            Transform unroll = Spot(spots, "Unroll", new Vector3(0f, 0.22f, NearEdge + 0.22f));
+            Transform fold1 = Spot(spots, "Fold1", new Vector3(0.54f, 0.18f, NearEdge + 0.22f));   // towards the right edge of the felt
+            Transform fold2 = Spot(spots, "Fold2", new Vector3(-0.2f, 0.2f, NearEdge + 0.26f));
             Transform bar = Spot(raised, "BarSpot", new Vector3(0f, 0.36f, TopCentre + Top.y * 0.5f));
 
             // ---- player and drag lane
@@ -146,11 +147,11 @@ namespace Manzmaa.EditorTools
             Transform stand = Spot(drag, "PlayerStand", new Vector3(0f, start.localPosition.y, laneZ));
             stand.localRotation = Quaternion.Euler(0f, -90f, 0f);   // facing left, towards the roll
             Transform dragHandle = Spot(stand, "HandleSpot", new Vector3(0f, 0.96f, 0.42f));
-            Transform from = Spot(drag, "DragStart", new Vector3(-2.7f, 0f, laneZ));
+            Transform from = Spot(drag, "DragStart", new Vector3(-3.2f, 0f, laneZ));   // the long roll clears the table
             var to = so.FindProperty("dragEnd").objectReferenceValue as Transform;
             if (to == null) to = new GameObject("DragEnd").transform;
             to.SetParent(drag, false);
-            to.localPosition = new Vector3(-1f, 0f, laneZ);
+            to.localPosition = new Vector3(-1.5f, 0f, laneZ);
             to.localRotation = Quaternion.identity;
 
             // ---- wiring

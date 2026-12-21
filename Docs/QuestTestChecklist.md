@@ -41,7 +41,7 @@ Stand where the felting start puts you, at the near edge of the table. Don't ste
 For each step, tick it if you could do it **without bending down to the floor, kneeling, or touching anything real**.
 
 - [ ] The table is at a comfortable working height (0.8 m by default). If not, note the height that would suit you.
-- [ ] 1 Lay wool: every one of the 9 squares, including the far row, can be filled; the wool snaps easily into the nearest free square. It stays dry and fluffy.
+- [ ] 1 Lay wool: the felt is 1.8 × 1.35 m. All 9 squares fill up, also the far row: wool let go over the felt snaps to the nearest free square, so you never have to reach the far edge (stepping along the table is fine too). The wool stays dry and fluffy.
 - [ ] 2 Wet the wool: the water bottle is in reach and pours over the wool; the wool flattens as the bar fills.
 - [ ] 3 Roll: the rod is in reach and finishes rolling by itself part-way.
 - [ ] 4 Water the roll: the bottle reaches the roll.

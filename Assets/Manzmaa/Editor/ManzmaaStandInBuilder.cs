@@ -115,7 +115,7 @@ namespace Manzmaa.EditorTools
             (ManzmaaCharacter.Spot.Arrival, 3.7f, 5.55f, 120f),
             (ManzmaaCharacter.Spot.Sheep, -16f, 10.6f, 180f),
             (ManzmaaCharacter.Spot.Beating, -1.9f, 9.2f, -60f),
-            (ManzmaaCharacter.Spot.Felting, -5.3f, 4f, 25f),
+            (ManzmaaCharacter.Spot.Felting, -5.33f, 3.53f, 25f),   // 1.25 m clear of the bigger felting table
             (ManzmaaCharacter.Spot.Inside, 7.6f, 7.3f, -125f),
         };
 
