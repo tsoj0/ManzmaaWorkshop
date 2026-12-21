@@ -26,6 +26,7 @@ Before you start:
 - [ ] The tutorial's pages and pointer work with both hands.
 - [ ] Manzmaa moves to the sheep only while you are looking away (she never pops in front of you).
 - [ ] Shearing works; the wool counter and stickers show.
+- [ ] Every cut plays the clipper sound and a short buzz in the right controller.
 - [ ] Once the tutorial ends, the instruction strip says to shear with the clippers in your right hand, and it is readable when looking down at the sheep.
 - [ ] Leaving shearing: Manzmaa turns hopeful.
 - [ ] Frame rate stays at the target the whole time, also when you face the sheep and the door (see "Heavy parts", item 1).
@@ -66,8 +67,9 @@ Write down your height and what felt right: ______
 - [ ] Fade to black; you reappear in front of the ger door, facing the ger, with Manzmaa by the door.
       The move is comfortable (no lurch, you're not facing away).
 - [ ] The felt cover goes on in pieces: walls, then roof, then the toono cover (about 8 s).
-- [ ] Rain starts around the ger and drips at the door. It looks light, not like a wall; nothing falls inside the ger.
-- [ ] The rain sound fades in; it sounds like rain, not like loud static. (It's a placeholder, to be replaced with a real clip.)
+- [ ] Rain starts everywhere around you, also when you look away from the ger. It looks light, not like a wall.
+- [ ] The ger stays dry: drops stop on the roof, and nothing falls next to the felt walls or in the doorway (from outside and from inside).
+- [ ] The rain sound fades in; it sounds like rain (a wash with small drops pattering), not like loud static. (It's a placeholder, to be replaced with a real clip.)
 - [ ] Fade again; you're inside, facing the stove. The fire flickers at the stove's fire door, smoke rises from the chimney
       outside the roof, steam rises from the pot and the tea set.
 - [ ] Inside, the rain sounds muffled, as if hitting the felt roof. Walk out of the door: it gets clearer again.

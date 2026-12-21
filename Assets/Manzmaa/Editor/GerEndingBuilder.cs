@@ -6,9 +6,11 @@ using UnityEngine;
 
 /// <summary>
 /// Tools > Manzmaa > Build Ger Ending: puts the ending (GerEnding) in the open scene with its small
-/// effects: rain round the ger, the stove fire with its glow and smoke, steam over the pot and the tea.
+/// effects: rain everywhere round the player (the ger stays dry, RainField), the stove fire with its
+/// glow and smoke, steam over the pot and the tea.
 /// Also adds Manzmaa's Door spot. Run it again to rebuild: it replaces the "GerEnding" object only.
-/// All effects are particles with low counts (about 250 for the rain, 40 for the rest) and no lights.
+/// Tools > Manzmaa > Rebuild Ger Rain replaces only the rain, keeping everything else on GerEnding.
+/// All effects are particles with low counts (at most 800 for the rain, 40 for the rest) and no lights.
 /// </summary>
 static class GerEndingBuilder
 {
@@ -40,11 +42,7 @@ static class GerEndingBuilder
         Vector3 insidePos = start != null ? start.transform.position : centre + new Vector3(-1.8f, 0f, 0.4f);
         Transform insideView = Place(root.transform, "InsideView", insidePos, 88f);
 
-        // Rain: a ring round the ger, a thin fall over the roof that fades above it, drips at the door.
-        var rainRoot = new GameObject("Rain").transform; rainRoot.SetParent(root.transform, false);
-        var around = Rain(rainRoot, "RainAround", centre + Vector3.up * 9f, 9.5f, 0.55f, 200, 230f, 0.85f, rainMat);
-        var roof = Rain(rainRoot, "RainRoof", centre + Vector3.up * 8.5f, 4.3f, 1f, 40, 45f, 0.5f, rainMat);
-        var drip = Drip(rainRoot, "RainDoorDrip", new Vector3(2.55f, 2.05f, 6.65f), rainMat);
+        var rain = MakeRain(root.transform, ger.transform, rainMat);
 
         // Inside: stove fire at the fire door (facing the player inside), its glow, chimney smoke, steam.
         var fireRoot = new GameObject("StoveFire").transform; fireRoot.SetParent(root.transform, false);
@@ -67,7 +65,8 @@ static class GerEndingBuilder
         so.FindProperty("insideView").objectReferenceValue = insideView;
         so.FindProperty("gerCentre").objectReferenceValue = ger.transform;
         so.FindProperty("rainAudio").objectReferenceValue = audio;
-        Fill(so.FindProperty("rain"), around, roof, drip);
+        Fill(so.FindProperty("rain"), rain);
+        so.FindProperty("gerRadius").floatValue = WallRadius;
         Fill(so.FindProperty("fire"), flames, glow, smoke);
         Fill(so.FindProperty("steam"), potSteam, teaSteam);
         so.ApplyModifiedPropertiesWithoutUndo();
@@ -79,6 +78,48 @@ static class GerEndingBuilder
         EditorSceneManager.MarkSceneDirty(root.scene);
         Selection.activeGameObject = root;
         Debug.Log("Build Ger Ending: done. Save the scene.");
+    }
+
+    // ---- Rain ----------------------------------------------------------------------------
+
+    // Measured on the covered ger (Ger_Living): the felt wall is about 5.2 m from its centre, the
+    // roof edge about 5.4 m at 2.6 m high, the roof top about 4.1 m.
+    const float WallRadius = 5.2f;
+
+    /// <summary>Rain everywhere: one wide disc of rain that follows the player, with the ger kept dry.</summary>
+    static ParticleSystem MakeRain(Transform root, Transform gerCentre, Material mat)
+    {
+        var rainRoot = new GameObject("Rain").transform; rainRoot.SetParent(root, false);
+        // 15 m round the player, about one drop per square metre per second, as the old ring had.
+        var rain = Rain(rainRoot, "RainEverywhere", gerCentre.position + Vector3.up * 9f, 15f, 1f, 800, 700f, 0.9f, mat);
+        var field = rain.gameObject.AddComponent<RainField>();
+        var so = new SerializedObject(field);
+        so.FindProperty("gerCentre").objectReferenceValue = gerCentre;
+        so.ApplyModifiedPropertiesWithoutUndo();
+        return rain;
+    }
+
+    [MenuItem("Tools/Manzmaa/Rebuild Ger Rain")]
+    static void RebuildRain()
+    {
+        var ending = Object.FindAnyObjectByType<GerEnding>(FindObjectsInactive.Include);
+        var ger = GameObject.Find("Ger_Living");
+        if (ending == null || ger == null) { Debug.LogError("Rebuild Ger Rain: no GerEnding or Ger_Living in the open scene. Run Build Ger Ending first."); return; }
+        Transform old = ending.transform.Find("Rain");
+        int index = old != null ? old.GetSiblingIndex() : 0;
+        if (old != null) Object.DestroyImmediate(old.gameObject);
+
+        Material rainMat = AssetDatabase.LoadAssetAtPath<Material>(ArtFolder + "/M_Rain.mat");
+        if (rainMat == null) rainMat = ParticleMaterial("M_Rain", SoftDot(), new Color(0.78f, 0.84f, 0.92f, 0.5f), additive: false);
+        var rain = MakeRain(ending.transform, ger.transform, rainMat);
+        rain.transform.parent.SetSiblingIndex(index);
+
+        var so = new SerializedObject(ending);
+        Fill(so.FindProperty("rain"), rain);
+        so.FindProperty("gerRadius").floatValue = WallRadius;
+        so.ApplyModifiedPropertiesWithoutUndo();
+        EditorSceneManager.MarkSceneDirty(ending.gameObject.scene);
+        Debug.Log("Rebuild Ger Rain: done. Save the scene.");
     }
 
     // ---- Places -------------------------------------------------------------------------
@@ -173,19 +214,6 @@ static class GerEndingBuilder
         var col = ps.colorOverLifetime; col.enabled = true; col.color = Fade(new Color(1f, 1f, 1f, 1f), 0.1f, 0.25f);
         var r = ps.GetComponent<ParticleSystemRenderer>();
         r.renderMode = ParticleSystemRenderMode.Stretch; r.velocityScale = 0.045f; r.lengthScale = 1f;
-        return ps;
-    }
-
-    static ParticleSystem Drip(Transform parent, string name, Vector3 at, Material mat)
-    {
-        var ps = New(parent, name, at, mat, 10);
-        var main = ps.main;
-        main.startLifetime = 0.7f; main.startSpeed = 0f; main.startSize = 0.03f; main.gravityModifier = 1.2f;
-        var em = ps.emission; em.rateOverTime = 9f;
-        var shape = ps.shape; shape.enabled = true; shape.shapeType = ParticleSystemShapeType.Box; shape.scale = new Vector3(0.15f, 0f, 1.1f);
-        var col = ps.colorOverLifetime; col.enabled = true; col.color = Fade(Color.white, 0.05f, 0.3f);
-        var r = ps.GetComponent<ParticleSystemRenderer>();
-        r.renderMode = ParticleSystemRenderMode.Stretch; r.velocityScale = 0.06f; r.lengthScale = 1f;
         return ps;
     }
 

@@ -7,7 +7,7 @@ using UnityEngine;
 ///   1. The new felt lifts off the table and fades.
 ///   2. Under black the player stands in front of the ger, Manzmaa by its door; the ger is covered
 ///      with felt (GerCoverState).
-///   3. Rain starts around the ger (and the Rain story hook).
+///   3. Rain starts everywhere round the player, the ger staying dry (RainField), and the Rain story hook.
 ///   4. Under black the player is inside: the stove fire is lit, the tea steams, Manzmaa is happy
 ///      (and the Inside story hook).
 ///   5. A moment later the end Restart button appears.
@@ -40,7 +40,7 @@ public class GerEnding : MonoBehaviour
 
     [Header("Rain")]
     [SerializeField] private ParticleSystem[] rain = new ParticleSystem[0];
-    [Tooltip("Rain sound. Empty = a soft rain hiss made when the scene starts.")]
+    [Tooltip("Rain sound. Empty = a placeholder rain sound made when the scene starts.")]
     [SerializeField] private AudioClip rainSound;
     [SerializeField] private AudioSource rainAudio;
     [SerializeField, Range(0f, 1f)] private float rainVolume = 0.45f;
@@ -228,21 +228,42 @@ public class GerEnding : MonoBehaviour
 
     // ---- A placeholder rain sound ---------------------------------------------------------
 
-    /// <summary>Four seconds of soft rain: filtered noise with a few louder drops, looping without a seam.</summary>
+    /// <summary>Eight seconds of steady rain, looping without a seam: a soft wash of falling water,
+    /// many small drops pattering close by, a few bigger ones, and a slow swell like gusts.</summary>
     private static AudioClip MakeRainSound()
     {
-        const int rate = 22050, length = rate * 4, overlap = rate / 4;
+        const int rate = 22050, length = rate * 8, overlap = rate / 2;
         var data = new float[length + overlap];
         var random = new System.Random(7);
-        float low = 0f, lower = 0f, drop = 0f;
+        float Noise() => (float)(random.NextDouble() * 2.0 - 1.0);
+
+        float washLow = 0f, washLower = 0f;          // the wash: band-limited noise
+        float tickLow = 0f, tickEnv = 0f;            // small drops: short bright clicks
+        float plopLow = 0f, plopEnv = 0f, plopHz = 0f, plopPhase = 0f;   // bigger drops: a short low "plip"
+        float swell = 1f, swellTarget = 1f;
         for (int i = 0; i < data.Length; i++)
         {
-            float noise = (float)(random.NextDouble() * 2.0 - 1.0);
-            low += (noise - low) * 0.35f;
-            lower += (low - lower) * 0.08f;
-            if (random.NextDouble() < 0.0025) drop = (float)random.NextDouble() * 0.7f;
-            drop *= 0.992f;
-            data[i] = (low - lower) * 0.8f + noise * drop * 0.5f;
+            if (i % (rate / 2) == 0) swellTarget = 0.8f + (float)random.NextDouble() * 0.4f;
+            swell += (swellTarget - swell) * 0.00005f;
+
+            float n = Noise();
+            washLow += (n - washLow) * 0.45f;
+            washLower += (washLow - washLower) * 0.03f;
+            float wash = (washLow - washLower) * 0.55f;
+
+            if (random.NextDouble() < 0.012) tickEnv = Mathf.Max(tickEnv, 0.15f + (float)(random.NextDouble() * random.NextDouble()) * 0.55f);
+            tickEnv *= 0.965f;
+            float t = Noise();
+            tickLow += (t - tickLow) * 0.6f;
+            float tick = (t - tickLow) * tickEnv;
+
+            if (random.NextDouble() < 0.0006) { plopEnv = 0.25f + (float)random.NextDouble() * 0.35f; plopHz = 900f + (float)random.NextDouble() * 1400f; }
+            plopEnv *= 0.9975f;
+            plopPhase += plopHz / rate;
+            plopLow += (Noise() - plopLow) * 0.2f;
+            float plop = (Mathf.Sin(plopPhase * Mathf.PI * 2f) * 0.6f + plopLow * 0.4f) * plopEnv;
+
+            data[i] = (wash + tick + plop) * swell;
         }
         // Fold the extra end over the start, so the loop has no click.
         var clip = new float[length];
@@ -254,7 +275,7 @@ public class GerEnding : MonoBehaviour
             clip[i] = v;
             peak = Mathf.Max(peak, Mathf.Abs(v));
         }
-        for (int i = 0; i < length; i++) clip[i] *= 0.7f / peak;
+        for (int i = 0; i < length; i++) clip[i] *= 0.8f / peak;
         AudioClip sound = AudioClip.Create("RainPlaceholder", length, 1, rate, false);
         sound.SetData(clip, 0);
         return sound;

@@ -80,10 +80,11 @@ public class WoolCutter : MonoBehaviour
 
     private void PlayCutterFeedback()
     {
+        // Vibration first: a missing or broken sound must never stop it.
+        StartCoroutine(PulseHaptics());
+
         if (cutterAudioSource != null && cutterToneClip != null)
             cutterAudioSource.PlayOneShot(cutterToneClip, cutterToneVolume);
-
-        StartCoroutine(PulseHaptics());
     }
 
     private IEnumerator PulseHaptics()
