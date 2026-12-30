@@ -65,7 +65,7 @@ namespace Manzmaa.EditorTools
 
                 // paths start just outside the door
                 Transform door = null;
-                foreach (var tr in go.GetComponentsInChildren<Transform>()) if (tr.name == "GER_Door_Frame") { door = tr; break; }
+                foreach (var tr in go.GetComponentsInChildren<Transform>()) if ((tr.name == "GER_Door_Frame" || tr.name == "GER_Door_Threshold")) { door = tr; break; }
                 if (door == null) continue;
                 var d0 = new Vector2(door.position.x, door.position.z);
                 var f = new Vector2(door.forward.x, door.forward.z).normalized;

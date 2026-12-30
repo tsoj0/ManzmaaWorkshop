@@ -7,8 +7,8 @@ using UnityEngine;
 /// MaterialPropertyBlock on _EmissionColor (shared materials are never instanced).
 /// Index trigger (or an index pinch with hand tracking, aimed from the hand's pointer pose) on a
 /// tappable object (FurnitureInfo: ger furniture and outdoor camp props) shows its info pop-up on top
-/// of it; the same object again, or empty space, hides it. The same press on a ger door (GerDoor)
-/// opens or closes it.
+/// of it; the same object again, or empty space, hides it. The same press on a door (GerDoor: the ger's,
+/// the outhouse's, the stove's) opens or closes it, and on the stove's lid (KitchenItem) takes it off.
 /// </summary>
 public class FurniturePointer : MonoBehaviour
 {
@@ -105,39 +105,62 @@ public class FurniturePointer : MonoBehaviour
     }
 
     /// <summary>
-    /// The GerDoor or FurnitureInfo the ray points at, or null. A door wins over the info box of the
-    /// object it belongs to (the outhouse's tap box surrounds its door), unless something solid is
-    /// in front of the door.
+    /// The door, lid or FurnitureInfo the ray points at, or null. A door or lid wins over the info box of
+    /// the object it belongs to (the outhouse's tap box surrounds its door), unless something solid is
+    /// in front of it.
     /// </summary>
     private Component Cast(Vector3 origin, Vector3 direction)
     {
-        int n = Physics.RaycastNonAlloc(origin, direction, _hits, rayDistance, furnitureLayer,
+        // The things to grab while cooking have their own layer.
+        int layers = furnitureLayer | (MilkTeaSequence.IsCooking ? 1 << KitchenItem.GrabLayer : 0);
+        // From just behind the hand, so a door that the controller touches can be tapped too.
+        int n = Physics.RaycastNonAlloc(origin - direction * 0.1f, direction, _hits, rayDistance, layers,
                                         QueryTriggerInteraction.Collide);
-        GerDoor door = null; float doorDist = float.MaxValue;
+        Component tap = null; float tapDist = float.MaxValue;
         FurnitureInfo info = null; float infoDist = float.MaxValue;
-        float solidDist = float.MaxValue;
         for (int i = 0; i < n; i++)
         {
             var h = _hits[i];
-            var d = h.collider.GetComponentInParent<GerDoor>();
-            if (d != null)
+            Component t = Tappable(h.collider);
+            if (t != null)
             {
-                if (h.distance < doorDist) { doorDist = h.distance; door = d; }
+                if (h.distance < tapDist) { tapDist = h.distance; tap = t; }
                 continue;
             }
-            if (!h.collider.isTrigger && h.distance < solidDist) solidDist = h.distance;
             var fi = h.collider.GetComponentInParent<FurnitureInfo>();
-            if (fi != null && h.distance < infoDist) { infoDist = h.distance; info = fi; }
+            if (fi != null && fi.enabled && !MilkTeaSequence.IsCooking && h.distance < infoDist) { infoDist = h.distance; info = fi; }
         }
-        if (door != null && doorDist <= solidDist) return door;
-        return info;
+        for (int i = 0; i < n && tap != null; i++)
+        {
+            Collider c = _hits[i].collider;
+            if (_hits[i].distance >= tapDist || c.isTrigger || c.gameObject.layer == KitchenItem.GrabLayer || Tappable(c) != null) continue;
+            if (c is BoxCollider && tap.transform.IsChildOf(c.transform)) continue;   // the rough box round the stove itself
+            tap = null;
+        }
+        return tap != null ? tap : info;
+    }
+
+    /// <summary>The door or lid that a tap on this collider opens now, or null.</summary>
+    private static Component Tappable(Collider c)
+    {
+        var door = c.GetComponentInParent<GerDoor>();
+        if (door != null) return door.Locked ? null : door;
+        var item = c.GetComponentInParent<KitchenItem>();
+        return item != null && item.CanTap ? item : null;
     }
 
     private void Click(Component hit)
     {
+        if (KitchenItem.AnyHeld) return;   // cooking: a pinch holds something, it doesn't tap
+
         if (hit is GerDoor door)
         {
             door.Toggle();
+            return;
+        }
+        if (hit is KitchenItem item)
+        {
+            item.Tap();
             return;
         }
 

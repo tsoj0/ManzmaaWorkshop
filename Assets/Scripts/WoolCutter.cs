@@ -52,9 +52,6 @@ public class WoolCutter : MonoBehaviour
         // Skip if already cut (parent is null = already detached)
         if (wool.transform.parent == null) return;
 
-        // Notify tracker BEFORE detaching so the sheep hierarchy is still intact
-        var tracker = FindAnyObjectByType<WoolTracker>();
-
         wool.transform.SetParent(null);
 
         Rigidbody rb = wool.GetComponent<Rigidbody>();
@@ -74,8 +71,6 @@ public class WoolCutter : MonoBehaviour
 
         if (woolParticlePrefab != null)
             Instantiate(woolParticlePrefab, wool.transform.position, Quaternion.identity);
-
-        tracker?.OnWoolCut(wool);
     }
 
     private void PlayCutterFeedback()

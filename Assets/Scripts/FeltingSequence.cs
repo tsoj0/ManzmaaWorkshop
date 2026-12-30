@@ -5,12 +5,13 @@ using Oculus.Interaction.Locomotion;
 /// Runs the Felting phase, which follows Beating, in the traditional Mongolian order: lay the beaten
 /// wool flat on the quilt (the old "mother felt") one square at a time, wet the wool, roll the quilt
 /// up around the rod with the wool inside, pour water over the roll to bind the fibres, wrap the roll in
-/// animal hide, drag it along the ground to press the wool into dense felt, then unroll the quilt
-/// and fold the new felt twice.
+/// animal hide, let a horse drag it over the steppe to press the wool into dense felt, then unroll the
+/// quilt and fold the new felt twice.
 ///
 /// Everything but the drag happens on a raised table (FeltingTable), within reach of PlayerStart.
-/// For the drag, a short fade lays the roll on the ground and turns the player to face it; another
-/// fade puts both back at the table.
+/// For the drag, a short fade ties the roll to the horse, which runs a round with it while the player stays
+/// at the table and watches (HorseRide); another fade puts the roll back. With no HorseRide assigned, the
+/// player drags the roll over the ground with the rope handle instead.
 ///
 /// Lives on the root of the felting area (table, quilt, wool basket, roll rod), which stays where it
 /// was placed in the scene. PhaseManager calls Begin() under the black fade, which teleports the
@@ -52,6 +53,11 @@ public class FeltingSequence : MonoBehaviour
     [SerializeField] private float wrapPullDistance = 0.6f;
     [Tooltip("How far (meters) the finished roll slides back towards the player, so it's in reach of the bottle.")]
     [SerializeField] private float rollSlide = 0.3f;
+    [Tooltip("The horse that drags the roll while the player watches. Leave empty to let the player " +
+             "drag it with the rope handle: the settings below are only for that.")]
+    [SerializeField] private HorseRide ride;
+    [Tooltip("Seconds between rideText and the horse setting off.")]
+    [SerializeField, Min(0f)] private float rideTextSeconds = 2.5f;
     [Tooltip("On the ground: where the centre of the roll starts and ends. Move them in the Scene view to " +
              "change the drag's direction and length.")]
     [SerializeField] private Transform dragStart;
@@ -101,6 +107,7 @@ public class FeltingSequence : MonoBehaviour
     [TextArea] [SerializeField] private string rollWaterText = "Pour water over the roll to lock the wool fibres together.";
     [TextArea] [SerializeField] private string wrapText = "Protect the roll. Grab the handle and pull to wrap it in animal hide.";
     [TextArea] [SerializeField] private string dragText = "Horses drag this roll for miles to press the wool. Pull the rope, hand over hand or walking backwards, to drag it.";
+    [TextArea] [SerializeField] private string rideText = "Now my horse drags the roll over the steppe to press the wool. Stay here and watch!";
     [TextArea] [SerializeField] private string unrollText = "The wool is pressed. Take off the hide, grab the handle and pull to unroll the quilt.";
     [TextArea] [SerializeField] private string fold1Text = "Here is your new felt! Grab the handle on its edge and pull it over to fold it in half.";
     [TextArea] [SerializeField] private string fold2Text = "Fold it in half once more.";
@@ -140,6 +147,12 @@ public class FeltingSequence : MonoBehaviour
 
     /// <summary>The finished felt sheet, once it exists (GerEnding lifts it away).</summary>
     public Transform FeltSheet => _felt;
+
+    /// <summary>What the player works at now, for ManzmaaGuide. Null = nothing.</summary>
+    public Transform TaskNow => _changingSpot || Current == Step.Idle || Current == Step.Done || (ride != null && ride.IsRiding) ? null : grid.transform;
+    /// <summary>What Manzmaa looks at instead: the basket, while wool is taken from it, and the running horse.</summary>
+    public Transform LookNow => Current == Step.Placing && supply != null ? supply.transform
+                              : ride != null && ride.IsRiding ? ride.Horse : null;
 
     /// <summary>Which of the 9 felting steps is on: 1 lay wool, 2 wet it … 8 first fold, 9 second fold.
     /// 0 before felting begins, 10 once the felt is finished.</summary>
@@ -183,11 +196,20 @@ public class FeltingSequence : MonoBehaviour
             case Step.Soaking:      FinishSoaking(); break;
             case Step.Rolling:      rollHandle.FinishNow(); break;
             case Step.WateringRoll: StartWrapping(); break;
-            case Step.Wrapping:
             case Step.Dragging:
+                if (ride != null) _rideSkipped = true; else pullHandle.Complete();
+                break;
+            case Step.Wrapping:
             case Step.Unrolling:
             case Step.Folding:      pullHandle.Complete(); break;
         }
+    }
+
+    // The bar is a free-standing object: it goes when the felting area does (the tea phase).
+    private void OnDisable()
+    {
+        if (_bar != null) Destroy(_bar.gameObject);
+        if (waterBottle != null) waterBottle.gameObject.SetActive(false);
     }
 
     // ---- Steps --------------------------------------------------------------
@@ -202,7 +224,7 @@ public class FeltingSequence : MonoBehaviour
 
         NewBar();
         _bar.SetValue((float)grid.FilledCount / grid.CellCount, $"{grid.FilledCount}/{grid.CellCount}");
-        ManzmaaFeedback.Instance?.ShowInstruction(placeText);
+        ManzmaaFeedback.Instance?.ShowInstruction(placeText, ManzmaaActing.Gesture.Gather);
 
         if (grid.AllFilled) StartSoaking();
     }
@@ -253,7 +275,7 @@ public class FeltingSequence : MonoBehaviour
 
         NewBar();
         _bar.SetValue(0f, "0%");
-        ManzmaaFeedback.Instance?.ShowInstruction(rollText);
+        ManzmaaFeedback.Instance?.ShowInstruction(rollText, ManzmaaActing.Gesture.Push);
     }
 
     private void StartWateringRoll()
@@ -283,19 +305,47 @@ public class FeltingSequence : MonoBehaviour
 
         NewBar();
         _bar.SetValue(0f, "0%");
-        ManzmaaFeedback.Instance?.ShowInstruction(wrapText);
+        ManzmaaFeedback.Instance?.ShowInstruction(wrapText, ManzmaaActing.Gesture.Pull);
     }
 
     private void StartDragging()
     {
         Current = Step.Dragging;
-        ManzmaaFeedback.Instance?.ShowInstruction(dragText);
+        if (ride != null) { StartCoroutine(Ride()); return; }
+        ManzmaaFeedback.Instance?.ShowInstruction(dragText, ManzmaaActing.Gesture.Pull);
         StartCoroutine(ChangeSpot(dragStand, LayRollOnGround, () =>
         {
             pullHandle.Begin(_dragPath, dragPullDistance, _hide, dragHandleSpot, 0.95f);
             NewBar();
             _bar.SetValue(0f, "0%");
         }));
+    }
+
+    private bool _rideSkipped;
+
+    /// <summary>Manzmaa says what comes, then the horse runs with the roll while the player watches from the table.</summary>
+    private System.Collections.IEnumerator Ride()
+    {
+        _rideSkipped = false;
+        pullHandle.End();
+        if (_bar != null) _bar.Show(false);
+        ManzmaaFeedback.Instance?.ShowInstruction(rideText);
+        for (float t = 0f; t < rideTextSeconds && !_rideSkipped; t += Time.deltaTime) yield return null;
+
+        if (!_rideSkipped)
+        {
+            yield return ChangeSpot(null, () =>
+            {
+                if (_slide != null) StopCoroutine(_slide);
+                ride.Harness(roller.transform, _hide.position, _hide.up, _hideRadius, _hideLength * 2f);
+            }, ride.Go);
+            for (float t = 0f; !ride.IsDone && !_rideSkipped; t += Time.deltaTime)
+            {
+                if (t > 3.5f) ManzmaaSpeechBubble.Instance?.Hide();      // it would hide the horse
+                yield return null;
+            }
+        }
+        StartUnrolling();
     }
 
     /// <summary>Put the wrapped roll on the ground at DragStart, lying across the way it'll be dragged.</summary>
@@ -392,7 +442,7 @@ public class FeltingSequence : MonoBehaviour
             _bar.SetValue(wrapped, $"{Mathf.FloorToInt(wrapped * 100f)}%");
             if (wrapped >= 1f) StartDragging();
         }
-        else if (Current == Step.Dragging)
+        else if (Current == Step.Dragging && ride == null)
         {
             float dragged = pullHandle.Progress;
             roller.transform.position = _dragFrom + _dragPath * dragged;
@@ -433,8 +483,8 @@ public class FeltingSequence : MonoBehaviour
     private void StartUnrolling()
     {
         Current = Step.Unrolling;
-        ManzmaaFeedback.Instance?.ShowInstruction(unrollText);
-        StartCoroutine(ChangeSpot(playerStart, LayRollOnTable, () =>
+        ManzmaaFeedback.Instance?.ShowInstruction(unrollText, ManzmaaActing.Gesture.Pull);
+        StartCoroutine(ChangeSpot(ride != null ? null : playerStart, LayRollOnTable, () =>
         {
             // The rolling edge goes back the way it came.
             pullHandle.Begin(-_rollDirection, unrollPullDistance, _unrollAnchor, unrollHandleSpot, 0.85f);
@@ -446,6 +496,7 @@ public class FeltingSequence : MonoBehaviour
     /// <summary>Put the roll back where the quilt lies on the table, without its hide.</summary>
     private void LayRollOnTable()
     {
+        if (ride != null) ride.PutBack();
         if (_hide != null) { Destroy(_hide.gameObject); _hide = null; }
         roller.transform.SetPositionAndRotation(_tablePose.position, _tablePose.rotation);
 
@@ -488,7 +539,7 @@ public class FeltingSequence : MonoBehaviour
             // Tied near the player's corner of the edge, where the handle rests.
             _foldEdge = NewChild(_foldPivot, "FoldEdge1", new Vector3(halfW, 0f, -halfL * 0.7f));
             pullHandle.Begin(-_felt.right, foldPullDistance, _foldEdge, fold1HandleSpot, foldFinishAt);
-            ManzmaaFeedback.Instance?.ShowInstruction(fold1Text);
+            ManzmaaFeedback.Instance?.ShowInstruction(fold1Text, ManzmaaActing.Gesture.Pull);
         }
         else
         {
@@ -498,7 +549,7 @@ public class FeltingSequence : MonoBehaviour
                 if (_felt.InverseTransformPoint(q.position).z > 0f) q.SetParent(_foldPivot, true);
             _foldEdge = NewChild(_foldPivot, "FoldEdge2", new Vector3(-halfW * 0.5f, 0f, halfL));
             pullHandle.Begin(-_felt.forward, foldPullDistance, _foldEdge, fold2HandleSpot, foldFinishAt);
-            ManzmaaFeedback.Instance?.ShowInstruction(fold2Text);
+            ManzmaaFeedback.Instance?.ShowInstruction(fold2Text, ManzmaaActing.Gesture.Pull);
         }
 
         NewBar();
@@ -557,7 +608,7 @@ public class FeltingSequence : MonoBehaviour
 
         NewBar();
         _bar.SetValue(0f, "0%");
-        ManzmaaFeedback.Instance?.ShowInstruction(instruction);
+        ManzmaaFeedback.Instance?.ShowInstruction(instruction, ManzmaaActing.Gesture.Pour);
     }
 
     /// <summary>Fill the current pouring step's bar while the stream is on target. True once it's full.</summary>

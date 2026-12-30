@@ -286,6 +286,7 @@ public class DayProgression : MonoBehaviour
         Mood m = Lerp(_clear, overcast, t);
 
         if (_sun != null) { _sun.color = m.sun; _sun.intensity = m.sunIntensity; }
+        if (GerCoverState.Instance != null) GerCoverState.Instance.SetRain(t);   // the baked light follows the sky
         if (_sky != null)
         {
             if (_sky.HasProperty("_SkyTint")) _sky.SetColor("_SkyTint", m.skyTint);

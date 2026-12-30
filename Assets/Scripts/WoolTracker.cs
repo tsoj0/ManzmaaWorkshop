@@ -1,32 +1,31 @@
-using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// On every sheep that can be shorn. Counts the finished sheep (SheepWoolMeter says when one is) and goes
+/// on to beating once enough of them are done.
+/// </summary>
 public class WoolTracker : MonoBehaviour
 {
     [Header("Phase advance")]
-    [Tooltip("Advance shearing -> beating once this many wool patches have been detached from the sheep.")]
-    [SerializeField] private int patchesToAdvance = 180;
+    [Tooltip("Go from shearing to beating once this many sheep are shorn.")]
+    [SerializeField, Min(1)] private int sheepToAdvance = 5;
 
-    private int _cutCount;
-    private readonly HashSet<EntityId> _cutIDs = new HashSet<EntityId>();
-    private bool _transitioning;
+    private static int _done;
 
-    /// <summary>The shearing goal: patches that must be detached before beating begins. Read by
-    /// ManzmaaFeedback so the shear2 cue can fire at the half mark.</summary>
-    public int PatchesToAdvance => patchesToAdvance;
+    /// <summary>Sheep shorn so far.</summary>
+    public static int Done => _done;
 
-    // Called by WoolCutter each time a wool patch is cut (detached).
-    public void OnWoolCut(GameObject wool)
+    /// <summary>The shearing goal in wool patches, for ManzmaaFeedback's cue at the half mark.</summary>
+    public int PatchesToAdvance => sheepToAdvance * 170;
+
+    private void Awake() => _done = 0;     // a new scene load starts at zero
+
+    /// <summary>This sheep is shorn.</summary>
+    public void SheepDone()
     {
-        if (!_cutIDs.Add(wool.GetEntityId())) return;
-        _cutCount++;
-
-        if (!_transitioning && _cutCount >= patchesToAdvance)
-        {
-            _transitioning = true;
-            // Single-scene merge: advance shearing -> beating once enough patches are detached.
-            // PhaseManager owns the fade; the guard means a late second tracker can't skip ahead.
-            PhaseManager.Instance?.AdvancePhase(PhaseManager.Phase.Shearing);
-        }
+        _done++;
+        if (_done < sheepToAdvance) ManzmaaFeedback.Instance?.TellSheepDone(_done, sheepToAdvance);
+        // Single-scene merge: PhaseManager owns the fade; asking again while it runs does nothing.
+        else PhaseManager.Instance?.AdvancePhase(PhaseManager.Phase.Shearing);
     }
 }

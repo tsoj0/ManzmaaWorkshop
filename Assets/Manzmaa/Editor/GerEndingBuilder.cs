@@ -219,17 +219,26 @@ static class GerEndingBuilder
 
     static ParticleSystem Flames(Transform parent, Vector3 at, Material mat)
     {
-        var ps = New(parent, "Flames", at, mat, 20);
+        var ps = New(parent, "Flames", at, mat, 45);
+        FlameLook(ps);
+        return ps;
+    }
+
+    /// <summary>Tongues of fire over the argal in the stove, as wide as its fire door.</summary>
+    internal static void FlameLook(ParticleSystem ps)
+    {
         var main = ps.main;
-        main.startLifetime = new ParticleSystem.MinMaxCurve(0.35f, 0.6f); main.startSpeed = 0f;
-        main.startSize = new ParticleSystem.MinMaxCurve(0.06f, 0.12f);
+        main.maxParticles = 45;
+        main.startLifetime = new ParticleSystem.MinMaxCurve(0.35f, 0.7f); main.startSpeed = 0f;
+        main.startSize = new ParticleSystem.MinMaxCurve(0.08f, 0.16f);
         main.startColor = new ParticleSystem.MinMaxGradient(new Color(1f, 0.75f, 0.3f, 0.9f), new Color(1f, 0.4f, 0.12f, 0.9f));
-        var em = ps.emission; em.rateOverTime = 32f;
-        var shape = ps.shape; shape.enabled = true; shape.shapeType = ParticleSystemShapeType.Box; shape.scale = new Vector3(0.02f, 0.05f, 0.36f);
-        var vel = ps.velocityOverLifetime; vel.enabled = true; vel.space = ParticleSystemSimulationSpace.World; vel.x = new ParticleSystem.MinMaxCurve(-0.02f, 0.02f); vel.y = new ParticleSystem.MinMaxCurve(0.12f, 0.25f); vel.z = new ParticleSystem.MinMaxCurve(-0.02f, 0.02f);
+        var em = ps.emission; em.rateOverTime = 70f;
+        var shape = ps.shape; shape.enabled = true; shape.shapeType = ParticleSystemShapeType.Box; shape.scale = new Vector3(0.26f, 0.05f, 0.42f);
+        var vel = ps.velocityOverLifetime; vel.enabled = true; vel.space = ParticleSystemSimulationSpace.World; vel.x = new ParticleSystem.MinMaxCurve(-0.03f, 0.03f); vel.y = new ParticleSystem.MinMaxCurve(0.25f, 0.5f); vel.z = new ParticleSystem.MinMaxCurve(-0.03f, 0.03f);
+        var r = ps.GetComponent<ParticleSystemRenderer>();
+        r.renderMode = ParticleSystemRenderMode.Stretch; r.velocityScale = 0.12f; r.lengthScale = 1.35f;
         var size = ps.sizeOverLifetime; size.enabled = true; size.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.EaseInOut(0f, 1f, 1f, 0.2f));
         var col = ps.colorOverLifetime; col.enabled = true; col.color = Fade(Color.white, 0.15f, 0.5f);
-        return ps;
     }
 
     static ParticleSystem Glow(Transform parent, Vector3 at, Material mat)
@@ -237,8 +246,8 @@ static class GerEndingBuilder
         var ps = New(parent, "Glow", at, mat, 3);
         var main = ps.main;
         main.startLifetime = 1.2f; main.startSpeed = 0f;
-        main.startSize = new ParticleSystem.MinMaxCurve(0.32f, 0.42f);
-        main.startColor = new Color(1f, 0.5f, 0.15f, 0.25f);
+        main.startSize = new ParticleSystem.MinMaxCurve(0.45f, 0.6f);
+        main.startColor = new Color(1f, 0.5f, 0.15f, 0.3f);
         var em = ps.emission; em.rateOverTime = 2.5f;
         var col = ps.colorOverLifetime; col.enabled = true; col.color = Fade(Color.white, 0.35f, 0.35f);
         return ps;

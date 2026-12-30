@@ -22,7 +22,7 @@ public class ManzmaaCharacter : MonoBehaviour
     public static ManzmaaCharacter Instance { get; private set; }
 
     public enum Mood { Worried, Hopeful, Happy }
-    public enum Spot { Arrival, Sheep, Beating, Felting, Inside, Door }
+    public enum Spot { Arrival, Sheep, Beating, Felting, Inside, Door, Table }
 
     [Serializable]
     public class BoneTurn
@@ -96,8 +96,6 @@ public class ManzmaaCharacter : MonoBehaviour
     private Vector2 _headTurn;       // yaw, pitch
     private Vector3? _lookPoint;     // set by LookAt
     private bool _lookAtPlayer;      // set by LookAtPlayer
-    private Coroutine _move;         // a GoToWhenUnseen that's waiting
-    private readonly WaitForSeconds _moveCheck = new WaitForSeconds(0.25f);
     private PlayableGraph _graph;
     private AnimationMixerPlayable _mixer;
 
@@ -129,6 +127,20 @@ public class ManzmaaCharacter : MonoBehaviour
 
     // ---- What other scripts use -------------------------------------------------
 
+    /// <summary>The model's root under this object: scaled, feet on the ground. ManzmaaActing moves it.</summary>
+    public Transform Model => _model;
+    public float Height => height;
+    /// <summary>Raised whenever she's put at another spot at once (GoTo), so a walk can stop.</summary>
+    public event Action Teleported;
+
+    /// <summary>How much of a mood is showing now, 0..1.</summary>
+    public float MoodWeight(Mood mood) { MoodLook look = Look(mood); return look != null ? look.Weight : 0f; }
+
+    /// <summary>A bone of the model by name, or null.</summary>
+    public Transform Bone(string bone) => _bones.FirstOrDefault(b => string.Equals(b.name, bone, StringComparison.OrdinalIgnoreCase));
+
+    public IReadOnlyList<SkinnedMeshRenderer> Skins => _skins;
+
     /// <summary>Change the mood, over Mood Seconds or (e.g. behind a fade) at once.</summary>
     public void SetMood(Mood mood, bool instantly = false)
     {
@@ -144,42 +156,23 @@ public class ManzmaaCharacter : MonoBehaviour
     {
         Transform at = SpotAt(spot);
         if (at == null) { Debug.LogWarning($"ManzmaaCharacter: no place set for the {spot} spot.", this); return; }
-        if (_move != null) { StopCoroutine(_move); _move = null; }
         CurrentSpot = spot;
         transform.SetPositionAndRotation(at.position, Quaternion.Euler(0f, at.eulerAngles.y, 0f));
         _headTurn = Vector2.zero;
         LookAsMoodSays();
+        Teleported?.Invoke();
     }
 
-    /// <summary>Go to another spot as soon as the player sees neither where she is nor where she goes,
-    /// so she never pops in or out in view. A later GoTo or GoToWhenUnseen replaces it.</summary>
-    public void GoToWhenUnseen(Spot spot)
-    {
-        if (_move != null) StopCoroutine(_move);
-        _move = isActiveAndEnabled ? StartCoroutine(MoveWhenUnseen(spot)) : null;
-    }
+    /// <summary>On to another spot's part of the story, on foot: ManzmaaGuide walks her there.</summary>
+    public void SetOutFor(Spot spot) => CurrentSpot = spot;
 
-    private System.Collections.IEnumerator MoveWhenUnseen(Spot spot)
+    /// <summary>Stand just here, at once. Meant for when the screen is black.</summary>
+    public void StandAt(Vector3 feet, Vector3 facing)
     {
-        Transform at = SpotAt(spot);
-        if (at == null) { GoTo(spot); yield break; }      // GoTo gives the warning
-        while (InView(transform.position) || InView(at.position)) yield return _moveCheck;
-        _move = null;
-        GoTo(spot);
-    }
-
-    /// <summary>True if any of feet, middle or head at <paramref name="feet"/> is in (or just outside) the player's view.</summary>
-    private bool InView(Vector3 feet)
-    {
-        if (!FindPlayer()) return false;
-        Camera eye = _player.GetComponent<Camera>();
-        if (eye == null) return false;
-        for (int i = 0; i <= 2; i++)
-        {
-            Vector3 v = eye.WorldToViewportPoint(feet + Vector3.up * (height * 0.5f * i));
-            if (v.z > 0f && v.x > -0.2f && v.x < 1.2f && v.y > -0.2f && v.y < 1.2f) return true;
-        }
-        return false;
+        facing.y = 0f;
+        transform.SetPositionAndRotation(feet, facing.sqrMagnitude > 0.001f ? Quaternion.LookRotation(facing) : transform.rotation);
+        _headTurn = Vector2.zero;
+        Teleported?.Invoke();
     }
 
     private Transform SpotAt(Spot spot)

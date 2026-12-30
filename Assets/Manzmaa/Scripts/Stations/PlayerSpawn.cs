@@ -7,9 +7,17 @@ using UnityEngine;
 /// through the same FirstPersonLocomotor path the teleport and FeltingSequence use, so the body
 /// collider moves too. Falls back to moving the camera rig if there is no locomotor. Does nothing
 /// when the scene was reloaded straight into Felting, which puts the player at its own table.
+/// Reloaded into Shearing or Beating (Previous / Restart), the player can start at another place.
 /// </summary>
 public class PlayerSpawn : MonoBehaviour
 {
+    [Tooltip("Where the player starts when the scene is reloaded into shearing / beating. Empty = here.")]
+    [SerializeField] private Transform whenShearing, whenBeating;
+
+    private bool _intoPhase;
+
+    private void Awake() => _intoPhase = PhaseManager.WillSkipIntro;
+
     private IEnumerator Start()
     {
         // Let the rig and locomotor finish their own start-up first.
@@ -17,9 +25,15 @@ public class PlayerSpawn : MonoBehaviour
         yield return null;
 
         // PhaseManager has jumped to the right phase by now (Restart / Previous).
-        if (PhaseManager.Instance != null && PhaseManager.Instance.Current == PhaseManager.Phase.Felting) yield break;
+        if (PhaseManager.Instance != null && PhaseManager.Instance.Current >= PhaseManager.Phase.Felting) yield break;
 
-        var pose = new Pose(transform.position, Quaternion.Euler(0f, transform.eulerAngles.y, 0f));
+        Transform at = transform;
+        if (_intoPhase && PhaseManager.Instance != null)
+        {
+            Transform other = PhaseManager.Instance.Current == PhaseManager.Phase.Beating ? whenBeating : whenShearing;
+            if (other != null) at = other;
+        }
+        var pose = new Pose(at.position, Quaternion.Euler(0f, at.eulerAngles.y, 0f));
         var locomotor = FindAnyObjectByType<FirstPersonLocomotor>();
         if (locomotor != null)
         {

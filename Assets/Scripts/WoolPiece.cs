@@ -48,6 +48,32 @@ public class WoolPiece : MonoBehaviour
             MarkSettled();
     }
 
+    // Five sheep leave some 850 pieces behind. Only the newest stay, for the Quest's sake. The older ones
+    // are switched off, not destroyed: the sheep's grab components still know their colliders.
+    private const int MostOnGround = 220;
+    private static readonly System.Collections.Generic.Queue<WoolPiece> _onGround = new System.Collections.Generic.Queue<WoolPiece>();
+
+    private void KeepGroundTidy()
+    {
+        _onGround.Enqueue(this);
+        while (_onGround.Count > MostOnGround)
+        {
+            WoolPiece old = _onGround.Dequeue();
+            if (old != null && old.isActiveAndEnabled | old.gameObject.activeInHierarchy) old.StartCoroutine(old.ShrinkAway());
+        }
+    }
+
+    private System.Collections.IEnumerator ShrinkAway()
+    {
+        Vector3 size = transform.localScale;
+        for (float t = 0f; t < 1f; t += Time.deltaTime / 0.5f)
+        {
+            transform.localScale = size * (1f - t);
+            yield return null;
+        }
+        gameObject.SetActive(false);
+    }
+
     private void MarkSettled()
     {
         if (isSettled) return;
@@ -59,6 +85,7 @@ public class WoolPiece : MonoBehaviour
             ManzmaaFeedback.Instance?.RegisterWoolLanded();
         }
 
+        KeepGroundTidy();
         enabled = false; // settled for good — stop watching
     }
 }

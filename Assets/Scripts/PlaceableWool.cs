@@ -144,6 +144,7 @@ public class PlaceableWool : MonoBehaviour
         foreach (var interactable in GetComponentsInChildren<DistanceGrabInteractable>(true)) interactable.enabled = false;
         foreach (var interactable in GetComponentsInChildren<Oculus.Interaction.HandGrab.DistanceHandGrabInteractable>(true)) interactable.enabled = false;
 
+        if (_wool.Wetness <= 0f) _wool.DryPuff = 1.22f;     // dry wool fills its square
         Placed?.Invoke(this);
     }
 

@@ -4,19 +4,18 @@ using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Manzmaa.EditorTools
 {
     /// <summary>
     /// Tools/Manzmaa/Build Feedback HUD (safe to re-run; it replaces its own FeedbackHUD object):
     /// the head-locked parts ManzmaaFeedback shows, in the same felt look as the nav HUD panel.
-    ///   - InstructionStrip: a cream felt strip low in the view with the instruction text on it
-    ///   - Sticker_Persistent: the small "fighting" sticker, bottom left
-    ///   - Sticker_Transient: the big "good" sticker that pops up left of centre
+    ///   - InstructionStrip: a cream felt strip low in the view with the instruction text on it. Only for
+    ///     when there's no speech bubble next to Manzmaa (see ManzmaaFeedback)
+    ///   - Start: the "Let's help Manzmaa" button that begins the game (ArrivalSequence shows it)
     ///   - EndRestart: a large copy of the nav HUD's Restart button, shown once everything is done
     ///   - HudLookDown on the root: keeps the strip and the button above the felting table when looking down
-    /// It then fills in ManzmaaFeedback's references. Move or resize the objects afterwards as you like;
+    /// It then fills in ManzmaaFeedback's and ArrivalSequence's references. Move or resize the objects afterwards as you like;
     /// the canvas is in millimetres (1 unit = 1 mm), at ViewDistance in front of the eyes.
     /// </summary>
     public static class FeedbackHudBuilder
@@ -29,10 +28,9 @@ namespace Manzmaa.EditorTools
         // Millimetres on the canvas.
         static readonly Vector2 StripSize = new Vector2(640f, 124f);
         static readonly Vector2 StripPos = new Vector2(0f, -262f);
-        static readonly Vector2 PersistentSize = new Vector2(120f, 130f);
-        static readonly Vector2 PersistentPos = new Vector2(-405f, -255f);
-        static readonly Vector2 TransientSize = new Vector2(250f, 300f);
-        static readonly Vector2 TransientPos = new Vector2(-235f, 40f);
+        const string StartText = "Let's help Manzmaa";
+        static readonly Vector2 StartSize = new Vector2(400f, 112f);
+        static readonly Vector2 StartPos = new Vector2(0f, -190f);
         const float EndButtonWidth = 260f;
         const float EndScale = 2.5f;            // ManzmaaFeedback.endRestartScale
         const float PanelUnit = 280f;           // the nav panel's model scale (0.28), so the felt fibres match
@@ -92,12 +90,6 @@ namespace Manzmaa.EditorTools
             text.enabled = false;
             backing.gameObject.SetActive(false);
 
-            // ---- stickers
-            var fighting = StickerSprite("Assets/Manzmaa/Fighting.png", log);
-            var good = StickerSprite("Assets/Manzmaa/Good.png", log);
-            Image persistent = NewSticker("Sticker_Persistent", rootRect, PersistentPos, PersistentSize);
-            Image transient = NewSticker("Sticker_Transient", rootRect, TransientPos, TransientSize);
-
             // ---- end Restart button: a copy of the nav HUD's, so it looks and works the same
             RectTransform end = NewRect("EndRestart", rootRect, Vector2.zero, new Vector2(100f, 66f));
             FeltButton source = null;
@@ -119,16 +111,14 @@ namespace Manzmaa.EditorTools
             else log.AppendLine("  Btn_Restart not found on the NavHUD: the end button is empty.");
             end.gameObject.SetActive(false);
 
+            FeltButton start = StartButton(rootRect, text.font);
+
             AddLookDown(root, backing.gameObject, end.gameObject);
 
             // ---- wire it up
             var so = new SerializedObject(feedback);
             so.FindProperty("subtitleText").objectReferenceValue = text;
             so.FindProperty("subtitleBacking").objectReferenceValue = backing.gameObject;
-            so.FindProperty("persistentStickerImage").objectReferenceValue = persistent;
-            so.FindProperty("transientStickerImage").objectReferenceValue = transient;
-            if (fighting != null) so.FindProperty("fightingSticker").objectReferenceValue = fighting;
-            if (good != null) so.FindProperty("goodSticker").objectReferenceValue = good;
             so.FindProperty("restartButton").objectReferenceValue = end;
             so.FindProperty("endRestartCenteredPos").vector2Value = Vector2.zero;
             so.FindProperty("endRestartScale").floatValue = EndScale;
@@ -136,6 +126,15 @@ namespace Manzmaa.EditorTools
             so.FindProperty("navPanel").objectReferenceValue = nav;
             so.FindProperty("showBeat3Subtitle").boolValue = false;
             so.ApplyModifiedProperties();
+
+            var arrival = Object.FindAnyObjectByType<ArrivalSequence>(FindObjectsInactive.Include);
+            if (arrival != null)
+            {
+                var a = new SerializedObject(arrival);
+                a.FindProperty("startButton").objectReferenceValue = start;
+                a.ApplyModifiedProperties();
+            }
+            else log.AppendLine("  No ArrivalSequence in the scene: the start button isn't used.");
 
             EditorSceneManager.MarkSceneDirty(root.scene);
             AssetDatabase.SaveAssets();
@@ -163,15 +162,41 @@ namespace Manzmaa.EditorTools
             return rt;
         }
 
-        static Image NewSticker(string name, RectTransform parent, Vector2 pos, Vector2 size)
+        /// <summary>The start button: like the Restart button (blue felt, cream on it), with words.</summary>
+        static FeltButton StartButton(RectTransform root, TMP_FontAsset font)
         {
-            RectTransform rt = NewRect(name, parent, pos, size);
-            TiltToEyes(rt);
-            var img = rt.gameObject.AddComponent<Image>();
-            img.preserveAspect = true;
-            img.raycastTarget = false;
-            img.enabled = false;
-            return img;
+            RectTransform holder = NewRect("Start", root, StartPos, StartSize);
+            TiltToEyes(holder);
+            var button = new GameObject("Btn_LetsHelp").transform;
+            button.SetParent(holder, false);
+            Vector2 s = StartSize / PanelUnit;
+            const float depth = 0.05f;
+            AddMesh(button, "Felt", "Hud_Start_Button", Slab(s, 0.12f, depth, 0.016f), "M_Felt_Blue", 0f);
+            AddMesh(button, "Stitching", "Hud_Start_Stitching", Stitches(s - Vector2.one * 0.07f, 0.09f, depth + 0.002f), "M_Felt_Cream", 0f);
+
+            RectTransform words = NewRect("Words", (RectTransform)holder, Vector2.zero, StartSize - new Vector2(44f, 36f));
+            words.SetParent(button, false);
+            words.localPosition = new Vector3(0f, 0f, -(depth + 0.004f) * PanelUnit);
+            var text = words.gameObject.AddComponent<TextMeshProUGUI>();
+            if (font != null) text.font = font;
+            text.text = StartText;
+            text.enableAutoSizing = true;
+            text.fontSizeMin = 20f;
+            text.fontSizeMax = 40f;
+            text.fontStyle = FontStyles.Bold;
+            text.color = new Color(0.98f, 0.94f, 0.84f, 1f);
+            text.alignment = TextAlignmentOptions.Center;
+            text.raycastTarget = false;
+
+            var box = button.gameObject.AddComponent<BoxCollider>();
+            box.size = new Vector3(StartSize.x, StartSize.y, depth * PanelUnit);
+            box.center = new Vector3(0f, 0f, -depth * PanelUnit * 0.5f);
+            var felt = button.gameObject.AddComponent<FeltButton>();
+            var so = new SerializedObject(felt);
+            so.FindProperty("pressDepth").floatValue = 7f;     // millimetres here
+            so.ApplyModifiedProperties();
+            holder.gameObject.SetActive(false);
+            return felt;
         }
 
         /// <summary>Turn a piece that sits off-centre so it faces the eyes.</summary>
@@ -179,101 +204,6 @@ namespace Manzmaa.EditorTools
         {
             Vector3 fromEye = new Vector3(rt.anchoredPosition.x, rt.anchoredPosition.y, ViewDistance * 1000f);
             rt.localRotation = Quaternion.LookRotation(fromEye, Vector3.up);
-        }
-
-        /// <summary>The cut-out copy of a sticker (made here if it's missing). The original pictures have a
-        /// solid white background, which would show as a white box in the headset; they're left untouched.
-        /// Mipmaps on and 1024 px at most, because it's shown small and would shimmer otherwise.</summary>
-        static Sprite StickerSprite(string sourcePath, StringBuilder log)
-        {
-            string name = System.IO.Path.GetFileNameWithoutExtension(sourcePath);
-            EnsureArtFolder();
-            string path = ArtFolder + "/" + name + "_Cutout.png";
-            if (!System.IO.File.Exists(path))
-            {
-                if (!System.IO.File.Exists(sourcePath)) { log.AppendLine("  Missing sticker " + sourcePath); return null; }
-                System.IO.File.WriteAllBytes(path, CutOut(System.IO.File.ReadAllBytes(sourcePath)));
-                AssetDatabase.ImportAsset(path);
-                log.AppendLine("  Made " + path);
-            }
-            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
-            if (importer.textureType != TextureImporterType.Sprite || !importer.mipmapEnabled || importer.maxTextureSize != 1024)
-            {
-                importer.textureType = TextureImporterType.Sprite;
-                importer.spriteImportMode = SpriteImportMode.Single;
-                importer.alphaIsTransparency = true;
-                importer.mipmapEnabled = true;
-                importer.maxTextureSize = 1024;
-                importer.SaveAndReimport();
-            }
-            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
-        }
-
-        /// <summary>Make the white background that touches the picture's border transparent (whites inside
-        /// the figure, like the eyes, stay), then pull the edge in a little and soften it.</summary>
-        static byte[] CutOut(byte[] png)
-        {
-            const int pullIn = 3, soften = 2;
-            var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
-            tex.LoadImage(png);
-            int w = tex.width, h = tex.height;
-            var px = tex.GetPixels32();
-            var background = new bool[px.Length];
-            var queue = new Queue<int>();
-
-            void Visit(int x, int y)
-            {
-                if (x < 0 || y < 0 || x >= w || y >= h) return;
-                int i = y * w + x;
-                if (background[i] || Mathf.Min(px[i].r, Mathf.Min(px[i].g, px[i].b)) < 238) return;
-                background[i] = true;
-                queue.Enqueue(i);
-            }
-
-            for (int x = 0; x < w; x++) { Visit(x, 0); Visit(x, h - 1); }
-            for (int y = 0; y < h; y++) { Visit(0, y); Visit(w - 1, y); }
-            while (queue.Count > 0)
-            {
-                int i = queue.Dequeue(), x = i % w, y = i / w;
-                Visit(x - 1, y); Visit(x + 1, y); Visit(x, y - 1); Visit(x, y + 1);
-            }
-
-            for (int step = 0; step < pullIn; step++)
-            {
-                var grown = (bool[])background.Clone();
-                for (int y = 0; y < h; y++)
-                    for (int x = 0; x < w; x++)
-                    {
-                        if (!background[y * w + x]) continue;
-                        if (x > 0) grown[y * w + x - 1] = true;
-                        if (x < w - 1) grown[y * w + x + 1] = true;
-                        if (y > 0) grown[(y - 1) * w + x] = true;
-                        if (y < h - 1) grown[(y + 1) * w + x] = true;
-                    }
-                background = grown;
-            }
-
-            var result = new Color32[px.Length];
-            for (int y = 0; y < h; y++)
-                for (int x = 0; x < w; x++)
-                {
-                    int solid = 0, total = 0;
-                    for (int dy = -soften; dy <= soften; dy++)
-                        for (int dx = -soften; dx <= soften; dx++)
-                        {
-                            int nx = x + dx, ny = y + dy;
-                            total++;
-                            if (nx >= 0 && ny >= 0 && nx < w && ny < h && !background[ny * w + nx]) solid++;
-                        }
-                    Color32 c = px[y * w + x];
-                    c.a = (byte)(255 * solid / total);
-                    result[y * w + x] = c;
-                }
-            tex.SetPixels32(result);
-            tex.Apply();
-            byte[] output = tex.EncodeToPNG();
-            Object.DestroyImmediate(tex);
-            return output;
         }
 
         static void EnsureArtFolder()

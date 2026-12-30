@@ -20,7 +20,12 @@ public class SheepWanderer : MonoBehaviour
 
     [Header("Facing")]
     [SerializeField] private bool flipModelForward = true;
-    [SerializeField] private float turnSpeedDegPerSec = 720f;
+    [SerializeField] private float turnSpeedDegPerSec = 160f;
+
+    [Header("Feet")]
+    [Tooltip("How fast the walk animation's feet sweep the ground when it plays at normal speed (m/s). The animation " +
+             "plays as fast as the sheep really goes, so the feet stay where they step.")]
+    [SerializeField, Min(0.05f)] private float walkClipSpeed = 0.56f;
 
     [Header("Physics")]
     [SerializeField] private float bodyMass = 30f;
@@ -64,6 +69,11 @@ public class SheepWanderer : MonoBehaviour
     private bool _toRiver;
     private float _stuckCheckAt;
     private Vector3 _stuckCheckPos;
+    private Vector3 _lastPosition;
+    private float _lastYaw;
+    private float _steps;            // how fast the feet have to go, m/s
+    private float _stillFor;
+    private bool _standing;          // it can't get on for a moment, so it stands instead of walking on the spot
 
     /// <summary>NavMesh area that only sheep avoid (the workshop and the gers).</summary>
     public const string BlockedArea = "SheepBlocked";
@@ -121,6 +131,8 @@ public class SheepWanderer : MonoBehaviour
         if (_animator != null) _animator.speed = normalAnimSpeed;
         SnapToNavMesh();
         _navMeshY = transform.position.y;
+        _lastPosition = transform.position;
+        _lastYaw = transform.eulerAngles.y;
         _idleUntil = Time.time + Random.Range(0f, maxIdleSeconds);
         _nextAnimationCheck = Time.time + walkPhaseDuration;
     }
@@ -195,6 +207,10 @@ public class SheepWanderer : MonoBehaviour
         // Y is locked by RigidbodyConstraints.FreezePositionY, so we don't touch position directly
         // (setting rb.position teleports through colliders — that's why sheep used to phase through fences).
         Vector3 desired = _agent.desiredVelocity;
+        desired.y = 0f;
+        // It goes slowly until it looks where it's going, so it doesn't slide sideways.
+        Vector3 ahead = flipModelForward ? -transform.forward : transform.forward;
+        desired *= Mathf.Lerp(0.2f, 1f, Mathf.InverseLerp(0.3f, 0.95f, Vector3.Dot(ahead, desired.normalized)));
         _rb.linearVelocity = new Vector3(desired.x, 0f, desired.z);
 
         // Tell the agent where the rigidbody actually is, so pathfinding stays correct after collisions
@@ -202,6 +218,38 @@ public class SheepWanderer : MonoBehaviour
     }
 
     void LateUpdate()
+    {
+        TurnToPath();
+        MatchFeet();
+    }
+
+    /// <summary>Plays the walk as fast as the sheep really goes (turning takes steps too), and lets it stand when it doesn't get on.</summary>
+    private void MatchFeet()
+    {
+        Vector3 moved = transform.position - _lastPosition;
+        float turned = Mathf.Abs(Mathf.DeltaAngle(_lastYaw, transform.eulerAngles.y)) * Mathf.Deg2Rad;
+        _lastPosition = transform.position;
+        _lastYaw = transform.eulerAngles.y;
+        moved.y = 0f;
+        if (_animator == null || Time.deltaTime <= 0f || _activeGrabs > 0) return;
+
+        float now = moved.magnitude + turned * 0.15f;
+        now = moved.magnitude > 0.5f ? 0f : now / Time.deltaTime;          // a jump that long isn't walking
+        _steps = Mathf.Lerp(_steps, now, 1f - Mathf.Exp(-6f * Time.deltaTime));
+        if (_isIdling) return;
+
+        _stillFor = _steps < 0.06f ? _stillFor + Time.deltaTime : 0f;
+        if (!_standing && _stillFor > 0.3f)
+        {
+            _standing = true;
+            _animator.speed = normalAnimSpeed;
+            if (!string.IsNullOrEmpty(idleStateName)) _animator.CrossFadeInFixedTime(idleStateName, animationCrossfade);
+        }
+        else if (_standing && _steps > 0.1f) PlayWalkAnimation();
+        if (!_standing) _animator.speed = Mathf.Clamp(_steps / walkClipSpeed, 0.15f, 2f) * normalAnimSpeed;
+    }
+
+    private void TurnToPath()
     {
         if (_activeGrabs > 0 || _agent == null || !_agent.enabled || !_agent.isOnNavMesh) return;
         if (!_agent.hasPath || _agent.velocity.sqrMagnitude < 0.0025f) return;
@@ -305,6 +353,24 @@ public class SheepWanderer : MonoBehaviour
             sheep.GoToRiver();
     }
 
+    /// <summary>The sheep still on their way are at the river at once. Only for under black: they jump.</summary>
+    public static void PutAllAtRiver()
+    {
+        var pasture = RiverPasture.Instance;
+        if (pasture == null) return;
+        foreach (var sheep in FindObjectsByType<SheepWanderer>(FindObjectsSortMode.None))
+        {
+            sheep.GoToRiver();
+            if (sheep._activeGrabs > 0 || sheep._agent == null || !sheep._agent.isActiveAndEnabled) continue;
+            if (pasture.DistanceToWater(sheep.transform.position) < 15f) continue;       // it's there already
+            if (!pasture.TryPickSpot(sheep.transform.position, sheep._areaMask, out Vector3 spot)) continue;
+            if (sheep._rb != null) sheep._rb.position = spot;
+            sheep.transform.position = spot;
+            sheep._agent.Warp(spot);
+            sheep.PickNewDestination();
+        }
+    }
+
     private void PickNewDestination()
     {
         var pasture = RiverPasture.Instance;
@@ -378,12 +444,16 @@ public class SheepWanderer : MonoBehaviour
         // stops feeding velocity into the Rigidbody.
         if (_agent != null && _agent.isOnNavMesh) _agent.ResetPath();
 
+        if (_animator != null) _animator.speed = normalAnimSpeed;
+        if (_standing) { _standing = false; return; }                       // it stands already
         if (_animator != null && !string.IsNullOrEmpty(idleStateName))
             _animator.CrossFadeInFixedTime(idleStateName, animationCrossfade);
     }
 
     private void PlayWalkAnimation()
     {
+        _standing = false;
+        _stillFor = 0f;
         if (_animator == null) return;
         if (string.IsNullOrEmpty(walkStateName)) return;
         _animator.CrossFadeInFixedTime(walkStateName, animationCrossfade);

@@ -2,9 +2,13 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Drives the intro tutorial: shows one StepPanel at a time, plays its
-/// narration clip, and waits for a per-step input "gate" before advancing.
-/// The final step auto-advances and fades the whole canvas out.
+/// The step from the intro into the game. The story starts it with <see cref="Begin"/> when the player
+/// presses the start button (ArrivalSequence): it then switches on the persistent HUD and the clippers
+/// and tells ManzmaaFeedback that the intro is over.
+///
+/// It can first show the controller pictures (Begin(true)): one StepPanel at a time with its narration
+/// clip, waiting for a per-step input "gate" before advancing. The final step auto-advances and fades
+/// the whole canvas out.
 /// </summary>
 [RequireComponent(typeof(CanvasGroup))]
 public class TutorialSequence : MonoBehaviour
@@ -24,6 +28,9 @@ public class TutorialSequence : MonoBehaviour
 
     [Tooltip("Extra CanvasGroups faded out together with the tutorial (e.g. the dim overlay).")]
     [SerializeField] private CanvasGroup[] extraFadeGroups;
+
+    [Tooltip("The Skip button. Only shows with the controller pictures.")]
+    [SerializeField] private GameObject skipButton;
 
     [Tooltip("Optional 3D dim sphere; its material alpha fades to 0 then the object is disabled on completion.")]
     [SerializeField] private Renderer dimSphereRenderer;
@@ -73,9 +80,10 @@ public class TutorialSequence : MonoBehaviour
 
         if (_holding)
         {
-            // The arrival runs first: no panel, no dimming, no voice. Only the Skip button shows.
+            // The arrival runs first, with its own start button: nothing of this shows.
             if (stepPanels != null)
                 foreach (var p in stepPanels) if (p != null) p.SetActive(false);
+            if (skipButton != null) skipButton.SetActive(false);
             if (dimSphereRenderer != null) dimSphereRenderer.gameObject.SetActive(false);
             return;
         }
@@ -86,17 +94,20 @@ public class TutorialSequence : MonoBehaviour
     /// <summary>ArrivalSequence calls this in Awake: wait for <see cref="Begin"/> instead of starting.</summary>
     public void HoldForArrival() => _holding = true;
 
-    /// <summary>Start the held tutorial: the dim sphere fades in and the first step shows.</summary>
-    public void Begin()
+    /// <summary>The player has pressed the start button: into the game at once, or first the controller
+    /// pictures (grip, left stick, right stick) with the view dimmed.</summary>
+    public void Begin(bool controllerGuide = false)
     {
         if (!_holding || _completing) return;
         _holding = false;
+        if (!controllerGuide || stepPanels == null || stepPanels.Length < 3) { Finish(); return; }
+        if (skipButton != null) skipButton.SetActive(true);
         if (dimSphereRenderer != null)
         {
             dimSphereRenderer.gameObject.SetActive(true);
             StartCoroutine(FadeDimIn(dimSphereRenderer.material));
         }
-        GoToStep(0);
+        GoToStep(1);     // 0 is the old start panel
     }
 
     private IEnumerator FadeDimIn(Material sphereMat)
@@ -241,31 +252,30 @@ public class TutorialSequence : MonoBehaviour
             yield return null;
         }
 
-        ApplyFadeAlpha(0f);
         if (sphereMat != null) SetMatAlpha(sphereMat, 0f);
-        SetGroupNonInteractive(tutorialGroup);
-        if (extraFadeGroups != null)
-            foreach (var g in extraFadeGroups) SetGroupNonInteractive(g);
+        Finish();
+    }
 
-        if (dimSphereRenderer != null)
-            dimSphereRenderer.gameObject.SetActive(false);
-
-        if (revealOnComplete != null)
-            foreach (var go in revealOnComplete)
-                if (go != null) go.SetActive(true);
-
-        if (!_finished)
-        {
-            _finished = true;
-            ManzmaaFeedback.Instance?.OnTutorialComplete();
-        }
-
+    /// <summary>The intro is over: everything of it goes, the game's own things come.</summary>
+    private void Finish()
+    {
+        bool first = !_finished;
+        CloseAndReveal();
+        if (first) ManzmaaFeedback.Instance?.OnTutorialComplete();
         Ended?.Invoke();
         gameObject.SetActive(false);
     }
 
     /// <summary>End the tutorial at once, silently (no skip sound, no completion cue).</summary>
     private void FinishInstantly()
+    {
+        CloseAndReveal();
+        ManzmaaFeedback.Instance?.OnTutorialSkippedOnReload();
+        Ended?.Invoke();
+        gameObject.SetActive(false);
+    }
+
+    private void CloseAndReveal()
     {
         _completing = true;
         _finished = true;
@@ -280,9 +290,6 @@ public class TutorialSequence : MonoBehaviour
         if (revealOnComplete != null)
             foreach (var go in revealOnComplete)
                 if (go != null) go.SetActive(true);
-        ManzmaaFeedback.Instance?.OnTutorialSkippedOnReload();
-        Ended?.Invoke();
-        gameObject.SetActive(false);
     }
 
     private static void SetMatAlpha(Material m, float a)

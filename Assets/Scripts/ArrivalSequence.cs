@@ -3,53 +3,66 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// The arrival, before the control tutorial: the view fades in from black inside the bare ger frame,
-/// Manzmaa stands worried and looks at the empty walls, and the player has a moment to look round.
-/// Then she glances at the player and the existing <see cref="TutorialSequence"/> starts.
+/// The arrival, before the game: the view fades in from black in front of the empty place where the ger will
+/// stand, with Manzmaa beside the player. She tells that the ger is built now, and it is (GerStory), up to where
+/// the felt should come. "We don't have the felt!" Then one button appears: "Let's help Manzmaa". Pressing it
+/// starts the game.
+///
+/// Without a GerStory in the scene she looks round and greets the player instead.
 ///
 /// Runs on a fresh start only (first start, Previous from Shearing, Restart after the end). When the
-/// nav HUD reloads into a phase it does nothing, like the tutorial. The tutorial's Skip button skips
-/// both. Nothing is shown or said: the Arrival story hook (<see cref="ManzmaaStoryHooks"/>) is told
-/// when the view is open, for a line to be added later.
+/// nav HUD reloads into a phase it does nothing. The Arrival story hook (<see cref="ManzmaaStoryHooks"/>)
+/// is told when the view is open.
 /// </summary>
 public class ArrivalSequence : MonoBehaviour
 {
     public static ArrivalSequence Instance { get; private set; }
 
     [SerializeField] private TutorialSequence tutorial;
+    [Tooltip("The \"Let's help Manzmaa\" button (Tools/Manzmaa/Build Feedback HUD makes it). Off in the scene.")]
+    [SerializeField] private FeltButton startButton;
+    [Tooltip("Show the controller pictures (grip, left stick, right stick) after the start button.")]
+    [SerializeField] private bool controllerGuide = false;
 
     [Header("Timing")]
     [Tooltip("Seconds for the view to fade in from black.")]
     [SerializeField, Min(0.1f)] private float fadeInSeconds = 2f;
-    [Tooltip("Seconds to look around after the fade, before the tutorial starts by itself.")]
-    [SerializeField, Min(0f)] private float lookAroundSeconds = 8f;
-    [Tooltip("A trigger press starts the tutorial sooner (once the view has faded in).")]
-    [SerializeField] private bool triggerStartsSooner = true;
+    [Tooltip("Seconds after Manzmaa begins her greeting before the start button appears.")]
+    [SerializeField, Min(0f)] private float buttonAfter = 2.5f;
 
     [Header("Manzmaa")]
     [Tooltip("Points Manzmaa looks at in turn, in her own space (x right, y up, z ahead of her): the empty walls and roof.")]
     [SerializeField] private Vector3[] lookAround = { new Vector3(-1.4f, 2.1f, 2.2f), new Vector3(1.4f, 2.0f, 2.2f) };
     [Tooltip("Seconds on each of those points.")]
     [SerializeField, Min(0.5f)] private float secondsPerLook = 2.5f;
-    [Tooltip("Seconds she looks at the player before the tutorial starts, and for a moment after.")]
-    [SerializeField, Min(0f)] private float glanceSeconds = 1.2f;
+    [Tooltip("What Manzmaa says in her bubble when she notices the player. Empty = nothing.")]
+    [TextArea] [SerializeField] private string greeting = "Hello! I'm Manzmaa. Winter is coming and my ger has no felt. Will you help me make some?";
+    [Tooltip("Seconds after the view opens before she says it.")]
+    [SerializeField, Min(0f)] private float greetAfter = 2.5f;
+
+    [Header("The building of the ger (GerStory)")]
+    [Tooltip("What she says before the ger is built.")]
+    [TextArea] [SerializeField] private string buildLine = "Look, this is how our ger is built.";
+    [Tooltip("What she says when the building stops.")]
+    [TextArea] [SerializeField] private string missingLine = "Oh no! We don't have the felt!";
+    [Tooltip("Seconds after the view opens before her first line, and the time to read a line once she has said it.")]
+    [SerializeField, Min(0f)] private float lineAfter = 1.2f, readSeconds = 1.5f;
 
     [Header("Music")]
     [Tooltip("The background music fades in with the view.")]
     [SerializeField] private bool fadeInMusic = true;
 
-    /// <summary>True from the fade-in until the tutorial starts (or is skipped).</summary>
+    /// <summary>True from the fade-in until the start button is pressed.</summary>
     public bool IsRunning { get; private set; }
 
-    /// <summary>Raised once, when the tutorial starts or the arrival is skipped.</summary>
+    /// <summary>Raised once, when the start button is pressed.</summary>
     public event Action Finished;
-
-    private bool _skipped;
 
     private void Awake()
     {
         if (Instance != null && Instance != this) { Destroy(this); return; }
         Instance = this;
+        if (startButton != null) startButton.transform.parent.gameObject.SetActive(false);
 
         // Reloaded into a phase by the nav HUD: no arrival (the tutorial skips itself too).
         if (PhaseManager.WillSkipIntro || tutorial == null)
@@ -61,8 +74,7 @@ public class ArrivalSequence : MonoBehaviour
 
         IsRunning = true;
         tutorial.HoldForArrival();
-        tutorial.Ended += OnTutorialEnded;
-        tutorial.Skipped += OnTutorialEnded;
+        if (startButton != null) startButton.onPressed.AddListener(StartStory);
 
         // Black from the very first frame: OVRScreenFade fades in by itself when it starts.
         OVRScreenFade fade = PhaseManager.GetOrAddScreenFade();
@@ -83,7 +95,7 @@ public class ArrivalSequence : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (tutorial != null) { tutorial.Ended -= OnTutorialEnded; tutorial.Skipped -= OnTutorialEnded; }
+        if (startButton != null) startButton.onPressed.RemoveListener(StartStory);
         if (Instance == this) Instance = null;
     }
 
@@ -93,16 +105,15 @@ public class ArrivalSequence : MonoBehaviour
         if (manzmaa != null)
         {
             manzmaa.GoTo(ManzmaaCharacter.Spot.Arrival);
-            manzmaa.SetMood(ManzmaaCharacter.Mood.Worried, true);
+            manzmaa.SetMood(GerStory.Instance != null ? ManzmaaCharacter.Mood.Hopeful : ManzmaaCharacter.Mood.Worried, true);
         }
+        if (GerStory.Instance != null) { yield return ShowBuilding(manzmaa); yield break; }
 
-        // Looking around: Manzmaa looks from one empty wall to the next.
-        float started = Time.time;
-        float open = started + fadeInSeconds;
-        float end = open + lookAroundSeconds;
+        // Looking around: Manzmaa looks from one empty wall to the next, until she notices the player.
+        float started = Time.time, open = started + fadeInSeconds;
         bool told = false;
         int look = -1;
-        while (Time.time < end - glanceSeconds)
+        while (Time.time < open + greetAfter)
         {
             if (!told && Time.time >= open)
             {
@@ -112,34 +123,68 @@ public class ArrivalSequence : MonoBehaviour
             int next = lookAround.Length == 0 ? -1 : (int)((Time.time - started) / secondsPerLook) % lookAround.Length;
             if (manzmaa != null && next >= 0 && next != look)
                 manzmaa.LookAt(manzmaa.transform.TransformPoint(lookAround[look = next]));
-            if (triggerStartsSooner && Time.time >= open + 0.5f && TriggerPressed())
-                break;
             yield return null;
         }
-        if (!told) ManzmaaStoryHooks.Instance?.Tell(ManzmaaStoryHooks.Moment.Arrival);
-
-        // A glance at the player, then the tutorial.
-        if (manzmaa != null) manzmaa.LookAtPlayer();
-        yield return new WaitForSeconds(glanceSeconds);
-        IsRunning = false;
-        tutorial.Begin();
-        Finished?.Invoke();
-        yield return new WaitForSeconds(glanceSeconds);
-        if (manzmaa != null && !_skipped) manzmaa.LookAsMoodSays();
+        if (!string.IsNullOrEmpty(greeting)) ManzmaaFeedback.Instance?.ShowInstruction(greeting, ManzmaaActing.Gesture.Wave);
+        else if (manzmaa != null) manzmaa.LookAtPlayer();
+        yield return new WaitForSeconds(buttonAfter);
+        yield return ShowButton();
     }
 
-    private static bool TriggerPressed() =>
-        OVRInput.GetDown(OVRInput.RawButton.LIndexTrigger) || OVRInput.GetDown(OVRInput.RawButton.RIndexTrigger);
-
-    // Skip pressed during the arrival: it's over as well.
-    private void OnTutorialEnded()
+    /// <summary>Manzmaa's two lines, with the frame of the ger being built in between.</summary>
+    private IEnumerator ShowBuilding(ManzmaaCharacter manzmaa)
     {
-        if (!IsRunning) return;
+        GerStory story = GerStory.Instance;
+        if (manzmaa != null) manzmaa.LookAtPlayer();
+        yield return new WaitForSeconds(fadeInSeconds);
+        ManzmaaStoryHooks.Instance?.Tell(ManzmaaStoryHooks.Moment.Arrival);
+        yield return new WaitForSeconds(lineAfter);
+
+        yield return Say(buildLine, ManzmaaActing.Gesture.Wave);
+        ManzmaaFeedback.Instance?.HideInstruction();
+        story.IntroFinished();
+        while (story.Now == GerStory.Part.Frame) yield return null;
+
+        if (manzmaa != null) manzmaa.SetMood(ManzmaaCharacter.Mood.Worried);
+        yield return Say(missingLine, ManzmaaActing.Gesture.Talk);
+        story.MissingFinished();        // the line stays up beside the button
+        yield return ShowButton();
+    }
+
+    private IEnumerator Say(string line, ManzmaaActing.Gesture gesture)
+    {
+        ManzmaaFeedback.Instance?.ShowInstruction(line, gesture);
+        yield return null;
+        while (ManzmaaActing.Instance != null && ManzmaaActing.Instance.IsSpeaking) yield return null;
+        yield return new WaitForSeconds(readSeconds);
+    }
+
+    private IEnumerator ShowButton()
+    {
+        if (startButton == null) { StartStory(); yield break; }
+        Transform button = startButton.transform.parent;
+        button.gameObject.SetActive(true);
+        for (float t = 0f; t < 1f; t += Time.deltaTime / 0.3f)
+        {
+            button.localScale = Vector3.one * Mathf.Lerp(0.6f, 1f, 1f - (1f - t) * (1f - t));
+            yield return null;
+        }
+        button.localScale = Vector3.one;
+    }
+
+    /// <summary>The start button: off to help Manzmaa.</summary>
+    [ContextMenu("Test: Start button (Play mode)")]
+    public void StartStory()
+    {
+        if (!Application.isPlaying || !IsRunning) return;
         IsRunning = false;
-        _skipped = true;
         StopAllCoroutines();
         if (fadeInMusic) StartCoroutine(FadeInMusic(0.5f));
+        if (startButton != null) startButton.transform.parent.gameObject.SetActive(false);
+        ManzmaaCharacter.Instance?.SetMood(ManzmaaCharacter.Mood.Hopeful);
         ManzmaaCharacter.Instance?.LookAsMoodSays();
+        ManzmaaFeedback.Instance?.HideInstruction();
+        tutorial.Begin(controllerGuide);
         Finished?.Invoke();
     }
 
@@ -157,17 +202,5 @@ public class ArrivalSequence : MonoBehaviour
             yield return null;
         }
         music.volume = full;
-    }
-
-    [ContextMenu("Test: Start the tutorial now (Play mode)")]
-    private void TestStartNow()
-    {
-        if (!Application.isPlaying || !IsRunning) return;
-        StopAllCoroutines();
-        IsRunning = false;
-        ManzmaaCharacter.Instance?.LookAsMoodSays();
-        if (fadeInMusic) StartCoroutine(FadeInMusic(0.3f));
-        tutorial.Begin();
-        Finished?.Invoke();
     }
 }

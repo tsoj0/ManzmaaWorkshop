@@ -37,6 +37,12 @@ public class WetWool : MonoBehaviour
     static readonly float[] StageHeights =
         { 0.107f, 0.087f, 0.070f, 0.054f, 0.041f, 0.031f, 0.023f, 0.018f, 0.015f, 0.015f, 0.015f };
 
+    /// <summary>How much wider the tuft looks while it's dry (1 = as modelled). It settles to its own
+    /// size as it gets wet, so soaked neighbours still just touch.</summary>
+    public float DryPuff { get => dryPuff; set { dryPuff = value; Apply(ShownWetness); } }
+    float dryPuff = 1f;
+    Vector3 modelScale;
+
     SkinnedMeshRenderer rend;
     BoxCollider box;
     Vector3 dryBoxSize, dryBoxCenter;
@@ -47,6 +53,7 @@ public class WetWool : MonoBehaviour
     void Awake()
     {
         rend = GetComponentInChildren<SkinnedMeshRenderer>();
+        modelScale = rend.transform.localScale;
         for (int s = 1; s <= StageCount; s++)
         {
             stageShapes[s] = rend.sharedMesh.GetBlendShapeIndex($"Wet_{s * 10:000}");
@@ -99,6 +106,7 @@ public class WetWool : MonoBehaviour
             rend.SetBlendShapeWeight(stageShapes[i], w * 100f);
         }
 
+        rend.transform.localScale = modelScale * Mathf.Lerp(dryPuff, 1f, t);
         rend.material.color = Color.Lerp(dryColor, wetColor, t);
 
         // Shrink the collider with the mesh so the wool doesn't float above the quilt.

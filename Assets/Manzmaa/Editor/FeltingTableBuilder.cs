@@ -32,7 +32,7 @@ namespace Manzmaa.EditorTools
         const float QuiltToNearEdge = 0.05f;   // the quilt lies close to the player's edge
         const float LegLength = 1.2f;          // longer than the highest table; the rest is in the ground
         const float StandDistance = 0.17f;     // from the table's edge to the player's head
-        const float CarryWidth = 0.22f;        // a tuft in the basket and in the hand
+        const float CarryWidth = 0.36f;        // a tuft in the basket and in the hand
         const float RodLength = 1.95f;
 
         static float NearEdge => -(Quilt.y * 0.5f + QuiltToNearEdge);
@@ -75,15 +75,15 @@ namespace Manzmaa.EditorTools
             Clear(raised, "Colliders");
             Model(raised, "Table", new Vector3(0f, 0f, TopCentre), TableMesh(Top, 5, 0.05f, 11), "FeltingTable", wood);
             // Right beside the player and a little higher than the table, so the arm barely reaches down.
-            Vector3 basketPos = new Vector3(0.57f, 0.12f, NearEdge - 0.25f);
-            Model(raised, "BasketStand", basketPos, TableMesh(new Vector2(0.5f, 0.46f), 3, 0.032f, 5), "BasketStand", wood);
+            Vector3 basketPos = new Vector3(0.74f, 0.12f, NearEdge - 0.4f);
+            Model(raised, "BasketStand", basketPos, TableMesh(new Vector2(0.78f, 0.74f), 4, 0.036f, 5), "BasketStand", wood);
 
             Transform colliders = Child(raised, "Colliders");
             // What water lands on. It doesn't stop the player, who may stand right at the edge.
             Box(colliders, "TableTop", new Vector3(0f, -0.025f, TopCentre), new Vector3(Top.x, 0.05f, Top.y), layer);
             // What does stop the player: smaller than the top, so leaning a little over it is fine.
             Box(colliders, "TableBlocker", new Vector3(0f, -0.6f, TopCentre), new Vector3(Top.x - 0.4f, 1.1f, Top.y - 0.5f), 0);
-            Box(colliders, "StandBlocker", basketPos + Vector3.down * 0.65f, new Vector3(0.26f, 1.2f, 0.26f), 0);
+            Box(colliders, "StandBlocker", basketPos + Vector3.down * 0.65f, new Vector3(0.45f, 1.2f, 0.45f), 0);
 
             // ---- quilt
             Transform quilt = grid.transform;
@@ -205,7 +205,7 @@ namespace Manzmaa.EditorTools
 
             const float ring = CarryWidth * 0.48f;                  // the tufts' centres lie on this circle
             const float width = 2f * ring + CarryWidth + 0.04f;
-            const float height = 0.11f;
+            const float height = 0.15f;
             const float modelWidth = 0.236f, modelHeight = 0.088f;  // Basket.fbx at scale 1
             Transform model = basket.Find("Basket");
             if (model != null) model.localScale = new Vector3(width / modelWidth, height / modelHeight, width / modelWidth);

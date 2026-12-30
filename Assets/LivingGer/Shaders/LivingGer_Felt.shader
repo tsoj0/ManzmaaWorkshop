@@ -68,6 +68,8 @@ Shader "LivingGer/Felt"
         UNITY_TEXTURE_STREAMING_DEBUG_VARS;
     CBUFFER_END
 
+    half4 _BakedLightTint;   // global: how much darker the lightmaps are, 0 = as baked
+
     TEXTURE2D(_FeltDetail);
     SAMPLER(sampler_FeltDetail);
 
@@ -306,6 +308,9 @@ Shader "LivingGer/Felt"
                 AmbientOcclusionFactor aoFactor = CreateAmbientOcclusionFactor(inputData, surfaceData);
                 uint meshRenderingLayers = GetMeshRenderingLayer();
                 Light mainLight = GetMainLight(inputData, shadowMask, aoFactor);
+            #if defined(LIGHTMAP_ON)
+                inputData.bakedGI *= 1.0h + _BakedLightTint.rgb;   // clouding over, before the rainy light takes over (GerCoverState)
+            #endif
                 MixRealtimeAndBakedGI(mainLight, inputData.normalWS, inputData.bakedGI);
 
                 half3 N = inputData.normalWS;

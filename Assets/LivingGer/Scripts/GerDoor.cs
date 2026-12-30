@@ -1,8 +1,9 @@
 using UnityEngine;
 
 /// <summary>
-/// On GER_Door_Leaf (its origin is the hinge). FurniturePointer toggles it when the player points at the
-/// door and presses the index trigger; the leaf swings around its local Y between closed and open.
+/// On GER_Door_Leaf (its origin is the hinge), the outhouse door and the stove's fire door. FurniturePointer
+/// toggles it when the player points at the door and presses the index trigger; the leaf swings around its
+/// local Y between closed and open.
 /// The leaf's BoxCollider swings with it, so a closed door blocks the player and an open one doesn't.
 /// </summary>
 public class GerDoor : MonoBehaviour
@@ -12,6 +13,8 @@ public class GerDoor : MonoBehaviour
     [SerializeField] private float swingSeconds = 0.8f;
     [SerializeField] private bool startOpen;
     [SerializeField] private AudioClip swingSound;
+    [Tooltip("The other leaf of a double door: it opens and closes along with this one.")]
+    [SerializeField] private GerDoor otherLeaf;
 
     private Quaternion _closed;
     private float _t;
@@ -19,6 +22,8 @@ public class GerDoor : MonoBehaviour
     private AudioSource _audio;
 
     public bool IsOpen => _open;
+    /// <summary>A tap does nothing for now: the stove stays open while the player cooks.</summary>
+    public bool Locked { get; set; }
     public float OpenAngle { get => openAngle; set => openAngle = value; }
 
     private void Awake()
@@ -35,6 +40,7 @@ public class GerDoor : MonoBehaviour
     {
         if (open == _open) return;
         _open = open;
+        if (otherLeaf != null) otherLeaf.SetOpen(open);
         if (swingSound != null)
         {
             if (_audio == null)

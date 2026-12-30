@@ -21,7 +21,7 @@ namespace Manzmaa.EditorTools
         const string Dir = "Assets/Manzmaa/Art/Outhouse";
 
         // All in the outhouse's own space (door side = +Z, ground = 0).
-        static readonly Rect Interior = Rect.MinMaxRect(-0.47f, -0.62f, 0.47f, 0.42f);   // x, z
+        static readonly Rect Interior = Rect.MinMaxRect(-0.59f, -0.615f, 0.59f, 0.62f);   // x, z
         static readonly Rect Hole = Rect.MinMaxRect(-0.11f, -0.44f, 0.11f, 0.12f);      // long slot, reaching toward the door
         static readonly Rect Shaft = Rect.MinMaxRect(-0.15f, -0.48f, 0.15f, 0.16f);   // a bit wider than the slot
         const float FloorTop = 0.14f;
@@ -60,6 +60,9 @@ namespace Manzmaa.EditorTools
                 root.layer = o.gameObject.layer;
 
                 var wood = o.GetComponent<Renderer>() != null ? o.GetComponent<Renderer>().sharedMaterials[0] : null;
+                if (wood != null && wood.name == "LG_Tools")     // an atlas: no good on plain boards
+                    foreach (string guid in AssetDatabase.FindAssets("Felt_Env_Wood t:Material"))
+                        if (AssetDatabase.GUIDToAssetPath(guid).EndsWith("/Felt_Env_Wood.mat")) wood = AssetDatabase.LoadAssetAtPath<Material>(AssetDatabase.GUIDToAssetPath(guid));
                 int planks = BuildFloor(root.transform, wood);
 
                 // Invisible board over the slot, so a foot (or a dropped tool) can't go down it.

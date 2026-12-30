@@ -143,3 +143,49 @@ one 2048 × 2048 lightmap, 8 audio sources.
 | Felting, looking up at the clouds | | | | |
 | Ending, rain outside | | | | |
 | Ending, inside by the fire | | | | |
+
+## New since 2026-12-27: Manzmaa the guide, five sheep, milk tea
+
+- [ ] Manzmaa's bubble is easy to read, inside and outside; it never sits behind a ger post or a barrel. Looking away: the HUD strip shows the line.
+- [ ] She follows you outdoors and does not get in the way of shearing.
+- [ ] Every sheep can be shorn. Walking up to a smooth sheep: is the change to loose tufts disturbing? Any stutter?
+- [ ] A sheep counts with 10 or fewer tufts left; after the fifth sheep it goes on to beating.
+- [ ] Frame rate with several half-shorn sheep in view.
+- [ ] Argal: pick up near and from a distance, six into the basket; dropped pieces lie on the grass.
+- [ ] Stove: three argal in the door, match, pot on top. Water, dry tea, milk, salt pour when tipped.
+- [ ] Table: pot into the teapot, teapot into both bowls, lift your bowl to your mouth. Does drinking react at the right distance?
+- [ ] Next, Previous and Restart in every part of the tea.
+- [ ] Grip button: point at a sheep right before shearing ends, then in felting grab the wool, the rod and the rope handle (this used to block every grab).
+- [ ] Wool in the basket, in the hand and on the felt is big enough; the bigger basket is within reach.
+- [ ] Manzmaa sits well on her stool and drinks at the table.
+- [ ] The stove opens to the right side of the ger; the argal door is easy to reach past the post.
+
+## New since 2026-12-27: the Living Ger Kit models
+
+The kit's models replace the old ger, furniture, stove and camp; new are the aaruul rack, khiimori flag, fuel canisters, horse skull,
+bones, extra rocks, a saddle on the rack, 18 animals and the wind. Setup menus: Tools/Manzmaa/Living Ger Kit (1 to 4), then
+Set Up Ger Cover, Build Milk Tea Ending, Build Outhouse Pits, and the light bake.
+
+- [ ] Frame rate outside, looking at the camp from the ger's door (the new camp has about twice the triangles of the old one; the animals add about 80k).
+      If it is too low, first switch off some of `Animals_Felt`, then the van and the motorcycle (28k and 20k triangles).
+- [ ] Frame rate inside the ger, facing the beds and the cabinets.
+- [ ] Both door leaves open and close together with one tap, and you can walk through.
+- [ ] The felt, canvas, belts and ropes go up one after another at the end, with nothing popping or left hanging.
+- [ ] Stove: the pot sits in the hole, the argal goes in at the open door, the door itself is not in the way of your hand.
+- [ ] Ropes, clothes and flag move calmly in the wind; no flicker.
+- [ ] Animals stay out of the ger, the pens' fences and the work places. The big ones can't be walked through.
+- [ ] Tap the new things: each shows its card.
+
+## New since 2026-12-29: the ger is built in front of you
+
+This replaces section 1 and the first steps of section 5.
+
+- [ ] Start: no ger, no dark spot on the ground. The animals, the container (far left) and the wooden things of the camp are there.
+- [ ] Manzmaa (on your right): "Look, this is how our ger is built." The container opens, the frame's parts fly out of it.
+- [ ] It stops at the bare frame, the container closes: "Oh no! We don't have the felt!", then the "Let's help Manzmaa" button.
+- [ ] After the second fold: lining, felt, canvas, ropes, crown. Then the ger's doors open, the furniture appears inside and settles, the rest of the camp flies out of the container.
+- [ ] Then the doors close and the argal step starts; the basket comes last.
+- [ ] Nothing that flies comes uncomfortably close to your head.
+- [ ] Rain: camp, ground and ger are as dark as the sky. While felting they get darker bit by bit, without a jump.
+- [ ] **Next** during the second half shows the finished ger and camp at once.
+- [ ] Frame rate: the white canvas, and the furniture and camp coming at the same time.

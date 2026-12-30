@@ -18,7 +18,7 @@ public class PhaseManager : MonoBehaviour
 {
     public static PhaseManager Instance { get; private set; }
 
-    public enum Phase { Shearing, Beating, Felting }
+    public enum Phase { Shearing, Beating, Felting, Tea }
 
     [Header("Phase groups (assign the inactive copied-in objects — one or many per phase)")]
     [Tooltip("Shearing tools — active at start. Sheep/NavMesh live outside this group; see below.")]
@@ -28,6 +28,9 @@ public class PhaseManager : MonoBehaviour
     [Tooltip("Felting area — table, quilt, wool basket, roll handle (with FeltingSequence on it). " +
              "Start inactive. Leave empty to end the experience after Beating.")]
     [SerializeField] private GameObject[] feltingGroup;
+    [Tooltip("Milk tea ending (MilkTeaSequence): collecting argal, the stove, cooking. Start inactive. " +
+             "Leave empty to end the experience with the ger covered and no cooking.")]
+    [SerializeField] private GameObject[] teaGroup;
 
     [Header("Leaving Shearing (optional)")]
     [Tooltip("Objects switched off when Shearing ends — e.g. the sheep and anything NavMesh-driven — " +
@@ -46,7 +49,7 @@ public class PhaseManager : MonoBehaviour
     {
         get
         {
-            if (Current >= Phase.Felting) return false;
+            if (Current >= Phase.Tea) return false;
             var next = GroupFor(Current + 1);
             return next != null && next.Length > 0;
         }
@@ -184,11 +187,18 @@ public class PhaseManager : MonoBehaviour
     public void NextStep()
     {
         if (_transitioning) return;
+        if (GerStory.Instance != null && GerStory.Instance.IsIntro) return;        // the game hasn't started yet
+        if (GerStory.Instance != null && GerStory.Instance.SkipCovers()) return;   // the ger is being covered
 
         if (Current == Phase.Felting)
         {
             var felting = FindAnyObjectByType<FeltingSequence>();
             if (felting != null) felting.SkipStep();
+            return;
+        }
+        if (Current == Phase.Tea)
+        {
+            MilkTeaSequence.Instance?.SkipStep();
             return;
         }
         AdvancePhase();
@@ -221,6 +231,15 @@ public class PhaseManager : MonoBehaviour
             AdvancePhase();
             while (_transitioning) yield return null;
         }
+    }
+
+    /// <summary>GerEnding calls this under black, once the felt is finished: on to the tea phase.
+    /// False if there's no tea phase set up (the ending then runs without it).</summary>
+    public bool EnterTeaPhase()
+    {
+        if (Current != Phase.Felting || !HasNextPhase) return false;
+        ApplyPhaseChange(Phase.Tea, runIntro: false);
+        return true;
     }
 
     private IEnumerator TransitionRoutine(Phase next)
@@ -275,8 +294,9 @@ public class PhaseManager : MonoBehaviour
         ManzmaaCharacter manzmaa = ManzmaaCharacter.Instance;
         if (manzmaa != null)
         {
-            manzmaa.SetMood(ManzmaaCharacter.Mood.Hopeful, true);
-            manzmaa.GoTo(next == Phase.Beating ? ManzmaaCharacter.Spot.Beating : ManzmaaCharacter.Spot.Felting);
+            manzmaa.SetMood(next == Phase.Tea ? ManzmaaCharacter.Mood.Happy : ManzmaaCharacter.Mood.Hopeful, true);
+            manzmaa.GoTo(next == Phase.Beating ? ManzmaaCharacter.Spot.Beating
+                       : next == Phase.Felting ? ManzmaaCharacter.Spot.Felting : ManzmaaCharacter.Spot.Door);
         }
 
         if (next == Phase.Beating && runIntro)
@@ -288,6 +308,10 @@ public class PhaseManager : MonoBehaviour
             var felting = FindAnyObjectByType<FeltingSequence>();
             if (felting != null) felting.Begin();
         }
+
+        // Restart / Previous into the tea phase: the ger is already covered. (After felting, GerEnding
+        // is already running and shows the cover going on.)
+        if (next == Phase.Tea && runIntro) ManzmaaFeedback.Instance?.StartTea();
     }
 
     private GameObject[] GroupFor(Phase p)
@@ -297,6 +321,7 @@ public class PhaseManager : MonoBehaviour
             case Phase.Shearing: return shearingGroup;
             case Phase.Beating:  return beatingGroup;
             case Phase.Felting:  return feltingGroup;
+            case Phase.Tea:      return teaGroup;
             default:             return null;
         }
     }

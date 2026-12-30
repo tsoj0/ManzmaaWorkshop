@@ -22,12 +22,23 @@ public class SheepWoolMeter : MonoBehaviour
     [Tooltip("World-space height of the bar above the sheep's back.")]
     [SerializeField] private float barMargin = 0.45f;
 
+    [Tooltip("The sheep counts as shorn with this many patches still on: the last ones are hard to find.")]
+    [SerializeField, Min(0)] private int patchesLeftOver = 10;
+
     private readonly List<Transform> _patches = new List<Transform>();
     private int _maxCount;
     private OverheadProgressBar _bar;
     private float _nextUpdate;
     private bool _cleared;
-    private bool _sentToRiver;
+    private bool _done;
+    private SheepFleece _fleece;
+
+    /// <summary>True once the first patch is off.</summary>
+    public bool Begun => _patches.Count > 0 && _remaining < _maxCount;
+    /// <summary>True once enough of its wool is off.</summary>
+    public bool IsShorn => _done || _cleared;
+    private int _remaining;
+    public int WoolLayerIndex { get { for (int i = 0; i < 32; i++) if ((woolLayer.value & (1 << i)) != 0) return i; return 8; } }
 
     private void Start()
     {
@@ -37,7 +48,9 @@ public class SheepWoolMeter : MonoBehaviour
             if (((1 << t.gameObject.layer) & woolLayer.value) != 0)
                 _patches.Add(t);
 
-        _maxCount = _patches.Count;
+        _fleece = GetComponent<SheepFleece>();
+        _maxCount = _fleece != null ? Mathf.Max(_fleece.CoatSize, _patches.Count) : _patches.Count;   // its tufts can come later
+        _remaining = _maxCount;
         if (_maxCount == 0) { enabled = false; return; } // not a wool sheep — no bar
 
         Renderer sizeSource = GetComponentInChildren<SkinnedMeshRenderer>();
@@ -51,18 +64,28 @@ public class SheepWoolMeter : MonoBehaviour
         if (Time.time < _nextUpdate) return;
         _nextUpdate = Time.time + updateInterval;
 
-        int remaining = CountRemaining();
+        if (_patches.Count == 0) return;     // still in its smooth wool
+        int remaining = _remaining = CountRemaining();
         UpdateBar(remaining);
-        if (remaining <= 0)
+        if (remaining <= patchesLeftOver)
         {
             _bar.Show(false);
-            if (!_sentToRiver)
+            if (!_done)
             {
-                _sentToRiver = true;
+                _done = true;
                 var sheep = GetComponent<SheepWanderer>();
-                if (sheep != null) sheep.GoToRiver();   // fully sheared: off to graze by the river
+                if (sheep != null) sheep.GoToRiver();   // shorn: off to graze by the river
+                if (TryGetComponent(out WoolTracker tracker)) tracker.SheepDone();
             }
         }
+    }
+
+    /// <summary>SheepFleece made the tufts.</summary>
+    public void SetPatches(List<Transform> patches)
+    {
+        _patches.Clear();
+        _patches.AddRange(patches);
+        _remaining = _maxCount = _patches.Count;
     }
 
     // A patch counts as "still on the sheep" while it remains parented under us. WoolCutter cuts by
@@ -83,9 +106,9 @@ public class SheepWoolMeter : MonoBehaviour
     {
         if (_bar == null) return;
         // Bar fills up as wool comes off: empty when every patch is still on, full once all have
-        // fallen. The label still counts the patches remaining on the sheep (180 -> 0).
+        // that have to be are off.
         int removed = _maxCount - remaining;
-        float fill = _maxCount > 0 ? (float)removed / _maxCount : 0f;
+        float fill = Mathf.Clamp01((float)removed / Mathf.Max(1, _maxCount - patchesLeftOver));
         _bar.SetValue(fill, remaining.ToString());
     }
 
@@ -94,6 +117,7 @@ public class SheepWoolMeter : MonoBehaviour
     public void ClearWool()
     {
         _cleared = true;
+        if (_fleece != null) _fleece.Finish();
         StopBeingGrabbable();
         for (int i = 0; i < _patches.Count; i++)
             if (_patches[i] != null) Destroy(_patches[i].gameObject);

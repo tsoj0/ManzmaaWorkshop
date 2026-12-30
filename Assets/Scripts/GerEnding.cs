@@ -5,12 +5,14 @@ using UnityEngine;
 /// <summary>
 /// The ending, after the second fold (ManzmaaFeedback.FinishFelting calls <see cref="Play"/>):
 ///   1. The new felt lifts off the table and fades.
-///   2. Under black the player stands in front of the ger, Manzmaa by its door; the ger is covered
-///      with felt (GerCoverState).
-///   3. Rain starts everywhere round the player, the ger staying dry (RainField), and the Rain story hook.
-///   4. Under black the player is inside: the stove fire is lit, the tea steams, Manzmaa is happy
-///      (and the Inside story hook).
-///   5. A moment later the end Restart button appears.
+///   2. Under black the player stands in front of the ger frame, Manzmaa beside them; the building of the ger
+///      goes on, from the lining to the furniture (GerStory). Next shows the finished ger at once.
+///   3. The tea phase (MilkTeaSequence): the player collects argal in a basket before the rain.
+///   4. Rain starts everywhere round the player, the ger staying dry (RainField), and the Rain story hook.
+///   5. Under black the player is inside (and the Inside story hook). The player lights the stove and
+///      cooks milk tea; Manzmaa is happy.
+///   6. A moment later the end Restart button appears.
+/// Without a tea phase set up, the collecting is left out and the fire and tea are simply there inside.
 /// Nothing here is shown at the start, so every scene load (Restart, Previous) begins without it.
 /// Inside a covered ger the rain sounds muffled, as if it's hitting the felt roof.
 /// </summary>
@@ -24,6 +26,8 @@ public class GerEnding : MonoBehaviour
     [SerializeField] private Transform coverView;
     [Tooltip("Where the player stands inside at the end, facing the stove.")]
     [SerializeField] private Transform insideView;
+    [Tooltip("Where the player sits down at the table for the milk tea, facing Manzmaa.")]
+    [SerializeField] private Transform tableView;
     [Tooltip("The middle of the ger, on the ground: inside this radius the rain sounds muffled.")]
     [SerializeField] private Transform gerCentre;
     [SerializeField, Min(0.5f)] private float gerRadius = 4.2f;
@@ -95,6 +99,28 @@ public class GerEnding : MonoBehaviour
         StartCoroutine(Run(whenDone));
     }
 
+    /// <summary>The ending from the tea phase on, with the ger already covered (Restart / Previous).</summary>
+    public void PlayTea(Action whenDone)
+    {
+        if (IsPlaying) return;
+        IsPlaying = true;
+        DayProgression.Instance?.SetCloudiness(1f, true);
+        MovePlayer(coverView);
+        if (GerStory.Instance != null) GerStory.Instance.ShowReady();
+        else if (cover != null) cover.CoverInstantly();
+        MilkTeaSequence.Instance?.PrepareOutside();
+        StartCoroutine(RunTea(whenDone, true));
+    }
+
+    /// <summary>The stove fire with its glow and the chimney smoke.</summary>
+    public void SetFire(bool on) => SetEffects(fire, on);
+
+    /// <summary>Steam over the pot and the tea.</summary>
+    public void SetSteam(bool on) => SetEffects(steam, on);
+
+    /// <summary>Only the steam over the pot, or only that over the table.</summary>
+    public void SetSteam(string which, bool on) => SetEffects(Array.FindAll(steam, s => s != null && s.name == which), on);
+
     private IEnumerator Run(Action whenDone)
     {
         yield return new WaitForSeconds(waitAfterFold);
@@ -119,6 +145,8 @@ public class GerEnding : MonoBehaviour
         yield return FadeOut();
         ManzmaaFeedback.Instance?.HideInstruction();
         DayProgression.Instance?.SetCloudiness(1f, true);   // fully overcast for the rain, even if the steps were skipped
+        bool tea = PhaseManager.Instance != null && PhaseManager.Instance.EnterTeaPhase() && MilkTeaSequence.Instance != null;
+        if (tea && GerStory.Instance == null) MilkTeaSequence.Instance.PrepareOutside();
         MovePlayer(coverView);
         ManzmaaCharacter manzmaa = ManzmaaCharacter.Instance;
         if (manzmaa != null)
@@ -131,30 +159,75 @@ public class GerEnding : MonoBehaviour
         FadeIn();
         yield return new WaitForSeconds(fade);
 
-        if (cover != null)
+        GerStory story = GerStory.Instance;
+        if (story != null)
+        {
+            if (tea) ManzmaaFeedback.Instance?.ShowNextButton(true);
+            story.FeltFinished();
+            while (story.Now == GerStory.Part.Covers) yield return null;
+            // Now that the camp is there: the argal, and the basket for it.
+            if (tea) { MilkTeaSequence.Instance.PrepareOutside(); story.Bring(MilkTeaSequence.Instance.Basket); }
+        }
+        else if (cover != null)
         {
             cover.Cover();
             while (cover.IsCovering) yield return null;
         }
 
-        // 3. Rain.
+        yield return RunTea(whenDone, tea);
+    }
+
+    private IEnumerator RunTea(Action whenDone, bool tea)
+    {
+        ManzmaaCharacter manzmaa = ManzmaaCharacter.Instance;
+        MilkTeaSequence cooking = tea ? MilkTeaSequence.Instance : null;
+        tea = cooking != null;
+
+        // 3. Argal, before the rain.
+        if (tea)
+        {
+            ManzmaaFeedback.Instance?.ShowNextButton(true);
+            yield return null;
+            yield return cooking.Collect();
+        }
+
+        // 4. Rain.
         StartRain();
         ManzmaaStoryHooks.Instance?.Tell(ManzmaaStoryHooks.Moment.Rain);
         yield return new WaitForSeconds(rainOutside);
 
-        // 4. Inside, by the fire.
+        // 5. Inside, by the stove.
         yield return FadeOut();
+        ManzmaaFeedback.Instance?.HideInstruction();
         MovePlayer(insideView);
         if (manzmaa != null) manzmaa.GoTo(ManzmaaCharacter.Spot.Inside);
-        SetEffects(fire, true);
-        SetEffects(steam, true);
+        if (tea) cooking.PrepareInside();
+        else { SetFire(true); SetSteam(true); }
         yield return null;
         yield return null;
         FadeIn();
         ManzmaaStoryHooks.Instance?.Tell(ManzmaaStoryHooks.Moment.Inside);
-        yield return new WaitForSeconds(fade + insideBeforeRestart);
+        if (tea)
+        {
+            yield return new WaitForSeconds(fade);
+            yield return cooking.Cook();
 
-        // 5. The end.
+            // To the table: into the teapot, into the bowls, and drink together.
+            yield return FadeOut();
+            ManzmaaFeedback.Instance?.HideInstruction();
+            MovePlayer(tableView);
+            if (manzmaa != null) manzmaa.GoTo(ManzmaaCharacter.Spot.Table);
+            cooking.PrepareTable();
+            yield return null;
+            yield return null;
+            FadeIn();
+            yield return new WaitForSeconds(fade);
+            yield return cooking.Serve();
+        }
+        else yield return new WaitForSeconds(fade);
+        yield return new WaitForSeconds(insideBeforeRestart);
+
+        // 6. The end.
         IsPlaying = false;
         whenDone?.Invoke();
     }

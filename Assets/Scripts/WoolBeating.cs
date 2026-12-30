@@ -61,6 +61,9 @@ public class WoolBeating : MonoBehaviour
     private bool beatingFinished = false;
     private bool isTransitioning = false; 
 
+    /// <summary>True once it's fully beaten.</summary>
+    public bool IsBeaten => beatingFinished;
+
     void Start()
     {
         originalPosition = transform.localPosition;
