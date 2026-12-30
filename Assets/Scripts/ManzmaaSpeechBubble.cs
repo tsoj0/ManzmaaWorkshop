@@ -125,7 +125,7 @@ public class ManzmaaSpeechBubble : MonoBehaviour
         ManzmaaCharacter her = ManzmaaCharacter.Instance;
         bool open = IsShowing && her != null && FindEye();
         _pop = Mathf.MoveTowards(_pop, open ? 1f : 0f, Time.deltaTime * 5f);
-        group.alpha = Mathf.Clamp01(_pop * 1.5f);
+        group.alpha = ManzmaaCharacter.IsHidden ? 0f : Mathf.Clamp01(_pop * 1.5f);
         if (_pop <= 0f || her == null || !FindEye()) return;
 
         ManzmaaActing acting = ManzmaaActing.Instance;

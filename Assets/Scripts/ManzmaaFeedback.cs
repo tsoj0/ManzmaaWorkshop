@@ -340,6 +340,7 @@ public class ManzmaaFeedback : MonoBehaviour
     private void ShowStrip(bool show)
     {
         if (subtitleText == null) return;
+        show &= !ManzmaaCharacter.IsHidden;      // her words are hidden with her
         if (show) EnsureCanvasActive(subtitleText);
         subtitleText.text = show ? _line : string.Empty;
         subtitleText.enabled = show;
@@ -354,7 +355,7 @@ public class ManzmaaFeedback : MonoBehaviour
         ManzmaaSpeechBubble bubble = ManzmaaSpeechBubble.Instance;
         if (!stripWhenUnseen || !speakInBubble || bubble == null || subtitleText == null || string.IsNullOrEmpty(_line)) return;
         _unseenFor = bubble.IsInView ? 0f : _unseenFor + Time.deltaTime;
-        bool strip = _unseenFor > stripAfter;
+        bool strip = _unseenFor > stripAfter && !ManzmaaCharacter.IsHidden;
         if (strip != subtitleText.enabled) ShowStrip(strip);
     }
 

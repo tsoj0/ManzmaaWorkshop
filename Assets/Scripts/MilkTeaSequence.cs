@@ -716,7 +716,7 @@ public class MilkTeaSequence : MonoBehaviour
         Say(drinkText);
         playerBowl.Released += GoHome;
         playerBowl.SetGrabbable(true);
-        ManzmaaActing acting = ManzmaaActing.Instance;
+        ManzmaaActing acting = ManzmaaCharacter.IsHidden ? null : ManzmaaActing.Instance;      // hidden: her bowl stays on the table
         if (acting != null) acting.StartDrinking(herBowl.transform);
         float drunk = 0f, time = 0f;
         while (drunk < 1f || time < 5f)      // she gets her first sip as well
@@ -730,7 +730,7 @@ public class MilkTeaSequence : MonoBehaviour
             }
             if (TakeSkip()) { drunk = 1f; time = 5f; }
             BowlLevel(playerTea, 1f - drunk);
-            BowlLevel(herTea, 1f - 0.8f * Mathf.Clamp01(time / 12f));
+            if (acting != null) BowlLevel(herTea, 1f - 0.8f * Mathf.Clamp01(time / 12f));
             yield return null;
         }
         Current = Step.Done;

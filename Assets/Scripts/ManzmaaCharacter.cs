@@ -61,6 +61,10 @@ public class ManzmaaCharacter : MonoBehaviour
         public Transform at;
     }
 
+    [Header("Recording")]
+    [Tooltip("For recordings: she, her bubble and the text strip with her lines aren't seen. The story runs just the same. Also Tools/Manzmaa/Hide Manzmaa.")]
+    [SerializeField] private bool hidden;
+
     [Header("Model")]
     [Tooltip("Manzmaa's model. Replace it to use another one.")]
     [SerializeField] private GameObject modelPrefab;
@@ -99,6 +103,9 @@ public class ManzmaaCharacter : MonoBehaviour
     private PlayableGraph _graph;
     private AnimationMixerPlayable _mixer;
 
+    /// <summary>True while she and her words are out of sight, for a recording.</summary>
+    public static bool IsHidden => Instance != null && Instance.hidden;
+
     public Mood CurrentMood { get; private set; }
     public Spot CurrentSpot { get; private set; }
     /// <summary>Where a voice should come from.</summary>
@@ -117,6 +124,15 @@ public class ManzmaaCharacter : MonoBehaviour
         GoTo(startSpot);
         BuildModel();
         SetMood(startMood, true);
+        ShowOrHide();
+    }
+
+    private void OnValidate() { if (Application.isPlaying && _model != null) ShowOrHide(); }
+
+    private void ShowOrHide()
+    {
+        foreach (Renderer r in _model.GetComponentsInChildren<Renderer>(true)) r.forceRenderingOff = hidden;
+        if (TryGetComponent(out CapsuleCollider body)) body.enabled = !hidden;      // nobody bumps into someone unseen
     }
 
     private void OnDestroy()
