@@ -3,34 +3,37 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 
 /// <summary>
-/// Tools/Manzmaa/Hide Manzmaa (For Recording): a tick means that she, her bubble and her text strip aren't seen.
-/// Click it again to bring her back. It's the Hidden box on the Manzmaa object, saved with the scene.
+/// Two ticks under Tools/Manzmaa. A tick means hidden, click it again to bring it back. Both are saved with the scene.
+///   Hide Manzmaa (For Recording): she, her bubble and her text strip (the Hidden box on the Manzmaa object).
+///   Hide The Three-Button Screen: the small screen with Previous / Restart / Next (Switched Off on NavHUD).
 /// </summary>
 static class HideManzmaaMenu
 {
-    const string Item = "Tools/Manzmaa/Hide Manzmaa (For Recording)";
+    const string Her = "Tools/Manzmaa/Hide Manzmaa (For Recording)", Screen = "Tools/Manzmaa/Hide The Three-Button Screen";
 
-    static SerializedProperty Hidden()
+    [MenuItem(Her)] static void ToggleHer() => Toggle<ManzmaaCharacter>("hidden");
+    [MenuItem(Her, true)] static bool CheckHer() => Check<ManzmaaCharacter>(Her, "hidden");
+    [MenuItem(Screen)] static void ToggleScreen() => Toggle<LazyFollowPanel>("switchedOff");
+    [MenuItem(Screen, true)] static bool CheckScreen() => Check<LazyFollowPanel>(Screen, "switchedOff");
+
+    static SerializedProperty Box<T>(string name) where T : Component
     {
-        var her = Object.FindAnyObjectByType<ManzmaaCharacter>(FindObjectsInactive.Include);
-        return her != null ? new SerializedObject(her).FindProperty("hidden") : null;
+        var it = Object.FindAnyObjectByType<T>(FindObjectsInactive.Include);
+        return it != null ? new SerializedObject(it).FindProperty(name) : null;
     }
 
-    [MenuItem(Item)]
-    static void Toggle()
+    static void Toggle<T>(string name) where T : Component
     {
-        SerializedProperty hidden = Hidden();
-        hidden.boolValue = !hidden.boolValue;
-        hidden.serializedObject.ApplyModifiedProperties();
-        EditorSceneManager.SaveScene(((Component)hidden.serializedObject.targetObject).gameObject.scene);
-        Debug.Log(hidden.boolValue ? "Manzmaa and her words are hidden." : "Manzmaa is back.");
+        SerializedProperty box = Box<T>(name);
+        box.boolValue = !box.boolValue;
+        box.serializedObject.ApplyModifiedProperties();
+        EditorSceneManager.SaveScene(((Component)box.serializedObject.targetObject).gameObject.scene);
     }
 
-    [MenuItem(Item, true)]
-    static bool Check()
+    static bool Check<T>(string item, string name) where T : Component
     {
-        SerializedProperty hidden = Hidden();
-        Menu.SetChecked(Item, hidden != null && hidden.boolValue);
-        return hidden != null && !EditorApplication.isPlaying;      // Play mode would forget it
+        SerializedProperty box = Box<T>(name);
+        Menu.SetChecked(item, box != null && box.boolValue);
+        return box != null && !EditorApplication.isPlaying;      // Play mode would forget it
     }
 }

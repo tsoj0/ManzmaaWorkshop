@@ -289,7 +289,7 @@ public class TutorialSequence : MonoBehaviour
         if (dimSphereRenderer != null) dimSphereRenderer.gameObject.SetActive(false);
         if (revealOnComplete != null)
             foreach (var go in revealOnComplete)
-                if (go != null) go.SetActive(true);
+                if (go != null && !(go.TryGetComponent(out LazyFollowPanel panel) && panel.SwitchedOff)) go.SetActive(true);
     }
 
     private static void SetMatAlpha(Material m, float a)

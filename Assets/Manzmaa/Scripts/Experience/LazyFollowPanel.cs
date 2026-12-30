@@ -9,6 +9,11 @@ using UnityEngine;
 /// </summary>
 public class LazyFollowPanel : MonoBehaviour
 {
+    [Tooltip("The panel never appears. Also Tools/Manzmaa/Hide The Three-Button Screen.")]
+    [SerializeField] private bool switchedOff = true;
+    /// <summary>True: TutorialSequence leaves the panel out when it shows the HUD.</summary>
+    public bool SwitchedOff => switchedOff;
+
     [Header("Full size (in use)")]
     [Tooltip("Distance in front of the eyes (m). < 0 = use the panel's own distance at start.")]
     [SerializeField] private float distance = -1f;
